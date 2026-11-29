@@ -6,10 +6,11 @@ state={
 	history = {
 		add_core_of = PAK
 		owner = MOE
+		add_core_of = NRR
 		add_core_of = MOE
 		set_state_flag = TAMZDQ
 		add_to_array = { state_victory_points = 3456 }
-		victory_points = { 3456 5 }  ##卡拉奇
+		victory_points = { 3456 15 }  ##卡拉奇
 		buildings = {
 			industrial_complex = 2
 			arms_factory = 1

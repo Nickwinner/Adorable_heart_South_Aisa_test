@@ -112,7 +112,7 @@ leader_traits = {
 	}
 
 	# 海军总司令 (navy_chief)
-	MFD_trait_Spear_of_the_Sun = { # 太阳之枪 - 东日吹雪
+	MFD_trait_Spear_of_the_Sun = { # 太阳之枪 - 东风舞希
 		random = no
 		sprite = 3
 		command_cap_increase = 25

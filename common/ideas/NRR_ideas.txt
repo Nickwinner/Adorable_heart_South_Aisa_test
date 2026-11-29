@@ -1,7 +1,7 @@
 ideas = {
 	country ={
 		NRR_gmjzh ={ #革命军之火
-		    picture = chi_war_of_resistance3
+		    picture = NRR_gmjzh
 
 			modifier = {
 				surrender_limit = 0.2
@@ -12,7 +12,7 @@ ideas = {
 			}
 		}
 		NRR_gmjzh_1 ={ #革命军之火 low
-		    picture = chi_war_of_resistance2
+		    picture = NRR_gmjzh_1
 
 			modifier = {
 				surrender_limit = 0.1
@@ -23,7 +23,7 @@ ideas = {
 			}
 		}
 		NRR_gmjzh_2 ={ #革命军之火 lowest
-		    picture = chi_war_of_resistance1
+		    picture = NRR_gmjzh_2
 
 			modifier = {
 				surrender_limit = -0.1
@@ -35,7 +35,7 @@ ideas = {
 		}
 
 		NRR_kygmrqdxb ={ #空有革命热情的新兵
-		    picture = citizen_militia_2
+		    picture = NRR_kygmrqdxb
 
 			modifier = {
 				mobilization_speed = 0.25
@@ -50,7 +50,7 @@ ideas = {
 			}
 		}
 		NRR_xlysdgmj ={ #训练有素的革命军
-		    picture = PRC_the_internal_enemy
+		    picture = NRR_xlysdgmj
 
 			modifier = {
 				mobilization_speed = 0.25
@@ -64,7 +64,7 @@ ideas = {
 
 
 		NRR_kylldq ={ #科研力量短缺
-		    picture = generic_research_bonus
+		    picture = NRR_kylldq
 
 			modifier = {
 				land_doctrine_cost_factor = 0.1
@@ -75,7 +75,7 @@ ideas = {
 			}
 		}
 		NRR_zsjzdkyll ={ #暂时集中的科研力量
-		    picture = generic_research_bonus
+		    picture = NRR_zsjzdkyll
 
 			modifier = {
 				political_power_gain = -0.1
@@ -84,7 +84,7 @@ ideas = {
 		}
 
 		NRR_mhsddgmjgc ={ #貌合神离的革命军高层
-		    picture = COG_the_invisible_roof
+		    picture = NRR_mhsddgmjgc
 
 			modifier = {
 				political_advisor_cost_factor = -0.1
@@ -96,7 +96,7 @@ ideas = {
 		}
 
 		NRR_yxzz ={ #夜袭组织
-		    picture = GER_wage_war_on_capitalism
+		    picture = NRR_yxzz
 
 			modifier = {
 				intel_from_combat_factor = 0.3
@@ -108,7 +108,7 @@ ideas = {
 		}
 
 		NRR_new_yxzz ={ #夜袭组织
-		    picture = GER_wage_war_on_capitalism
+		    picture = NRR_new_yxzz
 
 			modifier = {
 				intel_from_combat_factor = 0.4
@@ -120,7 +120,7 @@ ideas = {
 		}
 
 		NRR_cjcxdgjdjs ={ #初具成效的根据地建设
-		    picture = ARG_construction_guilds
+		    picture = NRR_cjcxdgjdjs
 
 			modifier = {
 				consumer_goods_factor  = -0.15
@@ -133,7 +133,7 @@ ideas = {
 		}
 
 		NRR_jyffdjcjg ={ #经验丰富的基层军官
-		    picture = SOV_war_heroes
+		    picture = NRR_jyffdjcjg
 
 			modifier = {
 				experience_loss_factor = -0.25
@@ -145,7 +145,7 @@ ideas = {
 		}
 
 		NRR_gydgmdz ={ #高扬的革命斗志
-		    picture = RAJ_kingmaker
+		    picture = NRR_gydgmdz
 
 			modifier = {
 				
@@ -162,7 +162,7 @@ ideas = {
 		        }
 		}
 		NRR_continue_onslaught ={ #继续猛攻
-		    picture = CHL_legacy_of_caupolican
+		    picture = NRR_continue_onslaught
 
 			modifier = {
 				breakthrough_factor = 0.15
@@ -173,7 +173,7 @@ ideas = {
 		}
 
 		NRR_nochoicebuthurry ={ #抓紧生产！
-		    picture = raj_rifle_factory_ishapore
+		    picture = NRR_nochoicebuthurry
 
 			modifier = {
 				equipment_capture_factor = 0.25
@@ -193,7 +193,7 @@ ideas = {
 		}
 
 		NRR_education_act ={ #《教育法案》
-		    picture = BRA_dasp
+		    picture = NRR_education_act
 
 			modifier = {
 				political_power_factor = 0.25
@@ -205,7 +205,7 @@ ideas = {
 		}
 
 		NRR_investigation_act ={ #《投资促进法案》
-		    picture = ETH_customs_barrier_ITA
+		    picture = NRR_investigation_act
 
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.15
@@ -221,7 +221,7 @@ ideas = {
 		}
 
 		NRR_investigation_act_amendment ={ #《投资促进法案》及附属修正案
-		    picture = ETH_customs_barrier_ITA
+		    picture = NRR_investigation_act_amendment
 
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.1
@@ -233,7 +233,7 @@ ideas = {
 		}
 
 		NRR_Mr_clean_Act ={ #《清白先生法案》
-		    picture = generic_neglected_military
+		    picture = NRR_Mr_clean_Act
 
 			modifier = {
 				democratic_drift = 0.02
@@ -245,7 +245,7 @@ ideas = {
 		}
 
 		NRR_Deratization_action ={ #除鼠行动
-		    picture = NOR_sivog
+		    picture = NRR_Deratization_action
 
 			modifier = {
 				democratic_drift = 0.08
@@ -256,7 +256,7 @@ ideas = {
 		}
 
 		NRR_To_the_world_revolution ={ #致世界
-		    picture = FRA_national_mobilization_focus
+		    picture = NRR_To_the_world_revolution
 
 			modifier = {
 				justify_war_goal_time = -0.9		
@@ -270,7 +270,7 @@ ideas = {
 		}
 
 		NRR_Centralized_economy ={ 
-		    picture = change_leader_rule_influence
+		    picture = NRR_Centralized_economy
 
 			modifier = {
 				production_factory_start_efficiency_factor = 0.15
@@ -282,7 +282,7 @@ ideas = {
 		}
 
 		NRR_Local_autonomous_economy ={ 
-		    picture = change_leader_rule_influence
+		    picture = NRR_Local_autonomous_economy
 
 			modifier = {
 		        production_factory_efficiency_gain_factor = 0.10
@@ -294,7 +294,7 @@ ideas = {
 		}
 
 		NRR_Withdraw_from_light_industry={ 
-		    picture = generic_economic_increase
+		    picture = NRR_Withdraw_from_light_industry
 
 			modifier = {
 				conversion_cost_civ_to_mil_factor = -0.20
@@ -304,7 +304,7 @@ ideas = {
 		}
 
 		NRR_Centralized_development_plan={ 
-		    picture = generic_goods_red_bonus
+		    picture = NRR_Centralized_development_plan
 
 			modifier = {
 				conversion_cost_mil_to_civ_factor = -0.20
@@ -316,7 +316,7 @@ ideas = {
 		}
 
 		NRR_Republican_morality={ 
-		    picture = generic_victors_of_ww1
+		    picture = NRR_Republican_morality
 
 			modifier = {
 				stability_weekly = 0.02
@@ -328,7 +328,7 @@ ideas = {
 		
 
 		NRR_Revolutionary_morality={ 
-		    picture = ARG_women_in_industry
+		    picture = NRR_Revolutionary_morality
 
 			modifier = {
 				war_support_weekly = 0.02
@@ -342,7 +342,7 @@ ideas = {
 
 
 		NRR_Partisan_politics={ 
-		    picture = AST_cabinet_trust4
+		    picture = NRR_Partisan_politics
 
 			modifier = {
 				drift_defence_factor = -0.1
@@ -354,7 +354,7 @@ ideas = {
 		}
 
 		NRR_The_Banality_of_Evil={ 
-		    picture = AST_cabinet_trust2
+		    picture = NRR_The_Banality_of_Evil
 
 			modifier = {
 				drift_defence_factor = 0.25
@@ -367,7 +367,7 @@ ideas = {
 
 		
 		NRR_As_steady_as_usual = {
-			picture = AST_liberty_loans
+			picture = NRR_As_steady_as_usual
 
 			modifier = {
 				consumer_goods_factor= 0.05
@@ -380,7 +380,7 @@ ideas = {
 		}
 
 		NRR_Temporary_patience = {
-			picture = CHI_neglected_countryside
+			picture = NRR_Temporary_patience
 
 			modifier = {
 				consumer_goods_factor= -0.05
@@ -393,7 +393,7 @@ ideas = {
 
 		
 		NRR_Bureau_of_Public_Welfare_Planning = {
-			picture = ETH_dire_dawa_industries
+			picture = NRR_Bureau_of_Public_Welfare_Planning
 
 			modifier = {
 				consumer_goods_factor= 0.05
@@ -408,7 +408,7 @@ ideas = {
 		
 
 		NRR_Autonomous_funding_allocation_system_1 = {
-			picture = CZE_industrialists_veto
+			picture = NRR_Autonomous_funding_allocation_system_1
 
 			modifier = {
 				consumer_goods_factor= -0.05
@@ -421,7 +421,7 @@ ideas = {
 		}
 
 		NRR_Bureau_of_Commercial_Security = {
-			picture = eng_tackle_capitalism
+			picture = NRR_Bureau_of_Commercial_Security
 
 			modifier = {
 				consumer_goods_factor= 0.05
@@ -433,7 +433,7 @@ ideas = {
 
 
 		NRR_Medium_Enterprise_Promotion_Act = {
-			picture = FIN_finnish_federation_of_trade_unions_light
+			picture = NRR_Medium_Enterprise_Promotion_Act
 
 			modifier = {
 				consumer_goods_factor= -0.05
@@ -444,7 +444,7 @@ ideas = {
 		
 
 		NRR_commissar_transfers_to_school = {
-			picture = FIN_socialist_welfare
+			picture = NRR_commissar_transfers_to_school
 
 			modifier = {
 				conscription = -0.001
@@ -466,7 +466,7 @@ ideas = {
 		}
 		
 		NRR_government_sponsored_teacher = {
-			picture = jap_duplicate_research
+			picture = NRR_government_sponsored_teacher
 
 			modifier = {
 				consumer_goods_factor= 0.05
@@ -475,7 +475,7 @@ ideas = {
 		}
 
 		NRR_Statutes_of_public_institutions = {
-			picture = jap_duplicate_research
+			picture = NRR_Statutes_of_public_institutions
 
 			modifier = {
 				research_speed_factor = 0.12
@@ -486,7 +486,7 @@ ideas = {
 
 
 		NRR_Subsidy_Amendment = {
-			picture = PER_fund_state_intelligence_idea
+			picture = NRR_Subsidy_Amendment
 
 			modifier = {
 				consumer_goods_factor= 0.05
@@ -499,7 +499,7 @@ ideas = {
 
 
 		NRR_Ombudsman = {
-			picture = PRC_three_rules_of_discipline_idea
+			picture = NRR_Ombudsman
 
 			modifier = {
 				consumer_goods_factor= -0.05
@@ -512,7 +512,7 @@ ideas = {
 
 		
 		NRR_Independent_system = {
-			picture = RAJ_partition_india_united
+			picture = NRR_Independent_system
 
 			modifier = {
 				war_support_factor = -0.10
@@ -525,7 +525,7 @@ ideas = {
 		}
 		
 		NRR_National_Supervision_Law = {
-			picture = SIA_constitutional_virtue
+			picture = NRR_National_Supervision_Law
 
 			modifier = {
 				war_support_factor = 0.05
@@ -537,7 +537,7 @@ ideas = {
 		}
 		
 		NRR_navy_air_force_Integration = {
-			picture = SIA_constitutional_virtue
+			picture = NRR_navy_air_force_Integration
 
 			modifier = {
 				navy_fuel_consumption_factor = -0.10
@@ -552,7 +552,7 @@ ideas = {
 
 		
 		NRR_Army_air_force_integration = {
-			picture = SWE_formation_flying
+			picture = NRR_Army_air_force_integration
 
 			modifier = {
 				army_fuel_consumption_factor = -0.10
@@ -564,7 +564,7 @@ ideas = {
 			}
 		}
 		NRR_Devolution_of_support_powers = {
-			picture = SWE_land_air_warfare
+			picture = NRR_Devolution_of_support_powers
 
 			modifier = {
 				air_cas_present_factor = 0.15
@@ -583,7 +583,7 @@ ideas = {
 			}
 		}
 		NRR_Systematic_dive_bombing = {
-			picture = yug_ikarus
+			picture = NRR_Systematic_dive_bombing
 
 			modifier = {
 				air_mission_efficiency = 0.15
@@ -603,7 +603,7 @@ ideas = {
 		}
 
 		NRR_From_green_to_blue = {
-			picture = AUS_ansaldo
+			picture = NRR_From_green_to_blue
 
 			modifier = {
 				navy_org = 10
@@ -617,7 +617,7 @@ ideas = {
 		}
 
 		NRR_enlight_the_people = {
-			picture = fra_liberte_egalite_solidarite
+			picture = NRR_enlight_the_people
 
 			modifier = {
 				communism_drift = 0.05
@@ -628,7 +628,7 @@ ideas = {
 		}
 
 		NRR_preemptive_strike = {
-			picture = fra_liberte_egalite_solidarite
+			picture = NRR_preemptive_strike
 
 			modifier = {
 				army_attack_factor = 0.10
@@ -640,7 +640,7 @@ ideas = {
 		}
 
 		NRR_bravery_of_revolution = {
-			picture = FRA_national_mobilization_focus
+			picture = NRR_bravery_of_revolution
 
 			modifier = {
 				army_attack_factor = 0.15
@@ -653,7 +653,7 @@ ideas = {
 		}
 
 		NRR_enemy_of_evil = {
-			picture = FRA_scw_intervention_republicans_focus
+			picture = NRR_enemy_of_evil
 
 			modifier = {
 				consumer_goods_factor= -0.10
@@ -661,7 +661,7 @@ ideas = {
 		}
 
 		NRR_Social_Insurance_Law =  {
-			picture = ARG_social_welfare_fund_ns
+			picture = NRR_Social_Insurance_Law
 
 			modifier = {
 				consumer_goods_factor= 0.05
@@ -674,7 +674,7 @@ ideas = {
 		
 
 		NRR_Food_rationing_system =  {
-			picture = eng_for_the_good_of_the_revolution
+			picture = NRR_Food_rationing_system
 
 			modifier = {
 				consumer_goods_factor= -0.05
@@ -687,7 +687,7 @@ ideas = {
 		}
 
 		NRR_host_the_daily_work = {
-			picture = ETH_conservative_high_command
+			picture = NRR_host_the_daily_work
 
 			
 			equipment_bonus = {
@@ -716,7 +716,7 @@ ideas = {
 		}
 
 		NRR_cigeratte_company = {
-			picture = GFX_NRR_cigarette
+			picture = NRR_cigarette
 
 			modifier = {
 				consumer_goods_factor = -0.1
@@ -730,7 +730,7 @@ ideas = {
 		#  与虎谋皮 · 战时胜负精神 & 战后兑现让步负面精神 (均为 5 的倍数)
 		# ========================================================
 		NRR_tiger_winner_buff = {
-			picture = generic_foreign_capital
+			picture = NRR_tiger_winner_buff
 			allowed = { always = no }
 			modifier = {
 				army_attack_factor = 0.10
@@ -740,7 +740,7 @@ ideas = {
 		}
 
 		NRR_tiger_loser_debuff = {
-			picture = generic_disjointed_gov
+			picture = NRR_tiger_loser_debuff
 			allowed = { always = no }
 			modifier = {
 				stability_factor = -0.10
@@ -750,7 +750,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_tariff = {
-			picture = generic_goods_red_bonus
+			picture = NRR_tiger_debt_tariff
 			allowed = { always = no }
 			modifier = {
 				consumer_goods_factor = 0.05
@@ -758,7 +758,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_railway = {
-			picture = generic_build_infrastructure
+			picture = NRR_tiger_debt_railway
 			allowed = { always = no }
 			modifier = {
 				production_speed_buildings_factor = -0.10
@@ -767,7 +767,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_war_debt = {
-			picture = great_depression
+			picture = NRR_tiger_debt_war_debt
 			allowed = { always = no }
 			modifier = {
 				industrial_capacity_factory = -0.10
@@ -775,7 +775,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_access = {
-			picture = generic_coastal_defense_ships
+			picture = NRR_tiger_debt_access
 			allowed = { always = no }
 			modifier = {
 				army_org_regain = -0.05
@@ -783,7 +783,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_advisors = {
-			picture = generic_army_problems
+			picture = NRR_tiger_debt_advisors
 			allowed = { always = no }
 			modifier = {
 				max_command_power = -25
@@ -791,7 +791,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_mumbai = {
-			picture = generic_morale_bonus
+			picture = NRR_tiger_debt_mumbai
 			allowed = { always = no }
 			modifier = {
 				stability_factor = -0.10
@@ -800,7 +800,7 @@ ideas = {
 		}
 
 		NRR_tiger_debt_sphere = {
-			picture = generic_constitutional_guarantees
+			picture = NRR_tiger_debt_sphere
 			allowed = { always = no }
 			modifier = {
 				political_power_gain = -0.25
@@ -808,6 +808,26 @@ ideas = {
 			}
 		}
 
+	
+
+		# --- Merged from NRR_night_raid_ideas.txt ---
+		NRR_nr_intel_paralyzed_idea = {
+			picture = NRR_nr_intel_paralyzed
+			allowed = {
+				always = no
+			}
+			modifier = {
+				intel_network_gain_factor = -0.50
+				decryption_power_factor = -0.30
+				own_operative_detection_chance_factor = 0.25
+				own_operative_capture_chance_factor = 0.25
+			}
+		}
+	
+
+		# --- Merged from NRR_parliament_ideas.txt ---
+		# 在此添加你自己的法案通过国家精神
+	
 	}
 }
 

@@ -135,7 +135,7 @@ characters = {
 	}
 
 	MFD_Azuma_Fubuki = {
-		name = "东日吹雪"
+		name = "东风舞希"
 		portraits = {
 			civilian = {
 				large = "gfx/leaders/MFD/MFD_Azuma_Fubuki.dds"

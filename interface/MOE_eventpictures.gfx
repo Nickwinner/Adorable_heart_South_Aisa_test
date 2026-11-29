@@ -1,6 +1,0 @@
-spriteTypes = {
-	spriteType = {
-		name = "GFX_super_event_200"
-		texturefile = "gfx/superevent_pictures/super_event_LOS_start_war.dds"
-	}
-}

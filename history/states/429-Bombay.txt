@@ -1,0 +1,32 @@
+state={
+	id=429
+	name="STATE_429"
+	manpower=2010000
+	state_category = ten
+	history = {
+		owner = RAJ
+		add_core_of = MOE
+		add_core_of = NRR
+		add_core_of = RAJ
+		add_to_array = { state_victory_points = 1349 }
+		victory_points = { 1349 5 }  ##孟买
+		buildings = {
+			industrial_complex = 3
+			arms_factory = 1
+			dockyard = 1
+			infrastructure = 4
+			air_base = 2
+			1349 = {
+				naval_base = 5
+			}
+		}
+	}
+	resources={
+		tungsten = 96
+	}
+	provinces={
+		1349
+	}
+	buildings_max_level_factor=1.000
+	local_supplies=8.000
+}

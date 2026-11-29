@@ -668,6 +668,43 @@ NRR_rebuild_category = {
 }
 
 NRR_reunite_and_librate_world_category = {
+	NRR_abolish_unequal_treaties = {
+		icon = GFX_decision_eng_imperial_federation
+		cost = 50
+		fire_only_once = yes
+
+		allowed = {
+			tag = NRR
+		}
+		visible = {
+			tag = NRR
+			any_state = {
+				has_state_flag = NRR_tiger_renounced_raj_core
+			}
+		}
+		available = {
+			tag = NRR
+			NOT = { country_exists = MOE }
+		}
+
+		complete_effect = {
+			every_state = {
+				limit = {
+					has_state_flag = NRR_tiger_renounced_raj_core
+				}
+				add_core_of = NRR
+				clr_state_flag = NRR_tiger_renounced_raj_core
+			}
+			if = {
+				limit = { has_idea = NRR_tiger_debt_mumbai }
+				remove_ideas = NRR_tiger_debt_mumbai
+			}
+			clr_country_flag = tiger_pledge_mumbai
+			add_war_support = 0.05
+			custom_effect_tooltip = NRR_abolish_unequal_treaties_tt
+		}
+	}
+
 	NRR_take_the_island_back_from_ENG = {
 		cost = 0
 		days_remove = 21

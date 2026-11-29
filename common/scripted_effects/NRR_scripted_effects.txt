@@ -1,0 +1,851 @@
+# === Merged from NRR_parliament_effects.txt ===
+# ========================================================
+#  NRR Parliament Scripted Effects
+# ========================================================
+
+NRR_init_parliament_if_needed = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = NRR_parliament_initialized }
+		}
+		set_country_flag = NRR_parliament_initialized
+
+		# Default House Seats (Total = 350)
+		set_variable = { NRR_seats_dem = 175 }
+		set_variable = { NRR_seats_soc = 95 }
+		set_variable = { NRR_seats_peo = 80 }
+		set_variable = { NRR_seats_rec = 0 }
+
+		# Default Senate Seats (Total = 50)
+		set_variable = { NRR_sen_seats_dem = 21 }
+		set_variable = { NRR_sen_seats_peo = 18 }
+		set_variable = { NRR_sen_seats_soc = 11 }
+		set_variable = { NRR_sen_seats_rec = 0 }
+
+		# Default: No Active Bill ("暂无正在审议的法案")
+		clr_country_flag = NRR_has_active_bill
+		set_variable = { NRR_active_bill_id = 0 }
+		set_variable = { NRR_bill_days_left = 0 }
+
+		# Initial Supporting Members = 0 (House & Senate)
+		set_variable = { NRR_bill_yes_dem = 0 }
+		set_variable = { NRR_bill_yes_soc = 0 }
+		set_variable = { NRR_bill_yes_peo = 0 }
+		set_variable = { NRR_bill_yes_rec = 0 }
+		set_variable = { NRR_sen_bill_yes_dem = 0 }
+		set_variable = { NRR_sen_bill_yes_soc = 0 }
+		set_variable = { NRR_sen_bill_yes_peo = 0 }
+		set_variable = { NRR_sen_bill_yes_rec = 0 }
+	}
+}
+
+NRR_calculate_parliament_all = {
+	NRR_calculate_house_dots = yes
+	NRR_calculate_senate_dots = yes
+	NRR_calculate_bill_votes = yes
+}
+
+NRR_calculate_house_dots = {
+	clear_array = NRR_house_dots
+
+	# 1. Reconstruction Committee (Left / Frame 4)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_seats_rec } }
+		add_to_array = { array = NRR_house_dots value = 4 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 2. Socialist Party (Centre-Left / Frame 2)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_seats_soc } }
+		add_to_array = { array = NRR_house_dots value = 2 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 3. Democratic Republic Party (Centre-Right / Frame 1)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_seats_dem } }
+		add_to_array = { array = NRR_house_dots value = 1 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 4. People's Party (Right / Frame 3 - Grey)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_seats_peo } }
+		add_to_array = { array = NRR_house_dots value = 3 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 5. Fill remainder up to 350 (Frame 5 - Dark slate/empty)
+	while_loop_effect = {
+		limit = { check_variable = { NRR_house_dots^num < 350 } }
+		add_to_array = { array = NRR_house_dots value = 5 }
+	}
+}
+
+NRR_calculate_senate_dots = {
+	clear_array = NRR_senate_dots
+
+	# 1. Reconstruction Committee (Left / Frame 4)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_sen_seats_rec } }
+		add_to_array = { array = NRR_senate_dots value = 4 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 2. Socialist Party (Centre-Left / Frame 2)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_sen_seats_soc } }
+		add_to_array = { array = NRR_senate_dots value = 2 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 3. Democratic Republic Party (Centre-Right / Frame 1)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_sen_seats_dem } }
+		add_to_array = { array = NRR_senate_dots value = 1 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 4. People's Party (Right / Frame 3 - Grey)
+	set_temp_variable = { t_idx = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_idx < NRR_sen_seats_peo } }
+		add_to_array = { array = NRR_senate_dots value = 3 }
+		add_to_temp_variable = { t_idx = 1 }
+	}
+
+	# 5. Fill remainder up to 50
+	while_loop_effect = {
+		limit = { check_variable = { NRR_senate_dots^num < 50 } }
+		add_to_array = { array = NRR_senate_dots value = 5 }
+	}
+}
+
+NRR_calculate_bill_votes = {
+	# Clamp supporting members to each party's current House seats
+	clamp_variable = { var = NRR_bill_yes_dem min = 0 max = NRR_seats_dem }
+	clamp_variable = { var = NRR_bill_yes_soc min = 0 max = NRR_seats_soc }
+	clamp_variable = { var = NRR_bill_yes_peo min = 0 max = NRR_seats_peo }
+	clamp_variable = { var = NRR_bill_yes_rec min = 0 max = NRR_seats_rec }
+
+	# House Projected Yes Votes = sum of supporting members across parties
+	set_temp_variable = { temp_house_yes = NRR_bill_yes_dem }
+	add_to_temp_variable = { temp_house_yes = NRR_bill_yes_soc }
+	add_to_temp_variable = { temp_house_yes = NRR_bill_yes_peo }
+	add_to_temp_variable = { temp_house_yes = NRR_bill_yes_rec }
+	set_variable = { NRR_house_yes_votes = temp_house_yes }
+
+	# Progress Bar Percentage (0 to 100 for HOI4 progressbartype frame)
+	set_variable = { NRR_vote_progress_pct = NRR_house_yes_votes }
+	multiply_variable = { NRR_vote_progress_pct = 100 }
+	divide_variable = { NRR_vote_progress_pct = 350 }
+	round_variable = NRR_vote_progress_pct
+	clamp_variable = { var = NRR_vote_progress_pct min = 0 max = 100 }
+
+	# Clamp supporting members to each party's current Senate seats
+	clamp_variable = { var = NRR_sen_bill_yes_dem min = 0 max = NRR_sen_seats_dem }
+	clamp_variable = { var = NRR_sen_bill_yes_soc min = 0 max = NRR_sen_seats_soc }
+	clamp_variable = { var = NRR_sen_bill_yes_peo min = 0 max = NRR_sen_seats_peo }
+	clamp_variable = { var = NRR_sen_bill_yes_rec min = 0 max = NRR_sen_seats_rec }
+
+	# Senate Projected Yes Votes = sum of Senate supporting members across parties
+	set_temp_variable = { temp_sen_yes = NRR_sen_bill_yes_dem }
+	add_to_temp_variable = { temp_sen_yes = NRR_sen_bill_yes_soc }
+	add_to_temp_variable = { temp_sen_yes = NRR_sen_bill_yes_peo }
+	add_to_temp_variable = { temp_sen_yes = NRR_sen_bill_yes_rec }
+	set_variable = { NRR_senate_yes_votes = temp_sen_yes }
+}
+
+# Lobbying Effects (+5 House members per click; Senate support is strictly script-controlled)
+NRR_lobby_dem_effect = {
+	add_political_power = -20
+	add_to_variable = { NRR_bill_yes_dem = 5 }
+	clamp_variable = { var = NRR_bill_yes_dem min = 0 max = NRR_seats_dem }
+	NRR_calculate_bill_votes = yes
+}
+
+NRR_lobby_soc_effect = {
+	add_political_power = -25
+	add_to_variable = { NRR_bill_yes_soc = 5 }
+	clamp_variable = { var = NRR_bill_yes_soc min = 0 max = NRR_seats_soc }
+	NRR_calculate_bill_votes = yes
+}
+
+NRR_lobby_peo_effect = {
+	add_political_power = -30
+	add_to_variable = { NRR_bill_yes_peo = 5 }
+	clamp_variable = { var = NRR_bill_yes_peo min = 0 max = NRR_seats_peo }
+	NRR_calculate_bill_votes = yes
+}
+
+NRR_lobby_rec_effect = {
+	add_political_power = -25
+	add_to_variable = { NRR_bill_yes_rec = 5 }
+	clamp_variable = { var = NRR_bill_yes_rec min = 0 max = NRR_seats_rec }
+	NRR_calculate_bill_votes = yes
+}
+
+# Helper: Start bill countdown (if NRR_bill_days_left wasn't set by the bill, default to 42 days)
+NRR_start_bill_vote = {
+	set_country_flag = NRR_has_active_bill
+	if = {
+		limit = {
+			NOT = { check_variable = { NRR_bill_days_left > 0 } }
+		}
+		set_variable = { NRR_bill_days_left = 42 }
+	}
+	NRR_calculate_bill_votes = yes
+}
+
+# Helper: Clear active bill and return to "暂无正在审议的法案"
+NRR_clear_active_bill = {
+	clr_country_flag = NRR_has_active_bill
+	set_variable = { NRR_active_bill_id = 0 }
+	set_variable = { NRR_bill_days_left = 0 }
+	set_variable = { NRR_bill_yes_dem = 0 }
+	set_variable = { NRR_bill_yes_soc = 0 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+	set_variable = { NRR_sen_bill_yes_dem = 0 }
+	set_variable = { NRR_sen_bill_yes_soc = 0 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+	NRR_calculate_bill_votes = yes
+}
+
+# Voting Resolution Effect (Triggered automatically when 42-day countdown reaches 0)
+NRR_call_vote_effect = {
+	custom_effect_tooltip = NRR_call_vote_resolution_tt
+
+	if = {
+		limit = {
+			has_country_flag = NRR_has_senate
+		}
+		# Bicameral System: Must pass BOTH House (>= 176) and Senate (>= 26)
+		if = {
+			limit = {
+				check_variable = { NRR_house_yes_votes > 175 }
+				check_variable = { NRR_senate_yes_votes > 25 }
+			}
+			NRR_bill_pass_success_effect = yes
+		}
+		else = {
+			NRR_bill_pass_fail_effect = yes
+		}
+	}
+	else = {
+		# Unicameral System: Only needs House (>= 176)
+		if = {
+			limit = {
+				check_variable = { NRR_house_yes_votes > 175 }
+			}
+			NRR_bill_pass_success_effect = yes
+		}
+		else = {
+			NRR_bill_pass_fail_effect = yes
+		}
+	}
+
+	# Return to idle state ("暂无正在审议的法案") regardless of pass or fail
+	NRR_clear_active_bill = yes
+}
+
+NRR_bill_pass_success_effect = {
+	add_stability = 0.05
+	add_political_power = 60
+	NRR_apply_bill_pass_effects = yes
+}
+
+NRR_bill_pass_fail_effect = {
+	add_stability = -0.05
+	add_political_power = -30
+	NRR_apply_bill_fail_effects = yes
+}
+
+# ========================================================
+#  【法案专属效果区】—— 每次新增法案只需修改下面三个部分
+# ========================================================
+
+# 1) 法案通过后的专属效果（42天倒计时结束且赞成票达标时自动触发）
+NRR_apply_bill_pass_effects = {
+	# --- 1号法案通过效果 ---
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 1 } }
+		set_country_flag = NRR_bill_1_passed # 记录“1号法案已通过”标记，方便国策/事件检查
+		# 你也可以在这里继续加效果，比如：
+		# add_ideas = 你的国家精神ID
+		# country_event = { id = 你的事件ID }
+	}
+
+	# --- 如果以后有2号法案，取消下面注释并照着改即可 ---
+	# if = {
+	# 	limit = { check_variable = { NRR_active_bill_id = 2 } }
+	# 	set_country_flag = NRR_bill_2_passed
+	# }
+}
+
+# 2) 法案被否决后的专属效果（42天倒计时结束但赞成票未达标时自动触发）
+NRR_apply_bill_fail_effects = {
+	# --- 1号法案否决效果 ---
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 1 } }
+		set_country_flag = NRR_bill_1_failed # 记录“1号法案被否决”标记（可选）
+		# 你也可以在这里加惩罚或后续事件，比如：
+		# country_event = { id = 你的否决后事件ID }
+	}
+}
+
+# 3) 【提交法案入口】—— 在国策 completion_reward 或事件 option 里直接写：
+#    NRR_submit_bill_1 = yes
+NRR_submit_bill_1 = {
+	NRR_init_parliament_if_needed = yes   # 确保议会变量已初始化（防止玩家还没点开过议会界面）
+	set_variable = { NRR_active_bill_id = 1 } # 告诉议会当前审议的是“1号法案”（对应 sloc 里的 NRR_BILL_1_TITLE / DESC）
+
+	# 设定【众议院】各党派在议案刚提出时的初始支持人数（你可以按剧情自由调整数字）
+	set_variable = { NRR_bill_yes_dem = 100 } # 众议院民共党初始支持人数（当前上限175）
+	set_variable = { NRR_bill_yes_soc = 50 }  # 众议院社会党初始支持人数（当前上限95）
+	set_variable = { NRR_bill_yes_peo = 10 }  # 众议院人民党初始支持人数（当前上限80）
+	set_variable = { NRR_bill_yes_rec = 0 }   # 众议院国家重建委员会初始支持人数（没有委员会时保持0即可）
+
+	# 设定【参议院】各党派在议案刚提出时的初始支持人数（若实行两院制时生效）
+	set_variable = { NRR_sen_bill_yes_dem = 12 } # 参议院民共党初始支持人数（初始上限21）
+	set_variable = { NRR_sen_bill_yes_soc = 6 }  # 参议院社会党初始支持人数（初始上限11）
+	set_variable = { NRR_sen_bill_yes_peo = 3 }  # 参议院人民党初始支持人数（初始上限18）
+	set_variable = { NRR_sen_bill_yes_rec = 0 }  # 参议院国家重建委员会初始支持人数（没有委员会时保持0即可）
+
+	# 独立设定本法案的审议倒计时天数（比如改成 30、42、60 等）
+	set_variable = { NRR_bill_days_left = 42 }
+
+	NRR_start_bill_vote = yes             # 激活议案标记 + 立即刷新赞成票数与进度条
+}
+
+# --- 以后要加2号法案时，把上面 NRR_submit_bill_1 复制一遍，改名为 NRR_submit_bill_2 并把 ID 改成 2 即可 ---
+
+# === Merged from NRR_night_raid_effects.txt ===
+# ========================================================
+#  NRR Night Raid HQ Scripted Effects (夜袭部队总部)
+# ========================================================
+
+NRR_init_night_raid_if_needed = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = NRR_night_raid_initialized }
+		}
+		set_country_flag = NRR_night_raid_initialized
+		set_variable = { NRR_nr_ap = 10 }
+		set_variable = { NRR_nr_hq_level = 0 }
+		set_variable = { NRR_nr_training_level = 0 }
+		set_variable = { NRR_nr_equip_level = 0 }
+		set_variable = { NRR_nr_budget_level = 0 }
+		set_variable = { NRR_nr_selected_op = 0 }
+		NRR_nr_recalc_ap_gain = yes
+	}
+}
+
+NRR_nr_recalc_ap_gain = {
+	# 基础每月增长 4 点 + 总部规模每级 +2 点 + 预算档位每级 +2 点
+	set_variable = { NRR_nr_ap_gain = 4 }
+
+	set_temp_variable = { t_hq = NRR_nr_hq_level }
+	multiply_temp_variable = { t_hq = 2 }
+	add_to_variable = { NRR_nr_ap_gain = t_hq }
+
+	set_temp_variable = { t_bud = NRR_nr_budget_level }
+	multiply_temp_variable = { t_bud = 2 }
+	add_to_variable = { NRR_nr_ap_gain = t_bud }
+}
+
+# --- 1. 扩建总部规模 (最多3次，每月限1次，每次100圣杯盾，第2/3次各+1特工位) ---
+NRR_nr_upgrade_hq_effect = {
+	NRR_init_night_raid_if_needed = yes
+	COST_100_UBS_LOAD = yes
+	set_country_flag = NRR_nr_hq_monthly_cd
+	add_to_variable = { NRR_nr_hq_level = 1 }
+	NRR_nr_recalc_ap_gain = yes
+
+	if = {
+		limit = { check_variable = { NRR_nr_hq_level = 2 } }
+		add_ideas = NRR_nr_hq_operative_1_idea
+	}
+	else_if = {
+		limit = { check_variable = { NRR_nr_hq_level = 3 } }
+		swap_ideas = {
+			remove_idea = NRR_nr_hq_operative_1_idea
+			add_idea = NRR_nr_hq_operative_2_idea
+		}
+	}
+}
+
+# --- 2. 机构人员特训 (最多5次，每月限1次，每次100圣杯盾，从左向右解锁“特工训练”分支) ---
+NRR_nr_upgrade_train_effect = {
+	NRR_init_night_raid_if_needed = yes
+	COST_100_UBS_LOAD = yes
+	set_country_flag = NRR_nr_train_monthly_cd
+	add_to_variable = { NRR_nr_training_level = 1 }
+
+	if = {
+		limit = { has_intelligence_agency = no }
+		create_intelligence_agency = yes
+	}
+	if = {
+		limit = {
+			check_variable = { NRR_nr_training_level = 1 }
+			NOT = { has_done_agency_upgrade = upgrade_training_centers }
+		}
+		upgrade_intelligence_agency = upgrade_training_centers
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_training_level = 2 }
+			NOT = { has_done_agency_upgrade = upgrade_commando_training }
+		}
+		upgrade_intelligence_agency = upgrade_commando_training
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_training_level = 3 }
+			NOT = { has_done_agency_upgrade = upgrade_interrogation_techniques }
+		}
+		upgrade_intelligence_agency = upgrade_interrogation_techniques
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_training_level = 4 }
+			NOT = { has_done_agency_upgrade = upgrade_diplo_training }
+		}
+		upgrade_intelligence_agency = upgrade_diplo_training
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_training_level = 5 }
+			NOT = { has_done_agency_upgrade = upgrade_psycho_warfare }
+		}
+		upgrade_intelligence_agency = upgrade_psycho_warfare
+	}
+}
+
+# --- 3. 更新人员设备 (最多5次，每月限1次，每次100圣杯盾，从左向右解锁“行动”分支) ---
+NRR_nr_upgrade_equip_effect = {
+	NRR_init_night_raid_if_needed = yes
+	COST_100_UBS_LOAD = yes
+	set_country_flag = NRR_nr_equip_monthly_cd
+	add_to_variable = { NRR_nr_equip_level = 1 }
+
+	if = {
+		limit = { has_intelligence_agency = no }
+		create_intelligence_agency = yes
+	}
+	if = {
+		limit = {
+			check_variable = { NRR_nr_equip_level = 1 }
+			NOT = { has_done_agency_upgrade = upgrade_blueprint_stealing }
+		}
+		upgrade_intelligence_agency = upgrade_blueprint_stealing
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_equip_level = 2 }
+			NOT = { has_done_agency_upgrade = upgrade_portable_radios }
+		}
+		upgrade_intelligence_agency = upgrade_portable_radios
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_equip_level = 3 }
+			NOT = { has_done_agency_upgrade = upgrade_invisible_ink }
+		}
+		upgrade_intelligence_agency = upgrade_invisible_ink
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_equip_level = 4 }
+			NOT = { has_done_agency_upgrade = upgrade_plastic_explosives }
+		}
+		upgrade_intelligence_agency = upgrade_plastic_explosives
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR_nr_equip_level = 5 }
+			NOT = { has_done_agency_upgrade = upgrade_suicide_pills }
+		}
+		upgrade_intelligence_agency = upgrade_suicide_pills
+	}
+}
+
+# --- 4/5. 追加 / 削减特别行动预算 (相对基准最多增减各3档 / 每月±6点) ---
+NRR_nr_budget_up_effect = {
+	NRR_init_night_raid_if_needed = yes
+	COST_100_UBS_LOAD = yes
+	add_to_variable = { NRR_nr_budget_level = 1 }
+	clamp_variable = { var = NRR_nr_budget_level min = -3 max = 3 }
+	NRR_nr_recalc_ap_gain = yes
+}
+
+NRR_nr_budget_down_effect = {
+	NRR_init_night_raid_if_needed = yes
+	add_to_variable = { ubs_save = 50 }
+	subtract_from_variable = { NRR_nr_budget_level = 1 }
+	clamp_variable = { var = NRR_nr_budget_level min = -3 max = 3 }
+	NRR_nr_recalc_ap_gain = yes
+}
+
+# --- 执行任务：先选目标国 -> 再选行动内容 -> 最后选级别启动 20 天任务倒计时 ---
+NRR_nr_execute_mission_effect = {
+	NRR_init_night_raid_if_needed = yes
+
+	# 1. 扣除行动点（秘密=1点，机密=3点，绝密=5点）
+	if = {
+		limit = { check_variable = { NRR_nr_exec_tier = 1 } }
+		subtract_from_variable = { NRR_nr_ap = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { NRR_nr_exec_tier = 2 } }
+		subtract_from_variable = { NRR_nr_ap = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { NRR_nr_exec_tier = 3 } }
+		subtract_from_variable = { NRR_nr_ap = 5 }
+	}
+	clamp_variable = { var = NRR_nr_ap min = 0 max = 200 }
+
+	# 2. 锁定本次任务参数并启动 20 天执行倒计时
+	set_variable = { NRR_nr_active_op = NRR_nr_selected_op }
+	set_variable = { NRR_nr_active_tier = NRR_nr_exec_tier }
+	set_variable = { NRR_nr_active_target = NRR_nr_target_country }
+	set_variable = { NRR_nr_mission_days_left = 20 }
+	set_variable = { NRR_nr_mission_progress = 0 }
+	set_country_flag = NRR_nr_mission_active
+}
+
+# --- 每日推进 20 天夜袭任务进度条，到期按成功率弹出成功/失败事件 ---
+NRR_nr_daily_mission_tick = {
+	if = {
+		limit = {
+			has_country_flag = NRR_nr_mission_active
+		}
+		subtract_from_variable = { NRR_nr_mission_days_left = 1 }
+		add_to_variable = { NRR_nr_mission_progress = 5 }
+		clamp_variable = { var = NRR_nr_mission_progress min = 0 max = 100 }
+
+		if = {
+			limit = {
+				check_variable = { NRR_nr_mission_days_left < 1 }
+			}
+			clr_country_flag = NRR_nr_mission_active
+			set_variable = { NRR_nr_mission_days_left = 0 }
+			set_variable = { NRR_nr_mission_progress = 0 }
+
+			# 按级别成功率判定：秘密 60%，机密 80%，绝密 100%
+			if = {
+				limit = { check_variable = { NRR_nr_active_tier = 1 } }
+				random_list = {
+					60 = { country_event = { id = NRR_night_raid.1 } }
+					40 = { country_event = { id = NRR_night_raid.2 } }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { NRR_nr_active_tier = 2 } }
+				random_list = {
+					80 = { country_event = { id = NRR_night_raid.1 } }
+					20 = { country_event = { id = NRR_night_raid.2 } }
+				}
+			}
+			else = {
+				country_event = { id = NRR_night_raid.1 }
+			}
+		}
+	}
+}
+
+NRR_nr_clear_active_mission_vars = {
+	clear_variable = NRR_nr_active_op
+	clear_variable = NRR_nr_active_tier
+	clear_variable = NRR_nr_active_target
+}
+
+NRR_nr_apply_selected_op_effect = {
+	var:NRR_nr_active_target = {
+		if = {
+			limit = { ROOT = { check_variable = { NRR_nr_active_op = 1 } } }
+			# 1. 袭击敌将领：令目标国任意一位未负伤的陆军将领负伤 30 日
+			if = {
+				limit = { any_army_leader = { NOT = { has_trait = wounded } } }
+				random_army_leader = {
+					limit = { NOT = { has_trait = wounded } }
+					add_timed_unit_leader_trait = {
+						trait = wounded
+						days = 30
+					}
+				}
+			}
+			else = {
+				random_army_leader = {
+					add_timed_unit_leader_trait = {
+						trait = wounded
+						days = 30
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { ROOT = { check_variable = { NRR_nr_active_op = 2 } } }
+			# 2. 获取敌军情报：使 NRR 对目标国的陆军情报提升 +50%
+			ROOT = {
+				add_intel = {
+					target = PREV
+					army_intel = 50
+				}
+			}
+		}
+		else_if = {
+			limit = { ROOT = { check_variable = { NRR_nr_active_op = 3 } } }
+			# 3. 破坏敌工业设施：令目标国任一省份民用/军用工厂遭受破坏（暂定 0.5 级，可在下面改小数）
+			if = {
+				limit = { any_owned_state = { is_controlled_by = PREV  industrial_complex > 0 } }
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 0 }
+					damage_building = {
+						type = industrial_complex
+						damage = 0.5
+					}
+				}
+			}
+			else_if = {
+				limit = { any_owned_state = { is_controlled_by = PREV  arms_factory > 0 } }
+				random_owned_controlled_state = {
+					limit = { arms_factory > 0 }
+					damage_building = {
+						type = arms_factory
+						damage = 0.5
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { ROOT = { check_variable = { NRR_nr_active_op = 4 } } }
+			# 4. 扰乱敌社会秩序：降低目标国稳定度 -10%
+			add_stability = -0.10
+		}
+		else_if = {
+			limit = { ROOT = { check_variable = { NRR_nr_active_op = 5 } } }
+			# 5. 瘫痪敌特务机构：给予目标国持续 60 天的情报获取与特工效率削弱 debuff
+			add_timed_idea = {
+				idea = NRR_nr_intel_paralyzed_idea
+				days = 60
+			}
+		}
+	}
+}
+
+# === Merged from NRR_tiger_effects.txt ===
+# ========================================================
+#  与虎谋皮 · Scripted Effects (NRR vs MOE -> ENG)
+# ========================================================
+
+# 更新全局差值变量 global.MOE_tiger_lead = MOE.tiger_score - NRR.tiger_score（供 AI 权重读取）
+NRR_MOE_tiger_update_lead = {
+	set_variable = { global.MOE_tiger_lead = MOE.tiger_score }
+	subtract_from_variable = { global.MOE_tiger_lead = NRR.tiger_score }
+}
+
+# 启动“与虎谋皮”系统（由开局第 7 天事件调用）
+NRR_MOE_tiger_start_system = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = NRR_MOE_tiger_started }
+		}
+		set_global_flag = NRR_MOE_tiger_started
+		set_global_flag = NRR_MOE_tiger_active
+		NRR = {
+			set_variable = { tiger_score = 0 }
+			activate_mission = NRR_MOE_tiger_mission
+		}
+		MOE = {
+			set_variable = { tiger_score = 0 }
+			activate_mission = NRR_MOE_tiger_mission
+		}
+		NRR_MOE_tiger_update_lead = yes
+	}
+}
+
+# 180 天倒计时结束：判定圣杯王国（ENG）承认归属（最低门槛 30 分，平分偏袒 MOE）
+NRR_MOE_tiger_resolve_bidding = {
+	set_global_flag = NRR_MOE_tiger_ended
+	clr_global_flag = NRR_MOE_tiger_active
+
+	if = {
+		limit = {
+			check_variable = { NRR.tiger_score < 30 }
+			check_variable = { MOE.tiger_score < 30 }
+		}
+		# 双方均未达到最低门槛：ENG 保持冷眼旁观
+		set_global_flag = NRR_MOE_tiger_no_winner
+		NRR = { country_event = { id = NRR_tiger.4 } }
+		MOE = { country_event = { id = NRR_tiger.4 } }
+	}
+	else_if = {
+		limit = {
+			check_variable = { NRR.tiger_score > MOE.tiger_score }
+		}
+		# NRR 筹码更高，赢得圣杯王国承认
+		set_global_flag = NRR_MOE_tiger_winner_NRR
+		NRR = { country_event = { id = NRR_tiger.2 } }
+		MOE = { country_event = { id = NRR_tiger.3 } }
+	}
+	else = {
+		# MOE 筹码更高或平分（传统秩序方占优），赢得圣杯王国承认
+		set_global_flag = NRR_MOE_tiger_winner_MOE
+		MOE = { country_event = { id = NRR_tiger.2 } }
+		NRR = { country_event = { id = NRR_tiger.3 } }
+	}
+
+	# 若结算时双方已陷入战争，则立即发放战时胜负 Buff
+	if = {
+		limit = {
+			NRR = { has_war_with = MOE }
+		}
+		NRR_MOE_tiger_apply_wartime_buffs = yes
+	}
+}
+
+# 阶段一：当 MOE 与 NRR 陷入战争时，发放结算胜利/失败 Buff（只触发一次）
+NRR_MOE_tiger_apply_wartime_buffs = {
+	if = {
+		limit = {
+			has_global_flag = NRR_MOE_tiger_ended
+			NOT = { has_global_flag = NRR_MOE_tiger_wartime_applied }
+			NOT = { has_global_flag = NRR_MOE_tiger_no_winner }
+			NOT = { has_global_flag = NRR_MOE_tiger_table_flipped }
+		}
+		set_global_flag = NRR_MOE_tiger_wartime_applied
+
+		if = {
+			limit = { has_global_flag = NRR_MOE_tiger_winner_NRR }
+			NRR = {
+				add_timed_idea = { idea = NRR_tiger_winner_buff days = 365 }
+				add_stability = 0.10
+				add_political_power = 100
+				add_to_variable = { ubs_save = 300 }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ENG }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = ENG }
+				add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = ENG }
+			}
+			MOE = {
+				add_timed_idea = { idea = NRR_tiger_loser_debuff days = 180 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = NRR_MOE_tiger_winner_MOE }
+			MOE = {
+				add_timed_idea = { idea = NRR_tiger_winner_buff days = 365 }
+				add_stability = 0.10
+				add_political_power = 100
+				add_to_variable = { ubs_save = 300 }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = ENG }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = ENG }
+				add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = ENG }
+			}
+			NRR = {
+				add_timed_idea = { idea = NRR_tiger_loser_debuff days = 180 }
+			}
+		}
+	}
+}
+
+# 阶段二：当对手 TAG 被消灭（内战结束）后，由圣杯王国兑现之前许诺的让步负面 Buff
+NRR_MOE_tiger_collect_debts = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = NRR_MOE_tiger_debts_collected }
+			OR = {
+				has_country_flag = tiger_pledge_tariff
+				has_country_flag = tiger_pledge_railway
+				has_country_flag = tiger_pledge_debt
+				has_country_flag = tiger_pledge_access
+				has_country_flag = tiger_pledge_advisors
+				has_country_flag = tiger_pledge_mumbai
+				has_country_flag = tiger_pledge_sphere
+			}
+		}
+		set_country_flag = NRR_MOE_tiger_debts_collected
+		country_event = { id = NRR_tiger.7 days = 3 }
+	}
+}
+
+# 实际施加账本上的让步负面精神（在 NRR_tiger.7 选项中调用）
+NRR_MOE_tiger_apply_pledged_debuffs = {
+	if = {
+		limit = { has_country_flag = tiger_pledge_tariff }
+		add_timed_idea = { idea = NRR_tiger_debt_tariff days = 365 }
+	}
+	if = {
+		limit = { has_country_flag = tiger_pledge_railway }
+		add_timed_idea = { idea = NRR_tiger_debt_railway days = 365 }
+	}
+	if = {
+		limit = { has_country_flag = tiger_pledge_debt }
+		add_timed_idea = { idea = NRR_tiger_debt_war_debt days = 365 }
+	}
+	if = {
+		limit = { has_country_flag = tiger_pledge_access }
+		give_military_access = ENG
+		if = {
+			limit = { country_exists = RAJ }
+			give_military_access = RAJ
+		}
+		add_timed_idea = { idea = NRR_tiger_debt_access days = 365 }
+	}
+	if = {
+		limit = { has_country_flag = tiger_pledge_advisors }
+		add_timed_idea = { idea = NRR_tiger_debt_advisors days = 365 }
+	}
+	if = {
+		limit = { has_country_flag = tiger_pledge_mumbai }
+		add_timed_idea = { idea = NRR_tiger_debt_mumbai days = 365 }
+	}
+	if = {
+		limit = { has_country_flag = tiger_pledge_sphere }
+		add_timed_idea = { idea = NRR_tiger_debt_sphere days = 365 }
+	}
+}
+
+# 清空当前国家所有未兑现的让步账本（用于 ANR 跳反掀桌）
+NRR_MOE_tiger_clear_all_pledges = {
+	clr_country_flag = tiger_pledge_tariff
+	clr_country_flag = tiger_pledge_railway
+	clr_country_flag = tiger_pledge_debt
+	clr_country_flag = tiger_pledge_access
+	clr_country_flag = tiger_pledge_advisors
+	clr_country_flag = tiger_pledge_mumbai
+	clr_country_flag = tiger_pledge_sphere
+}
+
+# ========================================================
+#  【ANR 跳反专属接口（方案 A：何须再与虎谋皮？）】
+#  用法：在你剧情中艾斯德斯/ANR 跳反加入 NRR 时，只需写以下任意一句即可自动触发：
+#    set_global_flag = NRR_ANR_defected
+#  或直接调用：
+#    NRR_MOE_tiger_trigger_anr_override = yes
+# ========================================================
+NRR_MOE_tiger_trigger_anr_override = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = NRR_ANR_defected_handled }
+		}
+		set_global_flag = NRR_ANR_defected
+		set_global_flag = NRR_ANR_defected_handled
+		set_global_flag = NRR_MOE_tiger_ended
+		clr_global_flag = NRR_MOE_tiger_active
+		NRR = {
+			country_event = { id = NRR_tiger.6 days = 1 }
+		}
+	}
+}

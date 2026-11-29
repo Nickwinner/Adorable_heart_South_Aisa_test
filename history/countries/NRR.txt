@@ -58,6 +58,7 @@ recruit_character = NRR_Saha
 
 set_country_flag = NRR_start_focus
 set_country_flag = NRR_night_raid_unlocked
+set_variable = { deputy_country_leader_var = token:NRR_chitong }
 
 if = {
 	limit = { has_dlc = "La Resistance" }

@@ -41,6 +41,7 @@ recruit_character = LOS_maizuru
 recruit_character = LOS_knotweed
 recruit_character = LOS_namiri
 
+set_variable = { deputy_country_leader_var = token:LOS_MLXE }
 
 set_country_flag = LOS_culinary_unlocked
 

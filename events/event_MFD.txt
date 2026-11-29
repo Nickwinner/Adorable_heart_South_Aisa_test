@@ -1,0 +1,48 @@
+add_namespace = MFD.event
+
+country_event = {
+    
+	id =  MFD.event.300
+
+	title = MFD.event.300.t
+	desc = MFD.event.300.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+	    name = MFD.event.300.a
+
+		NRR = { country_event = generic.2 }
+	}
+}
+
+# 开局 540 天后：若 MFD 与 LOS 均为 AI，MFD 获得 LOS 控制省份核心并向 LOS 宣战
+country_event = {
+	id = MFD.event.301
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		country_exists = MFD
+		country_exists = LOS
+		MFD = { is_ai = yes }
+		LOS = { is_ai = yes }
+		NOT = { MFD = { has_war_with = LOS } }
+	}
+
+	immediate = {
+		MFD = {
+			every_state = {
+				limit = {
+					is_controlled_by = LOS
+				}
+				add_core_of = MFD
+			}
+			declare_war_on = {
+				target = LOS
+				type = annex_everything
+			}
+		}
+	}
+}

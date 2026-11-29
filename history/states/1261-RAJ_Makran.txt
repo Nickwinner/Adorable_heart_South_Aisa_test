@@ -4,8 +4,11 @@ state={
 	manpower=330000
 	state_category = one
 	history = {
+		set_state_flag = is_whole_Tresen_state_area
+		set_state_flag = is_PAK_state_area
 		add_core_of = PAK
 		owner = MOE
+		add_core_of = NRR
 		add_core_of = MOE
 		set_state_flag = TAMZDQ
 		add_to_array = { state_victory_points = 12774 }
@@ -15,7 +18,7 @@ state={
 		}
 	}
 	provinces={
-		1179 7917 12774 13594 15989 18883 15990 15991
+		1179 7272 7917 12774 13594 15989 15990 15991 18883
 	}
 	buildings_max_level_factor=1.000
 	local_supplies=0.000

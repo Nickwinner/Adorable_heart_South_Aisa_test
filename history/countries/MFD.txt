@@ -42,6 +42,8 @@ recruit_character = MFD_Yuuki_Wakura
 recruit_character = MFD_Shushu_Suruga
 recruit_character = MFD_Nei_Ookawamura
 
+set_variable = { deputy_country_leader_var = token:MFD_Azuma_Fubuki }
+
 
 add_ideas = {
 	volunteer_only

@@ -18,6 +18,16 @@ HUN_EMPIRE = {
     color_ui = rgb { 255 255 255 }
 }
 
+AUS_EMPIRE = {
+    color = rgb { 194 198 215 }
+    color_ui = rgb { 255 255 255 }
+}
+
+GER_HRR = {
+    color = rgb { 194 198 215 }
+    color_ui = rgb { 255 255 255 }
+}
+
 AUS_NOT_WHITE = {
     color = rgb { 249 126 98 }
     color_ui = rgb { 255 164 127 }
@@ -156,16 +166,6 @@ HRE_UNIFIED = {
 }
 
 NOR_reichskommissariat = {
-    color = rgb { 115 115 115 }
-    color_ui = rgb { 122 145 93 }
-}
-
-HOL_reichskommissariat = {
-    color = rgb { 115 115 115 }
-    color_ui = rgb { 122 145 93 }
-}
-
-BEL_reichskommissariat = {
     color = rgb { 115 115 115 }
     color_ui = rgb { 122 145 93 }
 }
@@ -337,11 +337,6 @@ SOV_russia = {
     color_ui = rgb { 72 143 68 }
 }
 
-HOL_benelux_unified = {
-    color = rgb { 255 128 0 }
-    color_ui = rgb { 255 128 0 }
-}
-
 SPR_nationalist_spain = {
     color = rgb { 200 100 31 }
     color_ui = rgb { 245 123 38 }
@@ -435,10 +430,6 @@ ESU_POR_unified = {
     color_ui = rgb { 253  232  129 }
 }
 
-POR_empire = {
-    color = rgb { 128  160  15 }
-    color_ui = rgb { 19  83  180 }
-}
 GRE_dem_monarchy = {
     color = rgb { 93 181 227 }
     color_ui = rgb { 93 181 227 }
@@ -489,6 +480,11 @@ GRE_stalinist = {
     color_ui = rgb { 165 0 0 }
 }
 
+GRE_People_Republic = {
+    color = rgb { 229 16 16 }
+    color_ui = rgb { 229 16 16 }
+}
+
 GRE_byz_republic = {
     color = rgb { 93 181 227 }
     color_ui = rgb { 93 181 227 }
@@ -518,7 +514,6 @@ MAE_communism = {
     color = rgb { 35 65 153 }
     color_ui = rgb { 35 65 153 }
 }
-
 MAE_democratic = {
     color = rgb { 35 65 153 }
     color_ui = rgb { 35 65 153 }
@@ -663,7 +658,6 @@ BUL_zveno_bulgaria = {
     color = rgb { 215  210  204 }
     color_ui = rgb { 215  210  204 }
 }
-
 
 BUL_ff_bulgaria = {
     color = rgb { 158  36  30 }
@@ -989,6 +983,10 @@ RUS_junta = {#帝俄绿
     color = rgb { 64 128 0 }
     color_ui = rgb { 51 204 51 }
 }
+RUS_REP = {#帝俄绿
+    color = rgb { 64 128 0 }
+    color_ui = rgb { 51 204 51 }
+}
 KEM = {#帝俄绿
     color = rgb { 64 128 0 }
     color_ui = rgb { 51 204 51 }
@@ -1044,7 +1042,6 @@ German_Wastelandk = {
     color = rgb { 0	0 0	}
     color_ui = rgb { 0 0 0 }
 }
-
 
 ##奇多
 DVL_QD = {
@@ -1213,6 +1210,62 @@ FRG_SPQR = {
     color = rgb { 169 24 24 }
     color_ui = rgb { 169 24 24 }
 }
+FRG_USA_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_USA2_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_USA4_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_USA5_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_USA6_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_USA_EMPIRE_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_beimeijishuling_blue = {
+    color = rgb { 28 120 245 }
+    color_ui = rgb { 87 160 255 }
+}
+FRG_USA_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
+FRG_USA2_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
+FRG_USA4_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
+FRG_USA5_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
+FRG_USA6_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
+FRG_USA_EMPIRE_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
+FRG_beimeijishuling_red = {
+    color = rgb { 255 23 13 }
+    color_ui = rgb { 255 23 13 }
+}
 German_Fourth_Reich = {
     color = rgb { 54 54 54 }
     color_ui = rgb { 115 115 115 }
@@ -1224,7 +1277,7 @@ GER_reichskommissariat = {#专员辖区
 }
 
 ##幻想乡
-Gensokyo_Repulic = {
+Gensokyo_Republic = {
     color = rgb { 39 73 217 }
     color_ui = rgb { 39 73 217 }
 }
@@ -1276,7 +1329,6 @@ Gensokyo_SSF = {
     color = rgb { 175 13 0 }
     color_ui = rgb { 175 13 0 }
 }
-
 
 NPT_socialist = {
     color = rgb { 204 0 0 }
@@ -1384,11 +1436,6 @@ RHI_BDG = {
     color_ui = rgb { 138 155 116 }
 }
 
-PHI_NGD = {
-    color = rgb { 242 239 24 }
-    color_ui = rgb { 242 239 24 }
-}
-
 China_woker_empire = {
     color = rgb { 95 24 10 }
     color_ui = rgb { 95 24 10 }
@@ -1416,7 +1463,6 @@ AST = {
     color = rgb {  50 205 255 }
     color_ui = rgb {  50 205 255 }
 }
-
 KMK_puppet_usa = {
     color = rgb { 201 38 10 }
     color_ui = rgb { 201 38 10 }
@@ -1459,9 +1505,17 @@ CHI_federation = {
     color = rgb { 24 39 127 }
     color_ui = rgb { 24 39 127 }
 }
+KNM_democratic_1 = {
+    color = rgb { 276 172 237 }
+    color_ui = rgb { 35 210 247 }
+}
 RLZC = {
     color = rgb { 255 30 0 }
     color_ui = rgb {255 30 0 }
+}
+amzt = {
+    color = rgb { 236 142 197 }
+    color_ui = rgb { 128 63 93 }
 }
 hldg = {
     color = rgb { 100 -15 -15 }
@@ -1475,13 +1529,25 @@ XJLX = {
     color = rgb { 245 12 55 }
     color_ui = rgb { 178 34 60 }
 }
+LHS_xgtongyi_communism = {
+    color = rgb { 245 12 55 }
+    color_ui = rgb { 178 34 60 }
+}
+tygw = {
+    color = rgb { 246 81 175 }
+    color_ui = rgb { 246 81 175 }
+}
+szzx = {
+    color = rgb { 245 12 55 }
+    color_ui = rgb { 178 34 60 }
+}
 YZX = {
     color = rgb { 66  130  69 }
     color_ui = rgb { 94 95 164 }
 }
 LHS = {
-    color = { 66  113  69 }
-    color_ui = rgb { 265 61 61 }
+    color = rgb { 255 0 0 }
+    color_ui = rgb { 255 61 61 }
 }
 MGU_DEM = {
     color = rgb { 40 160 255 }
@@ -1618,46 +1684,195 @@ MOP_BYZ = {
     color = rgb { 149 45 102 }
     color_ui = rgb { 149 45 102 }
 }
+MOP_AST = {
+	color = rgb { 57 143 97 }
+	color_ui = rgb { 74 186 126 }
+}
+MOP_ANNAN = {
+	color = rgb { 230  223  50 }
+	color_ui = rgb { 230  223  50 }
+}
+MOP_INJ = {
+	color = rgb { 40  50  120 }
+	color_ui = rgb { 40  50  120 }
+}
+MOP_ARG = {
+	color = rgb { 145 157 236 }
+	color_ui = rgb { 189 204 255 }
+}
+MOP_AZT = {
+	color = rgb { 48  149  21 }
+	color_ui = rgb { 48  149  21 }
+}
+MOP_CAS = {
+	color = rgb { 185  215  255 }
+	color_ui = rgb { 185  215  255 }
+}
+MOP_CLB = {
+	color = rgb { 52 120 25 }
+	color_ui = rgb { 52 120 25 }
+}
+MOP_COK = {
+	color = rgb { 105  145  40 }
+	color_ui = rgb { 105  145  40 }
+}
+MOP_IJA = {
+	color = rgb { 125  92  110 }
+	color_ui = rgb { 125  92  110 }
+}
+MOP_IRO = {
+	color = rgb { 87  182  80 }
+	color_ui = rgb { 87  182  80 }
+}
+MOP_NAV = {
+	color = rgb { 126 180 154 }
+	color_ui = rgb { 126 180 154 }
+}
+MOP_QUE = {
+	color = rgb { 194  140  86 }
+	color_ui = rgb { 194  140  86 }
+}
+MOP_ARA = {
+	color = rgb { 102 120 225 }
+	color_ui = rgb { 102 120 225 }
+}
+MOP_TUP = {
+	color = rgb { 157 209 192 }
+	color_ui = rgb { 157 209 192 }
+}
+MOP_RAJ = {
+	color = rgb { 33  96  48 }
+	color_ui = rgb { 33  96  48 }
+}
 GXC_hjj = {
     color = rgb { 173 29 29 }
     color_ui = rgb { 173 29 29 }
+}
+HJJ_1 = {
+    color = rgb { 132  207  191 }
+    color_ui = rgb { 132  207  191 }
+}
+HJJ_2 = {
+	color = rgb { 245 12 55 }
+	color_ui = rgb { 178 34 60 }
+}
+HJJ_3 = {
+	color = rgb { 58  168  113 }
+	color_ui = rgb { 58  168  113 }
+}
+HJJ_4 = {
+	color = rgb { 167  33  62 }
+	color_ui = rgb { 167  33  62 }
+}
+HJJ_5 = {
+	color = rgb { 206  235  209 }
+	color_ui = rgb { 206  235  209 }
+}
+HJJ_6 = {
+	color = rgb { 219  44  21 }
+	color_ui = rgb { 219  44  21 }
+}
+HJJ_7 = {
+	color = rgb { 113  221  248 }
+	color_ui = rgb { 113  221  248 }
+}
+HJJ_8 = {
+	color = rgb { 57 113 228 }
+	color_ui = rgb { 74 147 255 }
+}
+HJJ_9 = {
+	color = rgb { 179  128  104 }
+	color_ui = rgb { 179  128  104 }
+}
+HJJ_10 = {
+	color = rgb { 140  169  183 }
+	color_ui = rgb { 140  169  183 }
+}
+HJJ_11 = {
+	color = rgb { 229  222  20 }
+	color_ui = rgb { 229  222  20 }
+}
+HJJ_12 = {
+    color = rgb { 95 24 10 }
+    color_ui = rgb { 95 24 10 }
 }
 GXC_CHEN = {
     color = rgb { 95 24 10 }
     color_ui = rgb { 95 24 10 }
 }
-
-NRR = {
-	color = rgb {  255 105 180 }
-	color_ui = rgb {  255 105 180 }
+Britain = {
+    color = rgb { 51 165 189 }
+    color_ui = rgb { 51 165 189 }
+}
+Yan_Empire = {
+    color = rgb { 192 44 5 }
+    color_ui = rgb { 192 44 5 }
+}
+DEN_Overlord_governor = {
+    color = rgb { 102 48 93 }
+    color_ui = rgb { 102 48 93 }
+}
+DEN_Overlord = {
+    color = rgb { 76  25  68 }
+    color_ui = rgb { 76  25  68 }
+}
+WUH_SUI = {
+    color = rgb { 65  8  8 }
+    color_ui = rgb { 65  8  8 }
 }
 
+##白夜同盟
+
+PAU_white_night = {
+    color = rgb { 142 196 315 }
+    color_ui = rgb { 205 225 245 }
+}
+
+PAQ_FLGD = {
+    color = rgb { 0 102 51 }
+    color_ui = rgb { 0 102 51 }
+}
+
+##超次元游汐（自 Neptune.txt 迁移）
+NPT_Neptune = {
+    color = rgb { 255 20 30 }
+    color_ui = rgb { 255 20 30 }
+}
+NPT_republic = {
+    color = rgb { 102 61 130 }
+    color_ui = rgb { 105 1 186 }
+}
+NPT_kingdom = {
+    color = rgb { 242 205 94 }
+    color_ui = rgb { 255 255 122 }
+}
+
+# === South Asia Submod ===
+NRR = {
+	color = rgb { 255 105 180 }
+	color_ui = rgb { 255 105 180 }
+}
 ANR = {
 	color = rgb { 65 105 225 }
-    color_ui = rgb { 65 105 225 }
+	color_ui = rgb { 65 105 225 }
 }
-
 MFD = {
-    color = { 255 228 181 }
-    color_ui = rgb {255 228 181}
+	color = rgb { 102 92 214 }
+	color_ui = rgb { 102 92 214 }
 }
-
 BLS = {
-    color = { 0 139 139 }
-    color_ui = rgb {0 139 139}
+	color = rgb { 32 198 214 }
+	color_ui = rgb { 32 198 214 }
 }
-
-RAJ = {
-    color = { 128 128 128 }
-    color_ui = rgb {128 128 128}
-}
-
 LOS = {
-    color = { 33 85 128 }
-    color_ui = rgb {33 85 128}
+	color = rgb { 238 196 48 }
+	color_ui = rgb { 238 196 48 }
 }
-
 MOE = {
-    color = rgb { 128 128 128 }
-    color_ui = rgb { 128 128 128 }
+	color = rgb { 128 128 128 }
+	color_ui = rgb { 128 128 128 }
+}
+RAJ = {
+	color = rgb { 128 128 128 }
+	color_ui = rgb { 128 128 128 }
 }

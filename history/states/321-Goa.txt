@@ -1,0 +1,25 @@
+state={
+	id=321
+	name="STATE_321"
+	manpower=740000
+	state_category = two
+	history = {
+		owner = RAJ
+		add_core_of = MOE
+		add_core_of = NRR
+		add_core_of = RAJ
+		add_to_array = { state_victory_points = 1273 }
+		victory_points = { 1273 1 }  ##果阿
+		buildings = {
+			infrastructure = 2
+			1273 = {
+				naval_base = 1
+			}
+		}
+	}
+	provinces={
+		1273
+	}
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

@@ -6,6 +6,8 @@ state = {
 
 	history = {
 		owner = RAJ
+		add_core_of = MOE
+		add_core_of = NRR
 		add_core_of = RAJ
 		add_to_array = { state_victory_points = 10149 }
 		victory_points = { 10149 1 }  ##本地治里

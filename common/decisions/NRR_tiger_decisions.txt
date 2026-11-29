@@ -49,29 +49,36 @@ NRR_MOE_tiger_category = {
 	#  一、政治与外交让步（轻档 · 可重复）
 	# ====================================================
 
-	# 1. 派遣秘密使团游说圣杯宫廷 (+5分, CD 20天)
+	# 1. 派遣秘密使团游说圣杯宫廷 (+5分, 占用1民工持续20天)
 	NRR_MOE_tiger_bid_envoy = {
 		icon = GFX_decision_generic_political_discourse
 		available = {
 			has_political_power > 34
-			check_variable = { ubs_save > 49 }
 		}
 		visible = {
 			has_global_flag = NRR_MOE_tiger_active
 			NOT = { has_global_flag = NRR_MOE_tiger_ended }
 		}
 		cost = 35
-		days_re_enable = 20
+		days_remove = 20
+
+		modifier = {
+			civilian_factory_use = 1
+		}
 
 		complete_effect = {
-			subtract_from_variable = { ubs_save = 50 }
 			add_to_variable = { tiger_score = 5 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_ADD_5_TT
 		}
 
 		ai_will_do = {
-			base = 8
+			base = 100
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -106,11 +113,16 @@ NRR_MOE_tiger_category = {
 			add_war_support = -0.05
 			add_to_variable = { tiger_score = 10 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_ADD_10_TT
 		}
 
 		ai_will_do = {
-			base = 6
+			base = 110
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -149,11 +161,16 @@ NRR_MOE_tiger_category = {
 			set_country_flag = tiger_pledge_tariff
 			add_to_variable = { tiger_score = 15 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_TARIFF_TT
 		}
 
 		ai_will_do = {
-			base = 7
+			base = 120
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -187,11 +204,16 @@ NRR_MOE_tiger_category = {
 			set_country_flag = tiger_pledge_railway
 			add_to_variable = { tiger_score = 15 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_RAILWAY_TT
 		}
 
 		ai_will_do = {
-			base = 6
+			base = 115
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -212,7 +234,10 @@ NRR_MOE_tiger_category = {
 		icon = GFX_decision_gre_paying_ifc_debt
 		available = {
 			NOT = { has_country_flag = tiger_pledge_debt }
-			check_variable = { ubs_save > 199 }
+			OR = {
+				is_ai = yes
+				check_variable = { ubs_save > 199 }
+			}
 		}
 		visible = {
 			has_global_flag = NRR_MOE_tiger_active
@@ -223,15 +248,23 @@ NRR_MOE_tiger_category = {
 		fire_only_once = yes
 
 		complete_effect = {
-			subtract_from_variable = { ubs_save = 200 }
+			if = {
+				limit = { check_variable = { ubs_save > 199 } }
+				subtract_from_variable = { ubs_save = 200 }
+			}
 			set_country_flag = tiger_pledge_debt
 			add_to_variable = { tiger_score = 20 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_DEBT_TT
 		}
 
 		ai_will_do = {
-			base = 5
+			base = 100
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -270,11 +303,16 @@ NRR_MOE_tiger_category = {
 			set_country_flag = tiger_pledge_access
 			add_to_variable = { tiger_score = 15 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_ACCESS_TT
 		}
 
 		ai_will_do = {
-			base = 5
+			base = 105
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -310,11 +348,16 @@ NRR_MOE_tiger_category = {
 			set_country_flag = tiger_pledge_advisors
 			add_to_variable = { tiger_score = 15 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_ADVISORS_TT
 		}
 
 		ai_will_do = {
-			base = 5
+			base = 105
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
 			modifier = {
 				factor = 0
 				tag = NRR
@@ -354,6 +397,18 @@ NRR_MOE_tiger_category = {
 			set_country_flag = tiger_pledge_mumbai
 			add_to_variable = { tiger_score = 25 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 25 value = 1 }
+			every_state = {
+				limit = {
+					is_controlled_by = RAJ
+					is_core_of = ROOT
+				}
+				if = {
+					limit = { ROOT = { tag = NRR } }
+					set_state_flag = NRR_tiger_renounced_raj_core
+				}
+				remove_core_of = ROOT
+			}
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_MUMBAI_TT
 			# 通知对手方：对方已抛出重磅主权筹码
 			if = {
@@ -369,8 +424,9 @@ NRR_MOE_tiger_category = {
 			base = 0
 			# NRR AI 绝不触发；MOE AI 仅在大幅落后 (>=20分) 且总分不高时以极低概率搏命出手
 			modifier = {
-				add = 0.05
+				add = 2
 				tag = MOE
+				NOT = { has_country_flag = tiger_ai_recent_bid }
 				check_variable = { global.MOE_tiger_lead < -19 }
 				check_variable = { tiger_score < 45 }
 			}
@@ -396,6 +452,7 @@ NRR_MOE_tiger_category = {
 			set_country_flag = tiger_pledge_sphere
 			add_to_variable = { tiger_score = 30 }
 			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 25 value = 1 }
 			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_SPHERE_TT
 			if = {
 				limit = { tag = NRR }
@@ -410,8 +467,9 @@ NRR_MOE_tiger_category = {
 			base = 0
 			# NRR AI 绝不触发；MOE AI 仅在落后 >=25 分时极低概率搏命
 			modifier = {
-				add = 0.03
+				add = 1
 				tag = MOE
+				NOT = { has_country_flag = tiger_ai_recent_bid }
 				check_variable = { global.MOE_tiger_lead < -24 }
 				check_variable = { tiger_score < 40 }
 			}

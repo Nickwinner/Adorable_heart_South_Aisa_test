@@ -5,6 +5,7 @@ state={
 	state_category = two
 	history = {
 		owner = MOE
+		add_core_of = NRR
 		add_core_of = MOE
 		buildings = {
 			infrastructure = 2

@@ -1,4 +1,4 @@
-﻿division_template = {
+division_template = {
 	name = "艾恩葛朗特步兵"
 	regiments = {
 		infantry = {

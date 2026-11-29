@@ -4,7 +4,9 @@ state={
 	manpower=4020000
 	state_category = three
 	history = {
+		set_state_flag = is_RAJ_state_area
 		owner = NRR
+		add_core_of = MOE
 		add_core_of = NRR
 		buildings = {
 			arms_factory = 1
@@ -12,7 +14,7 @@ state={
 		}
 	}
 	provinces={
-		1359 5019 5063 10311 12226 10511 16087 16089 16088 12142 10324
+		1359 5019 5063 10311 12226 10511 16087 16089 16088 5104 19003 12142 10324
 	}
 	buildings_max_level_factor=1.000
 	local_supplies=2.000

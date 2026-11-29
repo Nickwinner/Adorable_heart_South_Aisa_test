@@ -1,17 +1,3 @@
+# NRR 副领袖已改为在 history/countries/NRR.txt 中直接设置 deputy_country_leader_var = token:NRR_chitong
 on_actions = {
-	on_startup = {
-		effect = {
-			every_country = {
-				limit = {
-					or = {
-						tag = NRR
-						
-					}
-				}
-				set_variable = {
-					another_country_leader_group = 4
-				}
-			}
-	    }
-	}
 }
