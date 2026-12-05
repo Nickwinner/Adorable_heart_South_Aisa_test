@@ -14,8 +14,9 @@ state={
 			infrastructure = 1
 		}
 	}
-	resources={
-		chromium = 5
+	resources = {
+		coal = 8
+		chromium = 6
 	}
 	provinces={
 		1510 4410 7574 8120 10401 10801 12375 16098 18984 18979 18829 16081 12420 16083 1579 9946 10428 4513

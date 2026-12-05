@@ -19,9 +19,10 @@ state={
 			}
 		}
 	}
-	resources={
+	resources = {
 		rubber = 10
-		steel = 8
+		steel = 10
+		coal = 6
 	}
 	provinces={
 		1268 4420 7436 8067 10278 10808 12164 16150 16094 18959 1409 1381 18983 12734 18968

@@ -24,43 +24,41 @@ country_event = {
 
 news_event = {
 	id = LOS_news.001
-    picture = GFX_ENG_news_301
-    title = LOS_news.1.t
-    desc = LOS_news.1.d
+	picture = GFX_ENG_news_301
+	title = LOS_news.1.t
+	desc = LOS_news.1.d
 
-	trigger = {
-			wants_world_news = yes
-		}
-		immediate = {
+	is_triggered_only = yes
+	major = no
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = LOS_start_war } }
 			set_global_flag = LOS_start_war
 		}
-	is_triggered_only = yes
-    major = yes
+	}
 
 	option = {
 		name = LOS_news.1.a
-			trigger = {
-				tag=LOS
-			}
+		trigger = {
+			tag = LOS
+		}
+		hidden_effect = {
 			set_variable = { adorable_heart_super_event_var = 200 }
-		    adorable_heart_fire_super_event = yes
-			hidden_effect = {
-			play_song = super_event_LOS_start_war 
+			adorable_heart_fire_super_event = yes
 			add_political_power = 1
-		    }	
+		}
 	}
 	option = {
 		name = LOS_news.1.b
-			
-			trigger = {
-				not = { tag = LOS }	
-			}
+		trigger = {
+			NOT = { tag = LOS }
+		}
+		hidden_effect = {
 			set_variable = { adorable_heart_super_event_var = 200 }
-		    adorable_heart_fire_super_event = yes
-			hidden_effect = {
-			play_song = super_event_LOS_start_war 
+			adorable_heart_fire_super_event = yes
 			add_political_power = 1
-		    }	
+		}
 	}
 }
 
@@ -194,6 +192,12 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 
+	immediate = {
+		hidden_effect = {
+			scoped_play_song = "LOS_culinary_cookfinish"
+		}
+	}
+
 	option = {
 		name = LOS_culinary.1.a
 		LOS_cul_apply_great_success_effect = yes
@@ -209,6 +213,12 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 
+	immediate = {
+		hidden_effect = {
+			scoped_play_song = "LOS_culinary_cookfinish"
+		}
+	}
+
 	option = {
 		name = LOS_culinary.2.a
 		LOS_cul_apply_success_effect = yes
@@ -223,6 +233,12 @@ country_event = {
 	desc = LOS_culinary.3.d
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			scoped_play_song = "LOS_culinary_cookfinish"
+		}
+	}
 
 	option = {
 		name = LOS_culinary.3.a

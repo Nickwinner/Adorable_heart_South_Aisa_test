@@ -4,6 +4,10 @@ state={
 	## 12269 魔法之舟
 	manpower=4020000
 	state_category = five
+	resources = {
+		steel = 6
+		chromium = 4
+	}
 	history = {
 		owner = NRR
 		add_core_of = MOE

@@ -22,10 +22,12 @@ NRR_init_parliament_if_needed = {
 		set_variable = { NRR_sen_seats_soc = 11 }
 		set_variable = { NRR_sen_seats_rec = 0 }
 
-		# Default: No Active Bill ("暂无正在审议的法案")
+		# Default: No Active Bill ("暂无正在审议的法案") & Empty Queue
 		clr_country_flag = NRR_has_active_bill
 		set_variable = { NRR_active_bill_id = 0 }
 		set_variable = { NRR_bill_days_left = 0 }
+		clear_array = NRR_bill_queue
+		set_variable = { NRR_bill_queue_count = 0 }
 
 		# Initial Supporting Members = 0 (House & Senate)
 		set_variable = { NRR_bill_yes_dem = 0 }
@@ -256,6 +258,9 @@ NRR_call_vote_effect = {
 
 	# Return to idle state ("暂无正在审议的法案") regardless of pass or fail
 	NRR_clear_active_bill = yes
+
+	# Auto-pop next queued bill if any are waiting in NRR_bill_queue
+	NRR_pop_next_queued_bill = yes
 }
 
 NRR_bill_pass_success_effect = {
@@ -274,60 +279,721 @@ NRR_bill_pass_fail_effect = {
 #  【法案专属效果区】—— 每次新增法案只需修改下面三个部分
 # ========================================================
 
-# 1) 法案通过后的专属效果（42天倒计时结束且赞成票达标时自动触发）
+# 1) 法案通过后的专属效果（倒计时结束且赞成票达标时自动触发）
 NRR_apply_bill_pass_effects = {
 	# --- 1号法案通过效果 ---
 	if = {
 		limit = { check_variable = { NRR_active_bill_id = 1 } }
-		set_country_flag = NRR_bill_1_passed # 记录“1号法案已通过”标记，方便国策/事件检查
-		# 你也可以在这里继续加效果，比如：
-		# add_ideas = 你的国家精神ID
-		# country_event = { id = 你的事件ID }
+		set_country_flag = NRR_bill_1_passed
+		country_event = { id = NRR_bill.1 }
 	}
 
-	# --- 如果以后有2号法案，取消下面注释并照着改即可 ---
-	# if = {
-	# 	limit = { check_variable = { NRR_active_bill_id = 2 } }
-	# 	set_country_flag = NRR_bill_2_passed
-	# }
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 2 } }
+		set_country_flag = NRR_bill_2_passed
+		country_event = { id = NRR_bill.3 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 3 } }
+		set_country_flag = NRR_bill_3_passed
+		country_event = { id = NRR_bill.5 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 4 } }
+		set_country_flag = NRR_bill_4_passed
+		country_event = { id = NRR_bill.7 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 5 } }
+		set_country_flag = NRR_bill_5_passed 
+		country_event = { id = NRR.event.17 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 6 } }
+		set_country_flag = NRR_bill_6_passed 
+		country_event = { id = NRR.event.17 }
+	}
+	
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 7 } }
+		set_country_flag = NRR_bill_7_passed 
+		country_event = { id = NRR.event.20 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 8 } }
+		set_country_flag = NRR_bill_8_passed 
+		country_event = { id = NRR.event.20 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 9 } }
+		set_country_flag = NRR_bill_9_passed
+		country_event = { id = NRR_bill.9 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 10 } }
+		set_country_flag = NRR_bill_10_passed
+		country_event = { id = NRR_bill.11 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 11 } }
+		set_country_flag = NRR_bill_11_passed
+		country_event = { id = NRR_bill.13 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 12 } }
+		set_country_flag = NRR_bill_12_passed
+		country_event = { id = NRR_bill.15 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 13 } }
+		set_country_flag = NRR_bill_13_passed
+		country_event = { id = NRR_bill.17 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 14 } }
+		set_country_flag = NRR_bill_14_passed
+		country_event = { id = NRR_bill.19 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 15 } }
+		set_country_flag = NRR_bill_15_passed
+		country_event = { id = NRR_bill.21 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 16 } }
+		set_country_flag = NRR_bill_16_passed
+		country_event = { id = NRR_bill.23 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 17 } }
+		set_country_flag = NRR_bill_17_passed 
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = -0.05
+		}
+		country_event={ id =  NRR.event.76 }
+	}
 }
 
-# 2) 法案被否决后的专属效果（42天倒计时结束但赞成票未达标时自动触发）
+# 2) 法案被否决后的专属效果（倒计时结束但赞成票未达标时自动触发）
 NRR_apply_bill_fail_effects = {
 	# --- 1号法案否决效果 ---
 	if = {
 		limit = { check_variable = { NRR_active_bill_id = 1 } }
-		set_country_flag = NRR_bill_1_failed # 记录“1号法案被否决”标记（可选）
-		# 你也可以在这里加惩罚或后续事件，比如：
-		# country_event = { id = 你的否决后事件ID }
+		set_country_flag = NRR_bill_1_failed
+		country_event = { id = NRR_bill.2 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 2 } }
+		set_country_flag = NRR_bill_2_failed
+		country_event = { id = NRR_bill.4 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 3 } }
+		set_country_flag = NRR_bill_3_failed
+		country_event = { id = NRR_bill.6 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 4 } }
+		set_country_flag = NRR_bill_4_failed
+		country_event = { id = NRR_bill.8 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 5 } }
+		set_country_flag = NRR_bill_5_failed 
+		country_event = { id = NRR.event.18 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 6 } }
+		set_country_flag = NRR_bill_6_failed 
+		country_event = { id = NRR.event.18 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 7 } }
+		set_country_flag = NRR_bill_7_failed 
+		country_event = { id = NRR.event.21 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 8 } }
+		set_country_flag = NRR_bill_8_failed
+		country_event = { id = NRR.event.21 } 
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 9 } }
+		set_country_flag = NRR_bill_9_failed
+		country_event = { id = NRR_bill.10 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 10 } }
+		set_country_flag = NRR_bill_10_failed
+		country_event = { id = NRR_bill.12 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 11 } }
+		set_country_flag = NRR_bill_11_failed
+		country_event = { id = NRR_bill.14 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 12 } }
+		set_country_flag = NRR_bill_12_failed
+		country_event = { id = NRR_bill.16 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 13 } }
+		set_country_flag = NRR_bill_13_failed
+		country_event = { id = NRR_bill.18 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 14 } }
+		set_country_flag = NRR_bill_14_failed
+		country_event = { id = NRR_bill.20 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 15 } }
+		set_country_flag = NRR_bill_15_failed
+		country_event = { id = NRR_bill.22 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 16 } }
+		set_country_flag = NRR_bill_16_failed
+		country_event = { id = NRR_bill.24 }
+	}
+
+	if = {
+		limit = { check_variable = { NRR_active_bill_id = 17 } }
+		set_country_flag = NRR_bill_17_failed 
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		country_event={ id =  NRR.event.76 }
 	}
 }
 
-# 3) 【提交法案入口】—— 在国策 completion_reward 或事件 option 里直接写：
-#    NRR_submit_bill_1 = yes
+# ========================================================
+#  【法案议程队列引擎】—— 自动防撞车，无需修改外部调用
+# ========================================================
+
+# 通用入口：提交法案 t_bill_id（由各 NRR_submit_bill_X 内部调用）
+# 若当前空闲则立即审议；若已有法案在审则自动加入待审队列 NRR_bill_queue
+NRR_enqueue_or_start_bill = {
+	custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+	hidden_effect = {
+		NRR_init_parliament_if_needed = yes
+		if = {
+			limit = { has_country_flag = NRR_has_active_bill }
+			if = {
+				limit = {
+					NOT = { check_variable = { NRR_active_bill_id = t_bill_id } }
+					NOT = { is_in_array = { array = NRR_bill_queue value = t_bill_id } }
+				}
+				add_to_array = { array = NRR_bill_queue value = t_bill_id }
+				set_variable = { NRR_bill_queue_count = NRR_bill_queue^num }
+			}
+		}
+		else = {
+			NRR_activate_bill_by_id = yes
+		}
+	}
+}
+
+# 结算完当前法案后，自动从队头弹出下一部排队法案并启动审议
+NRR_pop_next_queued_bill = {
+	if = {
+		limit = { check_variable = { NRR_bill_queue^num > 0 } }
+		set_temp_variable = { t_bill_id = NRR_bill_queue^0 }
+		remove_from_array = { array = NRR_bill_queue index = 0 }
+		set_variable = { NRR_bill_queue_count = NRR_bill_queue^num }
+		NRR_activate_bill_by_id = yes
+	}
+	else = {
+		set_variable = { NRR_bill_queue_count = 0 }
+	}
+}
+
+# 按法案编号路由到对应的实际启动效果（新增法案时在此补一条 else_if 即可）
+NRR_activate_bill_by_id = {
+	if = {
+		limit = { check_variable = { t_bill_id = 1 } }
+		NRR_launch_bill_1 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 2 } }
+		NRR_launch_bill_2 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 3 } }
+		NRR_launch_bill_3 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 4 } }
+		NRR_launch_bill_4 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 5 } }
+		NRR_launch_bill_5 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 6 } }
+		NRR_launch_bill_6 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 7 } }
+		NRR_launch_bill_7 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 8 } }
+		NRR_launch_bill_8 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 9 } }
+		NRR_launch_bill_9 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 10 } }
+		NRR_launch_bill_10 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 11 } }
+		NRR_launch_bill_11 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 12 } }
+		NRR_launch_bill_12 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 13 } }
+		NRR_launch_bill_13 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 14 } }
+		NRR_launch_bill_14 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 15 } }
+		NRR_launch_bill_15 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 16 } }
+		NRR_launch_bill_16 = yes
+	}
+	else_if = {
+		limit = { check_variable = { t_bill_id = 17 } }
+		NRR_launch_bill_17 = yes
+	}
+}
+
+# 3) 【提交法案对外入口】—— 在国策 select_effect/completion_reward 或事件 option 里直接写：
+#    NRR_submit_bill_1 = yes  （自动支持排队，不会与在审法案撞车！）
 NRR_submit_bill_1 = {
-	NRR_init_parliament_if_needed = yes   # 确保议会变量已初始化（防止玩家还没点开过议会界面）
+	set_temp_variable = { t_bill_id = 1 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_2 = {
+	set_temp_variable = { t_bill_id = 2 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_3 = {
+	set_temp_variable = { t_bill_id = 3 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_4 = {
+	set_temp_variable = { t_bill_id = 4 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_5 = {
+	set_temp_variable = { t_bill_id = 5 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_6 = {
+	set_temp_variable = { t_bill_id = 6 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_7 = {
+	set_temp_variable = { t_bill_id = 7 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_8 = {
+	set_temp_variable = { t_bill_id = 8 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_9 = {
+	set_temp_variable = { t_bill_id = 9 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_10 = {
+	set_temp_variable = { t_bill_id = 10 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_11 = {
+	set_temp_variable = { t_bill_id = 11 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_12 = {
+	set_temp_variable = { t_bill_id = 12 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_13 = {
+	set_temp_variable = { t_bill_id = 13 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_14 = {
+	set_temp_variable = { t_bill_id = 14 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_15 = {
+	set_temp_variable = { t_bill_id = 15 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_16 = {
+	set_temp_variable = { t_bill_id = 16 }
+	NRR_enqueue_or_start_bill = yes
+}
+NRR_submit_bill_17 = {
+	set_temp_variable = { t_bill_id = 17 }
+	NRR_enqueue_or_start_bill = yes
+}
+
+# 4) 【各法案初始票数与审议天数配置】—— 仅由队列引擎自动调用
+NRR_launch_bill_1 = {
 	set_variable = { NRR_active_bill_id = 1 } # 告诉议会当前审议的是“1号法案”（对应 sloc 里的 NRR_BILL_1_TITLE / DESC）
 
 	# 设定【众议院】各党派在议案刚提出时的初始支持人数（你可以按剧情自由调整数字）
-	set_variable = { NRR_bill_yes_dem = 100 } # 众议院民共党初始支持人数（当前上限175）
-	set_variable = { NRR_bill_yes_soc = 50 }  # 众议院社会党初始支持人数（当前上限95）
-	set_variable = { NRR_bill_yes_peo = 10 }  # 众议院人民党初始支持人数（当前上限80）
+	set_variable = { NRR_bill_yes_dem = 123 } # 众议院民共党初始支持人数（当前上限175）
+	set_variable = { NRR_bill_yes_soc = 81 }  # 众议院社会党初始支持人数（当前上限95）
+	set_variable = { NRR_bill_yes_peo = 15 }  # 众议院人民党初始支持人数（当前上限80）
 	set_variable = { NRR_bill_yes_rec = 0 }   # 众议院国家重建委员会初始支持人数（没有委员会时保持0即可）
 
 	# 设定【参议院】各党派在议案刚提出时的初始支持人数（若实行两院制时生效）
-	set_variable = { NRR_sen_bill_yes_dem = 12 } # 参议院民共党初始支持人数（初始上限21）
-	set_variable = { NRR_sen_bill_yes_soc = 6 }  # 参议院社会党初始支持人数（初始上限11）
-	set_variable = { NRR_sen_bill_yes_peo = 3 }  # 参议院人民党初始支持人数（初始上限18）
+	set_variable = { NRR_sen_bill_yes_dem = 15 } # 参议院民共党初始支持人数（初始上限21）
+	set_variable = { NRR_sen_bill_yes_soc = 9 }  # 参议院社会党初始支持人数（初始上限11）
+	set_variable = { NRR_sen_bill_yes_peo = 5 }  # 参议院人民党初始支持人数（初始上限18）
 	set_variable = { NRR_sen_bill_yes_rec = 0 }  # 参议院国家重建委员会初始支持人数（没有委员会时保持0即可）
 
-	# 独立设定本法案的审议倒计时天数（比如改成 30、42、60 等）
-	set_variable = { NRR_bill_days_left = 42 }
+	# 独立设定本法案的审议倒计时天数（比如改成 14、30、42 等）
+	set_variable = { NRR_bill_days_left = 14 }
 
 	NRR_start_bill_vote = yes             # 激活议案标记 + 立即刷新赞成票数与进度条
 }
 
-# --- 以后要加2号法案时，把上面 NRR_submit_bill_1 复制一遍，改名为 NRR_submit_bill_2 并把 ID 改成 2 即可 ---
+NRR_launch_bill_2 = {
+	set_variable = { NRR_active_bill_id = 2 }
+
+	set_variable = { NRR_bill_yes_dem = 123 }
+	set_variable = { NRR_bill_yes_soc = 30 }
+	set_variable = { NRR_bill_yes_peo = 30 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 15 }
+	set_variable = { NRR_sen_bill_yes_soc = 1 }
+	set_variable = { NRR_sen_bill_yes_peo = 5 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_3 = {
+	set_variable = { NRR_active_bill_id = 3 }
+
+	set_variable = { NRR_bill_yes_dem = 112 }
+	set_variable = { NRR_bill_yes_soc = 72 }
+	set_variable = { NRR_bill_yes_peo = 31 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 19 }
+	set_variable = { NRR_sen_bill_yes_soc = 8 }
+	set_variable = { NRR_sen_bill_yes_peo = 11 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_4 = {
+	set_variable = { NRR_active_bill_id = 4 }
+
+	set_variable = { NRR_bill_yes_dem = 130 }
+	set_variable = { NRR_bill_yes_soc = 20 }
+	set_variable = { NRR_bill_yes_peo = 75 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 19 }
+	set_variable = { NRR_sen_bill_yes_soc = 2 }
+	set_variable = { NRR_sen_bill_yes_peo = 15 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_5 = {
+	set_variable = { NRR_active_bill_id = 5 }
+
+	set_variable = { NRR_bill_yes_dem = 141 }
+	set_variable = { NRR_bill_yes_soc = 60 }
+	set_variable = { NRR_bill_yes_peo = 10 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 19 }
+	set_variable = { NRR_sen_bill_yes_soc = 10 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_6 = {
+	set_variable = { NRR_active_bill_id = 6 }
+
+	set_variable = { NRR_bill_yes_dem = 141 }
+	set_variable = { NRR_bill_yes_soc = 60 }
+	set_variable = { NRR_bill_yes_peo = 10 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 14 }
+	set_variable = { NRR_sen_bill_yes_soc = 10 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_7 = {
+	set_variable = { NRR_active_bill_id = 7 }
+
+	set_variable = { NRR_bill_yes_dem = 172 }
+	set_variable = { NRR_bill_yes_soc = 76 }
+	set_variable = { NRR_bill_yes_peo = 15 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 19 }
+	set_variable = { NRR_sen_bill_yes_soc = 9 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_8 = {
+	set_variable = { NRR_active_bill_id = 8 }
+
+	set_variable = { NRR_bill_yes_dem = 172 }
+	set_variable = { NRR_bill_yes_soc = 76 }
+	set_variable = { NRR_bill_yes_peo = 3 }
+	set_variable = { NRR_bill_yes_rec = 0 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 12 }
+	set_variable = { NRR_sen_bill_yes_soc = 9 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 0 }
+
+	set_variable = { NRR_bill_days_left = 14 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_9 = {
+	set_variable = { NRR_active_bill_id = 9 }
+
+	set_variable = { NRR_bill_yes_dem = 110 }
+	set_variable = { NRR_bill_yes_soc = 72 }
+	set_variable = { NRR_bill_yes_peo = 2 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 12 }
+	set_variable = { NRR_sen_bill_yes_soc = 8 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_10 = {
+	set_variable = { NRR_active_bill_id = 10 }
+
+	set_variable = { NRR_bill_yes_dem = 57 }
+	set_variable = { NRR_bill_yes_soc = 51 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 6 }
+	set_variable = { NRR_sen_bill_yes_soc = 5 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_11 = {
+	set_variable = { NRR_active_bill_id = 11 }
+
+	set_variable = { NRR_bill_yes_dem = 134 }
+	set_variable = { NRR_bill_yes_soc = 61 }
+	set_variable = { NRR_bill_yes_peo = 12 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 15 }
+	set_variable = { NRR_sen_bill_yes_soc = 10 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_12 = {
+	set_variable = { NRR_active_bill_id = 12 }
+
+	set_variable = { NRR_bill_yes_dem = 42 }
+	set_variable = { NRR_bill_yes_soc = 61 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 2 }
+	set_variable = { NRR_sen_bill_yes_soc = 8 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_13 = {
+	set_variable = { NRR_active_bill_id = 13 }
+
+	set_variable = { NRR_bill_yes_dem = 112 }
+	set_variable = { NRR_bill_yes_soc = 31 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 14 }
+	set_variable = { NRR_sen_bill_yes_soc = 2 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_14 = {
+	set_variable = { NRR_active_bill_id = 14 }
+
+	set_variable = { NRR_bill_yes_dem = 32 }
+	set_variable = { NRR_bill_yes_soc = 64 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 1 }
+	set_variable = { NRR_sen_bill_yes_soc = 9 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_15 = {
+	set_variable = { NRR_active_bill_id = 15 }
+
+	set_variable = { NRR_bill_yes_dem = 95 }
+	set_variable = { NRR_bill_yes_soc = 67 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 68 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 12 }
+	set_variable = { NRR_sen_bill_yes_soc = 9 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_16 = {
+	set_variable = { NRR_active_bill_id = 16 }
+
+	set_variable = { NRR_bill_yes_dem = 35 }
+	set_variable = { NRR_bill_yes_soc = 47 }
+	set_variable = { NRR_bill_yes_peo = 0 }
+	set_variable = { NRR_bill_yes_rec = 63 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 3 }
+	set_variable = { NRR_sen_bill_yes_soc = 6 }
+	set_variable = { NRR_sen_bill_yes_peo = 0 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+NRR_launch_bill_17 = {
+	set_variable = { NRR_active_bill_id = 17 }
+
+	set_variable = { NRR_bill_yes_dem = 135 }
+	set_variable = { NRR_bill_yes_soc = 87 }
+	set_variable = { NRR_bill_yes_peo = 11 }
+	set_variable = { NRR_bill_yes_rec = 63 }
+
+	set_variable = { NRR_sen_bill_yes_dem = 15 }
+	set_variable = { NRR_sen_bill_yes_soc = 11 }
+	set_variable = { NRR_sen_bill_yes_peo = 2 }
+	set_variable = { NRR_sen_bill_yes_rec = 17 }
+
+	set_variable = { NRR_bill_days_left = 21 }
+
+	NRR_start_bill_vote = yes
+}
+
+# --- 以后要加新法案（如9号）时：1) 加 NRR_submit_bill_9；2) 在 NRR_activate_bill_by_id 加一条 else_if；3) 写 NRR_launch_bill_9 即可 ---
 
 # === Merged from NRR_night_raid_effects.txt ===
 # ========================================================
@@ -847,5 +1513,196 @@ NRR_MOE_tiger_trigger_anr_override = {
 		NRR = {
 			country_event = { id = NRR_tiger.6 days = 1 }
 		}
+	}
+}
+
+# ========================================================
+#  印度洋互助协定 · 经济阵营统计与动态互助加成（新版 Token 架构）
+# ========================================================
+
+# 成员统计、动态互助修正重算与全局 GDP 刷新
+Indian_Ocean_Pact_effect = {
+	clear_array = global.Indian_Ocean_Pact_member
+	set_variable = { global.num_of_Indian_Ocean_Pact = 0 }
+	every_country = {
+		limit = {
+			check_variable = { THIS.economy_faction_var = token:eco_Indian_Ocean_Pact }
+		}
+		add_to_array = { global.Indian_Ocean_Pact_member = THIS }
+		add_to_variable = { global.num_of_Indian_Ocean_Pact = 1 }
+	}
+	Indian_Ocean_Pact_modifier_effect = yes
+	# 刷新经济阵营 GDP 与全局排行（必留！）
+	compute_global_gdp = yes
+}
+
+# 动态互助加成：每 1 个成员国提供 工厂产出+1%(上限+10%)、船坞产出+1%(上限+10%)、科研速度+0.5%(上限+5%)
+Indian_Ocean_Pact_modifier_effect = {
+	set_variable = { global.Indian_Ocean_Pact_factory_output = global.num_of_Indian_Ocean_Pact }
+	divide_variable = { global.Indian_Ocean_Pact_factory_output = 100 }
+	clamp_variable = { var = global.Indian_Ocean_Pact_factory_output min = 0 max = 0.10 }
+
+	set_variable = { global.Indian_Ocean_Pact_dockyard_output = global.num_of_Indian_Ocean_Pact }
+	divide_variable = { global.Indian_Ocean_Pact_dockyard_output = 100 }
+	clamp_variable = { var = global.Indian_Ocean_Pact_dockyard_output min = 0 max = 0.10 }
+
+	set_variable = { global.Indian_Ocean_Pact_research_speed = global.num_of_Indian_Ocean_Pact }
+	divide_variable = { global.Indian_Ocean_Pact_research_speed = 200 }
+	clamp_variable = { var = global.Indian_Ocean_Pact_research_speed min = 0 max = 0.05 }
+}
+
+# 推荐加入封装：任意国策/事件/决议只需写 NRR_join_Indian_Ocean_Pact = yes 即可加入印度洋互助协定
+NRR_join_Indian_Ocean_Pact = {
+	if = {
+		limit = {
+			NOT = { has_idea = AH_Indian_Ocean_Pact_idea }
+		}
+		set_variable = { economy_faction_var = token:eco_Indian_Ocean_Pact }
+		add_ideas = AH_Indian_Ocean_Pact_idea
+	}
+}
+
+# ========================================================
+#  恒河革命军之魂：动态无损合并所有军事民族精神（幂等，支持任意分支组合与后续自动并入）
+# ========================================================
+NRR_consolidate_ganges_revolutionary_army_spirit = {
+	# 1. 首次激活时注入「世界之军」基础属性并挂载动态修正
+	if = {
+		limit = {
+			NOT = { has_country_flag = NRR_gras_initialized }
+		}
+		set_country_flag = NRR_gras_initialized
+		add_to_variable = { NRR_gras_max_planning = 0.10 }
+		add_to_variable = { NRR_gras_attrition = -0.10 }
+		add_to_variable = { NRR_gras_cp_mult = 0.20 }
+		add_to_variable = { NRR_gras_exp_army = 0.10 }
+		add_to_variable = { NRR_gras_exp_navy = 0.10 }
+		add_to_variable = { NRR_gras_exp_air = 0.10 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = NRR_ganges_revolutionary_army_spirit } } }
+			add_dynamic_modifier = { modifier = NRR_ganges_revolutionary_army_spirit }
+		}
+	}
+
+	# 2. 吸收一阶段三大陆军精神
+	if = {
+		limit = { has_idea = NRR_nightraid_lead_idea }
+		remove_ideas = NRR_nightraid_lead_idea
+		add_to_variable = { NRR_gras_exp_army = 0.10 }
+		add_to_variable = { NRR_gras_recon = 0.15 }
+		add_to_variable = { NRR_gras_army_speed = 0.05 }
+		add_to_variable = { NRR_gras_org_loss_moving = -0.10 }
+	}
+	if = {
+		limit = { has_idea = NRR_jyffdjcjg }
+		remove_ideas = NRR_jyffdjcjg
+		add_to_variable = { NRR_gras_exp_loss = -0.25 }
+		add_to_variable = { NRR_gras_exp_army = 0.25 }
+		add_to_variable = { NRR_gras_breakthrough = 0.10 }
+		add_to_variable = { NRR_gras_planning_speed = 0.15 }
+	}
+	if = {
+		limit = { has_idea = NRR_xlysdgmj }
+		remove_ideas = NRR_xlysdgmj
+		add_to_variable = { NRR_gras_mob_speed = 0.25 }
+		add_to_variable = { NRR_gras_conscription = 0.01 }
+		add_to_variable = { NRR_gras_training_time = -0.05 }
+		add_to_variable = { NRR_gras_garrison = -0.20 }
+		add_to_variable = { NRR_gras_army_attack = 0.10 }
+		add_to_variable = { NRR_gras_army_defence = 0.10 }
+	}
+
+	# 3. 吸收重建阶段军事线全部精神（普通修正并入动态修正，装备造价/属性转为隐藏精神无损保留）
+	if = {
+		limit = { has_idea = NRR_Army_air_force_integration }
+		remove_ideas = NRR_Army_air_force_integration
+		add_to_variable = { NRR_gras_army_fuel = -0.10 }
+		add_to_variable = { NRR_gras_air_fuel = -0.10 }
+		add_to_variable = { NRR_gras_air_sup_eff = 0.15 }
+		add_to_variable = { NRR_gras_air_cas_eff = 0.15 }
+		add_to_variable = { NRR_gras_exp_army = 0.15 }
+		add_to_variable = { NRR_gras_exp_air = 0.10 }
+	}
+	if = {
+		limit = { has_idea = NRR_navy_air_force_Integration }
+		remove_ideas = NRR_navy_air_force_Integration
+		add_to_variable = { NRR_gras_navy_fuel = -0.10 }
+		add_to_variable = { NRR_gras_air_fuel = -0.10 }
+		add_to_variable = { NRR_gras_navy_range = 0.15 }
+		add_to_variable = { NRR_gras_exp_navy = 0.15 }
+		add_to_variable = { NRR_gras_exp_air = 0.10 }
+		add_to_variable = { NRR_gras_potf_attack = 0.15 }
+	}
+	if = {
+		limit = { has_idea = NRR_Weapon_Modernization_idea }
+		remove_ideas = NRR_Weapon_Modernization_idea
+		add_ideas = NRR_gras_eq_weapon_mod
+	}
+	if = {
+		limit = { has_idea = NRR_Devolution_of_support_powers }
+		remove_ideas = NRR_Devolution_of_support_powers
+		add_to_variable = { NRR_gras_air_cas_present = 0.15 }
+		add_to_variable = { NRR_gras_ground_attack = 0.15 }
+		add_to_variable = { NRR_gras_air_ace = 0.15 }
+		add_to_variable = { NRR_gras_air_sup_combat = 0.15 }
+		add_to_variable = { NRR_gras_air_xp_mission = 0.10 }
+		add_ideas = NRR_gras_eq_cas_support
+	}
+	if = {
+		limit = { has_idea = NRR_company_core_idea }
+		remove_ideas = NRR_company_core_idea
+		add_to_variable = { NRR_gras_org_regain = 0.10 }
+		add_to_variable = { NRR_gras_reinforce = 0.02 }
+		add_to_variable = { NRR_gras_planning_speed = 0.15 }
+		add_to_variable = { NRR_gras_supply = -0.10 }
+		add_to_variable = { NRR_gras_artillery_attack = 0.08 }
+	}
+	if = {
+		limit = { has_idea = NRR_air_defense_network_idea }
+		remove_ideas = NRR_air_defense_network_idea
+		add_to_variable = { NRR_gras_static_aa = 0.15 }
+		add_ideas = NRR_gras_eq_air_defense
+	}
+	if = {
+		limit = { has_idea = NRR_Systematic_dive_bombing }
+		remove_ideas = NRR_Systematic_dive_bombing
+		add_to_variable = { NRR_gras_air_mission_eff = 0.15 }
+		add_to_variable = { NRR_gras_air_cas_eff = 0.15 }
+		add_to_variable = { NRR_gras_air_escort_eff = 0.15 }
+		add_to_variable = { NRR_gras_air_accidents = -0.15 }
+		add_to_variable = { NRR_gras_army_air_sup = 0.10 }
+		add_ideas = NRR_gras_eq_dive_bombing
+	}
+	if = {
+		limit = { has_idea = NRR_Sea_Eagle_idea }
+		remove_ideas = NRR_Sea_Eagle_idea
+		add_to_variable = { NRR_gras_naval_strike_atk = 0.15 }
+		add_to_variable = { NRR_gras_naval_strike_tgt = 0.15 }
+		add_to_variable = { NRR_gras_navy_intel = 0.15 }
+		add_ideas = NRR_gras_eq_sea_eagle
+	}
+	if = {
+		limit = { has_idea = NRR_Focus_on_submarine_idea }
+		remove_ideas = NRR_Focus_on_submarine_idea
+		add_to_variable = { NRR_gras_convoy_raid = 0.15 }
+		add_to_variable = { NRR_gras_sub_vis = -0.10 }
+		add_ideas = NRR_gras_eq_submarine
+	}
+	if = {
+		limit = { has_idea = NRR_From_green_to_blue }
+		remove_ideas = NRR_From_green_to_blue
+		add_to_variable = { NRR_gras_navy_org = 10 }
+		add_to_variable = { NRR_gras_navy_org_factor = 0.20 }
+		add_to_variable = { NRR_gras_naval_strike_atk = 0.15 }
+		add_to_variable = { NRR_gras_naval_morale = 0.15 }
+		add_to_variable = { NRR_gras_naval_speed = 0.15 }
+		add_to_variable = { NRR_gras_spotting = 0.15 }
+		add_to_variable = { NRR_gras_naval_coord = 0.10 }
+		add_to_variable = { NRR_gras_amphibious = 0.15 }
+		add_to_variable = { NRR_gras_invasion_prep = -0.25 }
+	}
+	if = {
+		limit = { has_idea = NRR_our_Army_world_army_idea }
+		remove_ideas = NRR_our_Army_world_army_idea
 	}
 }

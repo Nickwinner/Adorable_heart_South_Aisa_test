@@ -18,9 +18,10 @@ state={
 			air_base = 1
 		}
 	}
-	resources={
-		steel = 26
-		coal = 11
+	resources = {
+		steel = 14
+		coal = 10
+		oil = 6
 	}
 	provinces={
 		4979 8022 8106 10139 10173 16005 16014 18989 18830 18941 18910 18998 16029 14262 16030 18993 16031 18899

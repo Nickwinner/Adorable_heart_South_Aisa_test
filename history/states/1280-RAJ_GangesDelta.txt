@@ -3,6 +3,9 @@ state={
 	name="STATE_1280"
 	manpower=16000000
 	state_category = six
+	resources = {
+		oil = 4
+	}
 	history = {
 		owner = RAJ
 		add_core_of = MOE
@@ -10,6 +13,8 @@ state={
 		add_core_of = RAJ
 		buildings = {
 			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
 		}
 	}
 	provinces={

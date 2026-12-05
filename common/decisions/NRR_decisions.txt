@@ -705,6 +705,43 @@ NRR_reunite_and_librate_world_category = {
 		}
 	}
 
+	# 由国策“先发制人”解锁：战时可随时主动激活 180 天猛攻 Buff，避免和平期白白过期
+	NRR_launch_preemptive_strike = {
+		icon = GFX_decision_generic_operation
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = NRR
+		}
+		visible = {
+			tag = NRR
+			has_country_flag = NRR_preemptive_strike_unlocked
+		}
+		available = {
+			tag = NRR
+			has_war = yes
+		}
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = NRR_preemptive_strike
+				days = 180
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 2
+				OR = {
+					has_war_with = RAJ
+					has_war_with = ENG
+				}
+			}
+		}
+	}
+
 	NRR_take_the_island_back_from_ENG = {
 		cost = 0
 		days_remove = 21
@@ -715,71 +752,132 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = RAJ
 	    }
 	    available = { 
 		    tag = NRR
-			has_global_flag = second_weltkrieg_has_started
 			has_country_flag = NRR_we_will_take_the_land_back
-			818 = {
-				is_controlled_by = ENG
-			}
-			422 = {
-				is_controlled_by = ENG
+			NOT = { has_war_with = RAJ }
+			RAJ = {
+				exists = yes
+				any_controlled_state = {
+					is_core_of = NRR
+				}
 			}
 	    }
 
 		complete_effect = {
-			add_state_core = 818
-			add_state_core = 422
-			add_state_core = 281  
 
 		}
 		remove_effect = {
 			declare_war_on = { 
-				target = ENG
+				target = RAJ
 				type = annex_everything
 			}
-
-			set_variable={
-				adorable_heart_super_event_var=204
+			if = {
+				limit = {
+					country_exists = ENG
+					NOT = { has_war_with = ENG }
+					RAJ = {
+						OR = {
+							is_subject_of = ENG
+							is_in_faction_with = ENG
+						}
+					}
+				}
+				declare_war_on = { 
+					target = ENG
+					type = annex_everything
+				}
 			}
-			adorable_heart_fire_super_event=yes
+
+			hidden_effect = {
+				# every_country = {
+				# 	limit = { is_ai = no }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { adorable_heart_super_event_var = 204 }
+						adorable_heart_fire_super_event = yes
+					}
+				# }
+			}
 			set_country_flag = NRR_declear_war_on_ENG
 
 		}
 	}
 
+	# 圣杯落日倒计时：当英属印度投降倾向高于 80%（或已投降）并持续 90 天，触发圣杯王国寻求有条件停火事件
 	NRR_force_ENG_chooes_peace = {
-		cost = 0
-		days_remove = 30
-		fire_only_once = yes
-
-	    allowed = { 
+		icon = GFX_decision_eng_trade_unions_demand
+		allowed = {
 			tag = NRR
-	    }
-	    visible = { 
-			tag = NRR
-			has_country_flag = NRR_declear_war_on_ENG
-	    }
-	    available = { 
-		    tag = NRR
-			has_war_with = ENG
-
-			818 = {
-				is_controlled_by = NRR
-			}
-			422  = {
-				is_controlled_by = NRR
-			}
-	    }
-
-		complete_effect = {  
-
 		}
-		remove_effect = {
-			white_peace = ENG
-			set_state_owner = 818
-			set_state_owner = 422
+		visible = {
+			tag = NRR
+			has_war_with = ENG
+			has_war_with = RAJ
+		}
+		activation = {
+			tag = NRR
+			has_war_with = ENG
+			has_war_with = RAJ
+			RAJ = {
+				exists = yes
+				OR = {
+					is_in_faction_with = ENG
+					is_subject_of = ENG
+				}
+				OR = {
+					surrender_progress > 0.8
+					has_capitulated = yes
+				}
+			}
+			NOT = { has_country_flag = NRR_ENG_ceasefire_triggered }
+		}
+		available = {
+			always = no
+		}
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = ENG }
+				NOT = { has_war_with = RAJ }
+				NOT = { country_exists = RAJ }
+				RAJ = {
+					NOT = { is_in_faction_with = ENG }
+					NOT = { is_subject_of = ENG }
+				}
+				RAJ = {
+					has_capitulated = no
+					NOT = { surrender_progress > 0.8 }
+				}
+			}
+		}
+		is_good = yes
+		days_mission_timeout = 90
+		fire_only_once = no
+
+		timeout_effect = {
+			if = {
+				limit = {
+					has_war_with = ENG
+					has_war_with = RAJ
+					RAJ = {
+						exists = yes
+						OR = {
+							is_in_faction_with = ENG
+							is_subject_of = ENG
+						}
+						OR = {
+							surrender_progress > 0.8
+							has_capitulated = yes
+						}
+					}
+					NOT = { has_country_flag = NRR_ENG_ceasefire_triggered }
+				}
+				set_country_flag = NRR_ENG_ceasefire_triggered
+				country_event = { id = NRR.event.119 }
+			}
 		}
 	}
 
@@ -793,6 +891,7 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = DVL
 	    }
 	    available = { 
 		    tag = NRR
@@ -810,8 +909,12 @@ NRR_reunite_and_librate_world_category = {
 				target = DVL
 				type = annex_everything
 			}
-			set_variable = { adorable_heart_super_event_var = 203 }
-		    adorable_heart_fire_super_event = yes
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = NRR_news.1 }
+				}
+			}
 
 		}
 	}
@@ -826,6 +929,7 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = JAP
 	    }
 	    available = { 
 		    tag = NRR
@@ -843,8 +947,12 @@ NRR_reunite_and_librate_world_category = {
 				target = JAP
 				type = annex_everything
 			}
-			set_variable = { adorable_heart_super_event_var = 206 }
-		    adorable_heart_fire_super_event = yes
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = NRR_news.2 }
+				}
+			}
 
 		}
 	}
@@ -861,11 +969,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = PAW
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = PAW
+			   any_allied_country = {
+				   is_neighbor_of = PAW
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -894,11 +1009,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = ROV
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = ROV
+			   any_allied_country = {
+				   is_neighbor_of = ROV
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -926,11 +1048,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = MAL
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = MAL
+			   any_allied_country = {
+				   is_neighbor_of = MAL
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -959,11 +1088,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = AFG
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = AFG
+			   any_allied_country = {
+				   is_neighbor_of = AFG
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -991,11 +1127,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = PER
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = PER
+			   any_allied_country = {
+				   is_neighbor_of = PER
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -1012,6 +1155,40 @@ NRR_reunite_and_librate_world_category = {
 
 		}
 	}
+	NRR_invite_TAM = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = NRR
+		}
+		visible = {
+			tag = NRR
+			country_exists = TAM
+			NOT = { TAM = { is_in_faction_with = NRR } }
+			NOT = { has_country_flag = NRR_TAM_refused_faction }
+		}
+		available = {
+			tag = NRR
+			is_in_faction = yes
+			is_faction_leader = yes
+			TAM = {
+				exists = yes
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = NRR }
+			}
+		}
+		complete_effect = {
+			TAM = {
+				country_event = {
+					id = NRR.event.122
+					days = 1
+				}
+			}
+		}
+	}
 	NRR_librate_TAM = {
 		cost = 0
 		days_remove = 7
@@ -1023,11 +1200,25 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = TAM
+			OR = {
+				has_country_flag = NRR_TAM_refused_faction
+				TAM = {
+					is_in_faction = yes
+					NOT = { is_in_faction_with = NRR }
+				}
+			}
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = TAM
+			   any_allied_country = {
+				   is_neighbor_of = TAM
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -1055,11 +1246,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = IRQ
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = IRQ
+			   any_allied_country = {
+				   is_neighbor_of = IRQ
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -1087,11 +1285,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = LAN
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = LAN
+			   any_allied_country = {
+				   is_neighbor_of = LAN
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -1119,11 +1324,18 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = TUR
 	    }
 	    available = { 
 		   tag = NRR
 		   has_country_flag = NRR_librate_the_world
 		   has_war = no
+		   OR = {
+			   is_neighbor_of = TUR
+			   any_allied_country = {
+				   is_neighbor_of = TUR
+			   }
+		   }
 	    }
 		complete_effect = {
 			country_event={
@@ -1152,12 +1364,15 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = MFD
 	    }
 	    available = { 
 		   tag = NRR
 		   has_war = no
 		   MFD = {
+			  exists = yes
 			  is_in_faction_with = NRR
+			  NOT = { is_subject_of = NRR }
 		   }
 	    }
 		complete_effect = {
@@ -1184,11 +1399,13 @@ NRR_reunite_and_librate_world_category = {
 	    }
 	    visible = { 
 			tag = NRR
+			country_exists = MFD
 	    }
 	    available = { 
 		   tag = NRR
 		   has_war = no
 		   MFD = {
+			  exists = yes
 			  is_subject_of = NRR
 		   }
 	    }
@@ -1197,14 +1414,27 @@ NRR_reunite_and_librate_world_category = {
 
 		}
 		remove_effect = {
-			annex_country = { target = MFD transfer_troops = yes }
 			every_state = {
 				limit = {
-					is_controlled_by = MFD
+					OR = {
+						is_owned_by = MFD
+						is_core_of = MFD
 					}
+				}
 				add_core_of = ROOT
 			}
-
+			MFD = {
+				every_character = {
+					limit = {
+						OR = {
+							is_unit_leader = yes
+							is_advisor = yes
+						}
+					}
+					set_nationality = NRR
+				}
+			}
+			annex_country = { target = MFD transfer_troops = yes }
 		}
 	}
 
@@ -1453,6 +1683,486 @@ NRR_remove_the_old_problem = {
 		}
 		remove_effect = {
 			add_ideas = NRR_cjcxdgjdjs
+		}
+	}
+}
+
+# === Merged from NRR_tiger_decisions.txt ===
+# ========================================================
+#  与虎谋皮 · 竞价决议系统 (NRR vs MOE -> ENG)
+#  - 竞价期仅扣除即时政治/资金成本，长期负面精神记账至消灭对手后兑现
+#  - 结算胜负的强力增益/孤立减益在 MOE 与 NRR 陷入战争时发放
+#  - AI 规则：NRR 只做轻档且上限 35 分；MOE 做轻/中档（上限 65 / 领先>=15停手），重档概率极低
+# ========================================================
+
+NRR_MOE_tiger_category = {
+
+	# ====================================================
+	#  180 天竞价倒计时任务
+	# ====================================================
+	NRR_MOE_tiger_mission = {
+		icon = GFX_decision_eng_trade_unions_demand
+		allowed = {
+			OR = {
+				tag = NRR
+				tag = MOE
+			}
+		}
+		available = {
+			always = no
+		}
+		activation = {
+			always = no
+		}
+		cancel_trigger = {
+			OR = {
+				has_global_flag = NRR_MOE_tiger_ended
+				has_global_flag = NRR_ANR_defected
+				NOT = { country_exists = NRR }
+				NOT = { country_exists = MOE }
+			}
+		}
+		is_good = no
+		days_mission_timeout = 360
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = NRR_MOE_tiger_ended }
+				}
+				NRR_MOE_tiger_resolve_bidding = yes
+			}
+		}
+	}
+
+	# ====================================================
+	#  一、政治与外交让步（轻档 · 可重复）
+	# ====================================================
+
+	# 1. 派遣秘密使团游说圣杯宫廷 (+5分, 占用1民工持续20天)
+	NRR_MOE_tiger_bid_envoy = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_political_power > 34
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+		}
+		cost = 35
+		days_remove = 20
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		complete_effect = {
+			add_to_variable = { tiger_score = 5 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_ADD_5_TT
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+				check_variable = { tiger_score > 34 }
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 64 }
+					check_variable = { global.MOE_tiger_lead > 14 }
+				}
+			}
+		}
+	}
+
+	# 2. 压制国内反殖民舆论 (+10分, CD 30天)
+	NRR_MOE_tiger_bid_suppress = {
+		icon = GFX_decision_oppression
+		available = {
+			has_stability > 0.15
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+		}
+		cost = 15
+		days_re_enable = 30
+
+		complete_effect = {
+			add_stability = -0.05
+			add_war_support = -0.05
+			add_to_variable = { tiger_score = 10 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_ADD_10_TT
+		}
+
+		ai_will_do = {
+			base = 110
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+				check_variable = { tiger_score > 29 }
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 64 }
+					check_variable = { global.MOE_tiger_lead > 14 }
+				}
+			}
+		}
+	}
+
+	# ====================================================
+	#  二、经济与贸易特权（中档 · 一次性 · 战后兑现）
+	# ====================================================
+
+	# 3. 许诺圣杯商社关税豁免与特权 (+15分)
+	NRR_MOE_tiger_bid_tariff = {
+		icon = GFX_decision_generic_operation
+		available = {
+			NOT = { has_country_flag = tiger_pledge_tariff }
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_tariff }
+		}
+		cost = 25
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = tiger_pledge_tariff
+			add_to_variable = { tiger_score = 15 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_TARIFF_TT
+		}
+
+		ai_will_do = {
+			base = 120
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 59 }
+					check_variable = { global.MOE_tiger_lead > 14 }
+				}
+			}
+		}
+	}
+
+	# 4. 许诺恒河铁路与矿产优先开采权 (+15分)
+	NRR_MOE_tiger_bid_railway = {
+		icon = GFX_decision_generic_construction
+		available = {
+			NOT = { has_country_flag = tiger_pledge_railway }
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_railway }
+		}
+		cost = 25
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = tiger_pledge_railway
+			add_to_variable = { tiger_score = 15 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_RAILWAY_TT
+		}
+
+		ai_will_do = {
+			base = 115
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 59 }
+					check_variable = { global.MOE_tiger_lead > 14 }
+				}
+			}
+		}
+	}
+
+	# 5. 承诺承接旧帝国对圣杯巨额债务 (+20分)
+	NRR_MOE_tiger_bid_debt = {
+		icon = GFX_decision_gre_paying_ifc_debt
+		available = {
+			NOT = { has_country_flag = tiger_pledge_debt }
+			OR = {
+				is_ai = yes
+				check_variable = { ubs_save > 199 }
+			}
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_debt }
+		}
+		cost = 25
+		fire_only_once = yes
+
+		complete_effect = {
+			if = {
+				limit = { check_variable = { ubs_save > 199 } }
+				subtract_from_variable = { ubs_save = 200 }
+			}
+			set_country_flag = tiger_pledge_debt
+			add_to_variable = { tiger_score = 20 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_DEBT_TT
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 59 }
+					check_variable = { global.MOE_tiger_lead > 9 }
+				}
+			}
+		}
+	}
+
+	# ====================================================
+	#  三、军事与安全让步（中高档 · 一次性 · 战后兑现）
+	# ====================================================
+
+	# 6. 许诺向圣杯王国与 RAJ 开放军事通行与港口补给 (+15分)
+	NRR_MOE_tiger_bid_access = {
+		icon = GFX_decision_generic_naval
+		available = {
+			NOT = { has_country_flag = tiger_pledge_access }
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_access }
+		}
+		cost = 25
+		fire_only_once = yes
+
+		complete_effect = {
+			add_war_support = -0.05
+			set_country_flag = tiger_pledge_access
+			add_to_variable = { tiger_score = 15 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_ACCESS_TT
+		}
+
+		ai_will_do = {
+			base = 105
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 59 }
+					check_variable = { global.MOE_tiger_lead > 9 }
+				}
+			}
+		}
+	}
+
+	# 7. 许诺接受圣杯军事教官团进驻 (+15分, 附赠 +15 陆军经验)
+	NRR_MOE_tiger_bid_advisors = {
+		icon = GFX_decision_generic_army_support
+		available = {
+			NOT = { has_country_flag = tiger_pledge_advisors }
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_advisors }
+		}
+		cost = 25
+		fire_only_once = yes
+
+		complete_effect = {
+			add_stability = -0.05
+			army_experience = 15
+			set_country_flag = tiger_pledge_advisors
+			add_to_variable = { tiger_score = 15 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 20 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_ADVISORS_TT
+		}
+
+		ai_will_do = {
+			base = 105
+			modifier = {
+				factor = 0
+				has_country_flag = tiger_ai_recent_bid
+			}
+			modifier = {
+				factor = 0
+				tag = NRR
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				OR = {
+					check_variable = { tiger_score > 59 }
+					check_variable = { global.MOE_tiger_lead > 9 }
+				}
+			}
+		}
+	}
+
+	# ====================================================
+	#  四、主权与领土底线（重档翻盘王牌 · 一次性 · 通知对手）
+	# ====================================================
+
+	# 8. 承认 RAJ 对孟买等沿岸殖民地的永久统治权 (+25分)
+	NRR_MOE_tiger_bid_mumbai = {
+		icon = GFX_decision_eng_imperial_federation
+		available = {
+			NOT = { has_country_flag = tiger_pledge_mumbai }
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_mumbai }
+		}
+		cost = 35
+		fire_only_once = yes
+
+		complete_effect = {
+			add_stability = -0.05
+			add_war_support = -0.05
+			set_country_flag = tiger_pledge_mumbai
+			add_to_variable = { tiger_score = 25 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 25 value = 1 }
+			every_state = {
+				limit = {
+					is_controlled_by = RAJ
+					is_core_of = ROOT
+				}
+				if = {
+					limit = { ROOT = { tag = NRR } }
+					set_state_flag = NRR_tiger_renounced_raj_core
+				}
+				remove_core_of = ROOT
+			}
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_MUMBAI_TT
+			# 通知对手方：对方已抛出重磅主权筹码
+			if = {
+				limit = { tag = NRR }
+				MOE = { country_event = { id = NRR_tiger.5 } }
+			}
+			else = {
+				NRR = { country_event = { id = NRR_tiger.5 } }
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			# NRR AI 绝不触发；MOE AI 仅在大幅落后 (>=20分) 且总分不高时以极低概率搏命出手
+			modifier = {
+				add = 2
+				tag = MOE
+				NOT = { has_country_flag = tiger_ai_recent_bid }
+				check_variable = { global.MOE_tiger_lead < -19 }
+				check_variable = { tiger_score < 45 }
+			}
+		}
+	}
+
+	# 9. 签署《南亚势力范围秘密协定》 (+30分 · 终极底牌)
+	NRR_MOE_tiger_bid_sphere = {
+		icon = GFX_decision_generic_sign_treaty2
+		available = {
+			NOT = { has_country_flag = tiger_pledge_sphere }
+		}
+		visible = {
+			has_global_flag = NRR_MOE_tiger_active
+			NOT = { has_global_flag = NRR_MOE_tiger_ended }
+			NOT = { has_country_flag = tiger_pledge_sphere }
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			add_stability = -0.10
+			set_country_flag = tiger_pledge_sphere
+			add_to_variable = { tiger_score = 30 }
+			NRR_MOE_tiger_update_lead = yes
+			set_country_flag = { flag = tiger_ai_recent_bid days = 25 value = 1 }
+			custom_effect_tooltip = NRR_MOE_TIGER_PLEDGE_SPHERE_TT
+			if = {
+				limit = { tag = NRR }
+				MOE = { country_event = { id = NRR_tiger.5 } }
+			}
+			else = {
+				NRR = { country_event = { id = NRR_tiger.5 } }
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			# NRR AI 绝不触发；MOE AI 仅在落后 >=25 分时极低概率搏命
+			modifier = {
+				add = 1
+				tag = MOE
+				NOT = { has_country_flag = tiger_ai_recent_bid }
+				check_variable = { global.MOE_tiger_lead < -24 }
+				check_variable = { tiger_score < 40 }
+			}
 		}
 	}
 }

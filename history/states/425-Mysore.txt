@@ -17,9 +17,10 @@ state={
 			air_base = 1
 		}
 	}
-	resources={
-		tungsten = 70
-		chromium = 13
+	resources = {
+		steel = 16
+		tungsten = 24
+		chromium = 12
 	}
 	provinces={
 		1412 4344 7395 8011 8100 10208 12146 4315 12275

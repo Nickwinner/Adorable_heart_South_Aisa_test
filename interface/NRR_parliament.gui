@@ -674,6 +674,18 @@ guiTypes = {
 				maxHeight = 30
 				format = center
 			}
+
+			# Queued Bills Status Display (Below Countdown)
+			instantTextBoxType = {
+				name = "NRR_bill_queue_status_text"
+				position = { x = 650 y = 168 }
+				font = "hoi_16mbs"
+				text = "[Root.GetNRRBillQueueStatusText]"
+				maxWidth = 320
+				maxHeight = 24
+				format = center
+				pdx_tooltip = "NRR_BILL_QUEUE_STATUS_TT"
+			}
 		}
 	}
 

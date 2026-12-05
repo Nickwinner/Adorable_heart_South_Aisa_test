@@ -1,11 +1,11 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# 开局 540 天后触发检测：若 MFD 与 LOS 均为 AI，则 MFD 获得 LOS 控制省份核心并宣战
+			# 开局 900 天后触发检测：若 MFD、LOS、NRR 均为 AI，则 MFD 获得 LOS 控制省份核心并宣战
 			MFD = {
 				country_event = {
 					id = MFD.event.301
-					days = 540
+					days = 900
 				}
 			}
 		}

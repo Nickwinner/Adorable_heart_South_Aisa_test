@@ -3,6 +3,10 @@ state={
 	name="STATE_1290"
 	manpower=4020000
 	state_category = three
+	resources = {
+		tungsten = 10
+		steel = 6
+	}
 	history = {
 		owner = MFD
 		add_core_of = MFD

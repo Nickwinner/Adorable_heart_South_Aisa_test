@@ -14,8 +14,9 @@ state={
 			infrastructure = 2
 		}
 	}
-	resources={
-		tungsten = 37
+	resources = {
+		tungsten = 14
+		aluminium = 8
 		chromium = 4
 	}
 	provinces={

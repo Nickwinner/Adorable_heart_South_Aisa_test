@@ -5,10 +5,10 @@ state = {
 	state_category = two
 
 	resources = {
-		rubber = 78
-		tungsten = 46
-		aluminium = 41
-		oil = 32
+		rubber = 38
+		tungsten = 14
+		aluminium = 8
+		oil = 6
 	}
 
 	history = {

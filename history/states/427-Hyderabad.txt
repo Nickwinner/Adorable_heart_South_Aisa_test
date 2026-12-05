@@ -17,8 +17,10 @@ state={
 			infrastructure = 3
 		}
 	}
-	resources={
-		chromium = 7
+	resources = {
+		steel = 8
+		chromium = 8
+		coal = 6
 	}
 	provinces={
 		1317 8087 18957 16095 16093

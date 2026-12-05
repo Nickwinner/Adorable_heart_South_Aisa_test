@@ -3,6 +3,9 @@ state={
 	name="STATE_444"
 	manpower=470000
 	state_category = one
+	resources = {
+		chromium = 4
+	}
 	history = {
 		add_core_of = PAK
 		owner = MOE

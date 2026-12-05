@@ -51,5 +51,5 @@ faction_template_league_of_the_just = {  ##第二正义者同萌
 		dismissal_rule_always_no
 	}
 
-	icon = GFX_faction_logo_generic_9
+	icon = GFX_faction_logo_league_of_the_just
 }

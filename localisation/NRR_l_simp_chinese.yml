@@ -17,12 +17,12 @@
   NRR_negotiate_desc: "我们的观察员看到了狩人军团正在后撤......为了验证她们提出谈判的真伪，娜洁希坦将军将力排众议，亲自前往谈判..."
   NRR_rliminate_heresy: "清除顽固异端"
   NRR_rliminate_heresy_desc: "我们开出了我们的价码，如果艾斯德斯想要证明合作的诚意，那首先就要将狩人军团中最顽固的帝国分子驱赶或清洗出去，这样，和平改编才成为一个可能的选项..."
-  NRR_battle_ANR: "西征艾斯德斯"
-  NRR_battle_ANR_desc: "就是今天！为了死去的人们，为了牺牲的烈士，让那群畜生瞧瞧，他们最害怕的革命军主动向他们冲锋而来了！"
+  NRR_battle_ANR: "锋刃直指德里"
+  NRR_battle_ANR_desc: "既然已彻底抛弃对旧帝国的一切幻想，革命军的先锋营便不再被动挨打！夜袭团与主力突击队正连夜向前沿集结，清剿边境据点、夺取军火物资，将反攻的锋芒直指腐朽的德里皇城！"
   NRR_unite: "诡异的合作"
   NRR_unite_desc: "令士兵们和根据地的人民们费解，也令革命军领导层上上下下大部分的人感到费解的是，那个革命军刽子手，那个臭名昭著的战争贩子，艾斯德斯，今天向我们投降了——至少最高委员会是这么向人们说的，但是没有人看见战犯被处决，也没有狩人军团军官被审判的传闻，就好像这一切在做梦一样......"
-  NRR_onslaught: "抓紧猛攻"
-  NRR_onslaught_desc: "不要想着伤亡与疲惫！想想即将成立的伟大共和国！恒河的人民正盼望一场无与伦比的胜利！为了共和！"
+  NRR_onslaught: "决战总攻预案"
+  NRR_onslaught_desc: "参谋部已为推翻旧帝国拟定了周密的全面总攻计划。弹药箱已经堆满前沿阵地，新征召的志愿兵正源源不断涌向前线——恒河的人民正盼望一场一锤定音的伟大胜利，为了共和，全军突击！"
   NRR_end_empire: "一举终结帝国"
   NRR_end_empire_desc: "“亲爱的姐姐，听说我们的胜利进军让革命军最高委员会宣布全国放假一天。我知道食物或许能让侄儿们更开心些。在这里，我们找到了被遗弃的帝国军仓库，里面装着各类补给物资。我们真是在吃着自己的战利品呢。这里有面包、鸡蛋，还有啤酒。一旦我们攻下德里，我会试着寄一些回家。”"
 
@@ -933,6 +933,13 @@
   NRR_do_you_know_what_you_done: "§R你确定你知道你在干什么吗？§!"
   NRR_you_know_what_you_done: "§R你知道你在干什么......？§!"
   NRR_you_already_know_what_you_done: "§R你早就知道你在干什么...§!"
+  NRR_night_raid_is_back: "§R夜袭部队已然重组，并将再次为共和国而战§!"
+  NRR_night_raid_is_reorganizing: "§C共和国已经建立，夜袭部队也将面临重组和调整......§!"
+  NRR_night_raid_is_ready: "§C夜袭部队GUI在领袖界面右侧，它随时等待您的指令§!"
+  NRR_national_parliament_is_ready: "§C恒河国民议会已经成立，它是我国共和制度的基石和象征§!"
+  NRR_the_first_round_is_done: "§R于是，共和国第一届政府的丧钟敲响了...§!"
+  NRR_get_those_assholes_out: "§R赶走这些共和的叛徒§!"
+  NRR_this_deal_must_have_its_cost: "§C艾斯德斯§!加入了我们，但这场交易必然有其§R代价§!..."
 
 #flag
   NRR_choose_coop: "§Y我们选择进行谈判§!"
@@ -1063,6 +1070,32 @@
   NRR_TZM_Goes_Alone_2: "踽踽独行"
   NRR_TZM_Goes_Alone_3: "孤傲不群"
 
+  NRR_scalpel_idea:0 "精简高效行政"
+  NRR_scalpel_idea_desc:0 "以手术刀般审慎精准的渐进改革剃除旧官僚积弊，在保住行政体系运转的同时稳步提升治理效能与地方顺从。"
+  NRR_broadsword_idea:0 "雷厉风行整肃"
+  NRR_broadsword_idea_desc:0 "大刀阔斧的行政清洗与强力集权，使中央指令能毫无迟滞地贯彻到共和国的每一个角落。"
+  NRR_reorganize_DR_idea:0 "共和大联合政府"
+  NRR_reorganize_DR_idea_desc:0 "经过改组的民主共和党重新融入宪法框架，与执政阵营共同构筑起更具民意基础的共和联合阵线。"
+  NRR_liquidate_DR_idea:0 "铁腕清党整风"
+  NRR_liquidate_DR_idea_desc:0 "彻底清算旧党派的派系残余后，共和国政坛不再有掣肘之声，国家机器得以全速转向战备与动员。"
+  NRR_Textbook_Management_Law_idea:0 "《国家教材管理法》"
+  NRR_Textbook_Management_Law_idea_desc:0 "全国统一的现代科学教材体系与分级编审制度，为恒河共和国源源不断地输送合格的工程师与学者。"
+  NRR_Statutes_of_public_institutions_idea:0 "《国家教育机构公制法令》"
+  NRR_Statutes_of_public_institutions_idea_desc:0 "将各大高校与科研院所全面纳入公有制统筹，集中全国学术资源攻关前沿课题，尽管也带来了沉重的行政协调开支。"
+  NRR_Political_donation_law_idea:0 "《政治献金管理法》"
+  NRR_Political_donation_law_idea_desc:0 "公开透明的政党筹款规范切断了权钱交易的暗道，减少了公共财政在政商勾结中的无谓损耗。"
+  NRR_Anti_Bribery_Law_idea:0 "《反贿选法》"
+  NRR_Anti_Bribery_Law_idea_desc:0 "严苛的选举监督与反贿选条款极大净化了选风，令共和国的政治秩序更为稳固清廉。"
+  NRR_Discipline_Inspection_idea:0 "国家纪检监察部"
+  NRR_Discipline_Inspection_idea_desc:0 "正式挂牌运转的国家纪检与反渗透机构，成为守护共和国行政清廉与内部安全的一柄利剑。"
+  NRR_education_act_upgraded:0 "《共和国新国民教育宪章》"
+  NRR_education_act_upgraded_desc:0 "从启蒙扫盲到高等教育全线贯通的共和国新教育宪章，标志着恒河大地彻底走出蒙昧、迈向理性与科学的新纪元。"
+  NRR_Multi_party_joint_meeting_idea:0 "恒河政党协商机制"
+  NRR_Multi_party_joint_meeting_idea_desc:0 "制度化的多党联席协商平台使各政治力量得以求同存异，为共和国的长治久安与高效决策提供了坚实支撑。"
+  NRR_Famine_Relief_Act_idea:0 "《反饥荒法》"
+  NRR_Famine_Relief_Act_idea_desc:0 "国家粮仓、跨省调运与紧急赈济体系的全面立法，彻底终结了笼罩南亚百年的周期性大饥荒，也让军队后勤更加充裕。"
+  NRR_quarterly_report_ubs_tt:0 "国库增加 §G150§! 圣杯盾（国家重建季度盈余）"
+
 #开局介绍
   NRR_GATHERING_STORM_DESC: "自1904年的灾变后，这支千疮百孔的革命军在层层围堵中艰难存活、远走他乡、从头来过......意志、理想、恐惧......在各种各样的情绪下，来自恒河流域各处的人齐聚这块帝国无暇理睬的东部边陲，经过十余年的不懈努力，如今终于重新拥有了与帝国一战的实力。\n\n摆在他们面前的困境还有许多：差劣的装备、落后的军事组织、青黄不接的革命军内部。但是，只要这股革命之火仍然熊熊燃烧，那么一切皆有可能，直至黎明破晓，直至生命尽头。"
 
@@ -1146,20 +1179,40 @@
  #南亚统一与解放世界
   NRR_reunite_and_librate_world_category: "南亚再统一与解放世界"
   NRR_take_the_island_back_from_ENG: "故土光复战争"
-  NRR_force_ENG_chooes_peace: "强迫圣杯坐上谈判桌"
-  NRR_librate_PAW: "解放翁法洛斯"
-  NRR_librate_ROV: "解放越南"
-  NRR_librate_MAL: "解放东南亚"
-  NRR_librate_AFG: "解放美浦"
-  NRR_librate_PER: "解放伊朗"
-  NRR_librate_TAM: "解放特雷森"
-  NRR_librate_IRQ: "解放梅洛马格"
-  NRR_librate_LAN: "解放阿斯特莱亚"
-  NRR_librate_TUR: "解放土耳其"
+  NRR_force_ENG_chooes_peace: "强迫[ENG.GetName]坐上谈判桌"
+  NRR_force_ENG_chooes_peace_desc: "随着艾恩格朗特在南亚前线全面溃败，圣杯王国的海外殖民体系正摇摇欲坠。只要我们在接下来 90 天内持续将艾恩格朗特王冠领的投降倾向压制在 80% 以上，伦敦方面将被迫放弃其在南亚的殖民代理人，主动向我们寻求有条件停火！"
+  NRR.event.119.t:0 "圣杯王国寻求有条件停火"
+  NRR.event.119.d:0 "经过长达三个月的持续高压与溃败，艾恩格朗特王冠领在南亚次大陆的防线已彻底瓦解。面对大洋彼岸无力挽回的僵局与日益高涨的国内厌战情绪，圣杯王国政府通过秘密外交渠道向恒河共和国发来了停火照会：伦敦方面愿意彻底放弃对南亚殖民领的政治与军事庇护，将其逐出协约体系，以换取恒河共和国同圣杯王国及其其余盟国之间的全面停战。\n\n这是一次以最小代价彻底收复南亚失地的绝佳契机——我们要接受这份有条件停火吗？"
+  NRR.event.119.a:0 "接受停火，彻底清算英属印度！"
+  NRR.event.119.b:0 "绝不妥协，把战火一直烧到圣杯本土！"
+  NRR_ENG_ceasefire_accept_tt:0 "§Y[RAJ.GetNameDef]§!将脱离§Y[ENG.GetNameDef]§!的附庸体系并离开其阵营。\n§Y[NRR.GetNameDef]§!（及我方盟友）将与§Y[ENG.GetNameDef]§!及其所有其余盟国达成§G无条件和平§!，但我们与§Y[RAJ.GetNameDef]§!之间的战争仍将继续。"
+  NRR_ENG_ceasefire_wp_tt:0 "§Y恒河共和国§!与§Y圣杯王国§!及其盟国达成了南亚有条件停火协议，§Y艾恩格朗特王冠领§!已被圣杯王国抛弃。"
+  NRR_librate_PAW: "解放[PAW.GetName]"
+  NRR_librate_ROV: "解放[ROV.GetName]"
+  NRR_librate_MAL: "解放[MAL.GetName]"
+  NRR_librate_AFG: "解放[AFG.GetName]"
+  NRR_librate_PER: "解放[PER.GetName]"
+  NRR_invite_TAM:0 "邀请[TAM.GetName]加入正义者同萌"
+  NRR_invite_TAM_desc:0 "向北方的[TAM.GetName]派出特使，邀请其加入我们领导的正义者同萌。若对方此时仍深陷内战尚未统一且无阵营，她们几乎没有理由拒绝我们的援助与结盟；但若对方已经完成统一，她们可能会更加珍视自身的独立路线。"
+  NRR_librate_TAM: "解放[TAM.GetName]"
+  NRR_librate_IRQ: "解放[IRQ.GetName]"
+  NRR_librate_LAN: "解放[LAN.GetName]"
+  NRR_librate_TUR: "解放[TUR.GetName]"
   NRR_attack_DVL: "向反人类的中心发起进攻！"
-  NRR_contorl_MFD: "对魔防队的行政统合"
-  NRR_unite_MFD: "统一魔防队"
-  NRR_attack_JAP: "加入反樱花侵略战争"
+  NRR_contorl_MFD: "对[MFD.GetName]的行政统合"
+  NRR_unite_MFD: "统一[MFD.GetName]"
+  NRR_attack_JAP: "加入反[JAP.GetName]侵略战争"
+  NRR.event.122.t:0 "[NRR.GetName]邀请我们加入正义者同萌"
+  NRR.event.122.d:0 "来自南方[NRR.GetName]的外交使团正式向我们递交了同盟邀请函，希望我们加入由其领导的“正义者同萌”，携手对抗旧世界的反动与帝国主义秩序。面对这份来自南亚革命政权的橄榄枝，我们必须决定未来的外交走向。"
+  NRR.event.122.a:0 "为了共同的理想，接受邀请加入正义者同萌！"
+  NRR.event.122.b:0 "我们的命运应当掌握在自己手中，婉拒这份邀请。"
+  NRR.event.123.t:0 "[TAM.GetName]加入正义者同萌"
+  NRR.event.123.d:0 "好消息从北方传来：[TAM.GetName]已正式接受我们的外交邀请，宣布加入正义者同萌！中亚与南亚的革命力量如今携手并肩，共同筑起了反抗旧秩序的钢铁长城。"
+  NRR.event.123.a:0 "欢迎新同志加入我们的行列！"
+  NRR.event.124.t:0 "[TAM.GetName]拒绝了我们的邀请"
+  NRR.event.124.d:0 "出乎意料却也在情理之中，[TAM.GetName]婉拒了加入正义者同萌的提议，宣称将继续坚持其独立路线。既然外交斡旋未能奏效，总参谋部已开始拟定针对北方的解放预案。"
+  NRR.event.124.a:0 "既然如此，那就别无选择了。"
+  NRR_TAM_refused_unlock_librate_tt:0 "§Y解锁决议：§!解放§Y[TAM.GetName]§!"
  
  #召唤英灵
   NRR_Servant_Summon: "召唤本地英灵"
@@ -1192,18 +1245,46 @@
   NRR_attack_TUR: "保卫土耳其的民主"
   NRR_attack_LAN: "保卫阿富汗的民主"
 
-#超事件
-  super_event_201: "恒河二次革命"
-  super_event_201_QUOTE_LOC: "伟大的革命一旦成功，便使产生革命的原因消失，革命由于本身的成功，反而变得不可理解了。"
-  super_event_201_QUOTE_SOURCE_LOC: "——§t托克维尔§!"
-  super_event_201_CLOSED_LOC: "第二次改变，第二次流血"
-
-
 #MIO
   NRR_Mandalay_Republican_Arsenal_organization: "“模范”共和兵工厂"
   NRR_Ganges_Independent_Tank_Factory: "恒河独立坦克厂"
   NRR_Ganges_Blue_Dive_Shipyard: "恒河蓝潜造船厂"
   NRR_Ganges_Soaring_Aircraft_Factory: "恒河翱翔飞机厂"
+  NRR_Ganges_Heavy_Artillery_Arsenal:0 "恒河重炮兵工厂"
+  NRR_Deccan_Motor_Works:0 "德干机车制造厂"
+
+  # NRR MIO 初始特质与专属升级特质
+  NRR_mio_initial_republican_arsenal:0 "革命军模范兵工体系"
+  NRR_mio_trait_night_raid_ambush_kit:0 "夜袭反甲伏击套件"
+  NRR_mio_trait_monsoon_corrosion_proofing:0 "季风湿热防锈工艺"
+  NRR_mio_trait_peoples_militia_standardization:0 "全民动员简捷冲压线"
+  NRR_mio_trait_teigu_alloy_rifling:0 "帝具残片特种膛线"
+
+  NRR_mio_initial_ganges_tank:0 "恒河自主装甲研制局"
+  NRR_mio_trait_ganges_plain_assault_turret:0 "恒河平原突击炮塔"
+  NRR_mio_trait_delhi_tractor_conversion:0 "恒河农机-坦克共线改造"
+  NRR_mio_trait_tropical_cooling_pack:0 "热带季风散热动力包"
+
+  NRR_mio_initial_blue_dive:0 "印度洋破交与潜航船厂"
+  NRR_mio_trait_bengal_bay_modular_slips:0 "孟加拉湾模块化船台"
+  NRR_mio_trait_monsoon_silent_hull:0 "印度洋季风静音耐压壳"
+  NRR_mio_trait_anti_colonial_raider_doctrine:0 "反殖民商路破交改装"
+
+  NRR_mio_initial_soaring_aircraft:0 "喜马拉雅-恒河航空设计局"
+  NRR_mio_trait_indian_ocean_patrol_optics:0 "印度洋远洋巡逻观瞄"
+  NRR_mio_trait_himalayan_high_altitude_turbo:0 "喜马拉雅高原增压动力"
+  NRR_mio_trait_bamboo_composite_airframe:0 "南亚轻质复合翼身结构"
+  NRR_mio_trait_night_raid_interceptor_ace:0 "“夜枭”全天候王牌截击机身"
+
+  NRR_mio_initial_heavy_artillery:0 "恒河重炮与火控研制局"
+  NRR_mio_trait_jungle_pack_howitzer:0 "山地与丛林分解牵引炮架"
+  NRR_mio_trait_peoples_barrage_doctrine:0 "革命军密集炮火齐射"
+  NRR_mio_trait_deccan_heavy_ordnance:0 "德干重型合金炮管"
+
+  NRR_mio_initial_deccan_motor:0 "德干全地形机车研制局"
+  NRR_mio_trait_monsoon_mud_drivetrain:0 "季风泥泞全地形底盘"
+  NRR_mio_trait_ganges_truck_assembly:0 "恒河民用卡车战时总装线"
+  NRR_mio_trait_revolutionary_apc_armor:0 "革命军步战车复合装甲"
 
 #GUI
   # ========================================================
@@ -1219,7 +1300,7 @@
   NRR_PARLIAMENT_SYSTEM_BICAMERAL:0 "§O当前体制：两院制代议机关§!"
   NRR_PARLIAMENT_SYSTEM_UNICAMERAL:0 "§C当前体制：一院制国民议会§!"
   NRR_PARLIAMENT_HEAD_OF_GOV:0 "§Y政府首脑：§![Root.GetLeader]"
-  NRR_PARLIAMENT_INFO_TT:0 "§Y【恒河最高立法机构说明】§!\n1. §W议席构成§!：国民议会（众议院）共 350 席，过半及格线为 176 席；若实行两院制，参议院（或委员会）共 50 席，过半及格线为 26 席。\n2. §W法案表决流程§!：由国策或事件提交法案后，将开启限时表决倒计时。玩家可在倒计时结束前消耗政治点数游说/拉拢/施压各党派（每次使该党 5 名众议员转为赞成）。\n3. §W结果判定§!：倒计时归零后自动结算；若赞成票均达标则法案通过并触发后续效果，否则否决。"
+  NRR_PARLIAMENT_INFO_TT:0 "§Y【恒河最高立法机构说明】§!\n1. §W议席构成§!：国民议会（众议院）共 350 席，过半及格线为 176 席；若实行两院制，参议院（或委员会）共 50 席，过半及格线为 26 席。\n2. §W法案表决流程§!：由国策或事件提交法案后，将开启限时表决倒计时。玩家可在倒计时结束前消耗政治点数游说/拉拢/施压各党派（每次使该党 5 名众议员转为赞成）。\n3. §W结果判定§!：倒计时归零后自动结算；若赞成票均达标则法案通过并触发后续效果，否则否决。\n4. §W议程排队机制§!：若议会正在审议其他法案，新提交的法案会自动进入待审队列，在当前法案表决完毕后无缝依次开审，不会相互覆盖。"
 
   # 参议院 (左侧)
   NRR_SENATE_TITLE_DEFAULT:0 "§O恒河参议院§!"
@@ -1248,6 +1329,11 @@
   NRR_BILL_NONE_DESC:0 "议会目前处于例行质询期，请等待下一阶段立法议程开启。"
   NRR_BILL_COUNTDOWN_ACTIVE:0 "§Y距离终局表决：§! §G[?NRR_bill_days_left|0]§! 天"
   NRR_BILL_COUNTDOWN_IDLE:0 "§7当前无表决日程§!"
+  NRR_BILL_QUEUE_STATUS_WAITING:0 "§O待审议队列：§!§Y[?NRR_bill_queue_count|0]§! §O部法案排队中§!"
+  NRR_BILL_QUEUE_STATUS_EMPTY:0 ""
+  NRR_BILL_QUEUE_STATUS_TT:0 "§Y恒河议会议程队列§!\n当前正在审议其他法案时，后续提交的法案会自动排入待审队列；当前法案表决结束后，排在队首的法案将立刻自动进入审议程序。"
+  NRR_BILL_QUEUED_TT:0 "§O议会当前正忙：该法案已自动加入恒河议会待审队列，将于前序法案表决完毕后依次开审。§!"
+  NRR_ALL_BILLS_SETTLED_TT:0 "恒河议会已完成全部正在审议与排队中的法案表决"
 
   # 预计票数
   NRR_HOUSE_VOTE_PROJECTION_TEXT:0 "众议院预计赞成：§Y[?NRR_house_yes_votes|0]§! / 350 (需 §G176§!)"
@@ -1291,6 +1377,24 @@
   NRR_BILL_7_DESC:0 "这里写你的法案背景和内容描述。"
   NRR_BILL_8_TITLE:0 "《打击公务犯罪行政授权法》"
   NRR_BILL_8_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_9_TITLE:0 "《国家监察法》"
+  NRR_BILL_9_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_10_TITLE:0 "《国家政行分离监督法》"
+  NRR_BILL_10_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_11_TITLE:0 "《国家教材管理法》"
+  NRR_BILL_11_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_12_TITLE:0 "《国家教育机构公制法令》"
+  NRR_BILL_12_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_13_TITLE:0 "《政治献金管理法》"
+  NRR_BILL_13_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_14_TITLE:0 "《反贿选法》"
+  NRR_BILL_14_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_15_TITLE:0 "《社会福利法》"
+  NRR_BILL_15_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_16_TITLE:0 "《食物配给法令》"
+  NRR_BILL_16_DESC:0 "这里写你的法案背景和内容描述。"
+  NRR_BILL_17_TITLE:0 "《反饥荒法》"
+  NRR_BILL_17_DESC:0 "这里写你的法案背景和内容描述。"
   
 
   # ========================================================
@@ -1488,3 +1592,97 @@
   NRR_abolish_unequal_treaties:0 "废除不平等条约"
   NRR_abolish_unequal_treaties_desc:0 "内战的硝烟已经散尽，当年为了生存而被迫向圣杯王国做出的屈辱领土让步，如今已毫无约束力！是时候当众撕毁那纸不平等条约，重新宣示恒河共和国对英属印度治下全部故土的合法主权！"
   NRR_abolish_unequal_treaties_tt:0 "§G重新为恒河共和国（NRR）恢复此前在“与虎谋皮”中向 RAJ 放弃的全部省份核心宣称！§!"
+
+  # ========================================================
+  #  印度洋互助协定 · 经济阵营本地化（新版 Token 架构 5 标准键）
+  # ========================================================
+  AH_Indian_Ocean_Pact_idea:0 "£Indian_Ocean_Pact_text_icon §P印度洋互助协定§!"
+  Indian_Ocean_Pact_member_modifier:0 "印度洋互助协定 · 成员互助红利"
+  eco_Indian_Ocean_Pact_dipo_Title:0 "§P印度洋互助协定§!"
+  eco_Indian_Ocean_Pact_Title:0 "£Indian_Ocean_Pact_text_icon §P印度洋互助协定§!"
+  eco_Indian_Ocean_Pact_TT:0 "[GET_Indian_Ocean_Pact_modifier]\n\n[GET_Indian_Ocean_Pact_dynamic_modifier]"
+  eco_Indian_Ocean_Pact_dipl_TT:0 "§Y[From.GetNameDef]§!的经济同盟属于£Indian_Ocean_Pact_text_icon §P印度洋互助协定§!\n\n[GET_Indian_Ocean_Pact_modifier]\n\n[GET_Indian_Ocean_Pact_dynamic_modifier]"
+  eco_Indian_Ocean_Pact_desc:0 "£Indian_Ocean_Pact_text_icon §P印度洋互助协定§!，是由恒河共和国在创立「第二正义者同萌」之际发起的环印度洋经济合作与反殖民互助体系。各缔约国秉持平等互利、自由通航与共同工业化原则，在贸易、造船与科研领域开展紧密协作，协定成员越多，共享的互助红利便越丰厚。"
+  Indian_Ocean_Pact_dynamic_modifier_tt:0 "§Y【协定互助规模红利】§!（当前成员国：§G[?global.num_of_Indian_Ocean_Pact|0]§! 国）\n- $MODIFIER_INDUSTRIAL_CAPACITY_FACTOR$：§G[?global.Indian_Ocean_Pact_factory_output|%+=]§!（每国 +1%，上限 +10%）\n- $MODIFIER_INDUSTRIAL_CAPACITY_DOCKYARD$：§G[?global.Indian_Ocean_Pact_dockyard_output|%+=]§!（每国 +1%，上限 +10%）\n- $MODIFIER_RESEARCH_SPEED_FACTOR$：§G[?global.Indian_Ocean_Pact_research_speed|%+=]§!（每国 +0.5%，上限 +5%）"
+
+  # ========================================================
+  #  恒河议会 · 法案表决结果事件本地化
+  # ========================================================
+  NRR_SUBMIT_BILL_TT:0 "§G我们将向议会提交一部法案§!"
+  NRR_bill_event_desc_empty:0 ""
+  NRR_bill_event_pass_opt:0 "好耶！"
+  NRR_bill_event_fail_opt:0 "麻烦！"
+  NRR_bill_event_fail_rebuild_opt:0 "让我们用行政法规绕过去！"
+
+  NRR_bill.1.t:0 "《教育改革法案》及社会党修正案在立法机构表决通过！"
+  NRR_bill.2.t:0 "《教育改革法案》及社会党修正案在立法机构暂未通过！"
+  NRR_bill.3.t:0 "《教育改革法案》在立法机构表决通过！"
+  NRR_bill.4.t:0 "《教育改革法案》在立法机构暂未通过！"
+  NRR_bill.5.t:0 "《投资促进法案》及附属修正案在立法机构表决通过！"
+  NRR_bill.6.t:0 "《投资促进法案》及附属修正案在立法机构暂未通过！"
+  NRR_bill.7.t:0 "《投资促进法案》在立法机构表决通过！"
+  NRR_bill.8.t:0 "《投资促进法案》在立法机构暂未通过！"
+  NRR_bill.9.t:0 "《国家监察法》在立法机构表决通过！"
+  NRR_bill.10.t:0 "《国家监察法》在立法机构暂未通过！"
+  NRR_bill.11.t:0 "《国家政行分离监督法》在立法机构表决通过！"
+  NRR_bill.12.t:0 "《国家政行分离监督法》在立法机构暂未通过！"
+  NRR_bill.13.t:0 "《国家教材管理法》在立法机构表决通过！"
+  NRR_bill.14.t:0 "《国家教材管理法》在立法机构暂未通过！"
+  NRR_bill.15.t:0 "《国家教育机构公制法令》在立法机构表决通过！"
+  NRR_bill.16.t:0 "《国家教育机构公制法令》在立法机构暂未通过！"
+  NRR_bill.17.t:0 "《政治献金管理法》在立法机构表决通过！"
+  NRR_bill.18.t:0 "《政治献金管理法》在立法机构暂未通过！"
+  NRR_bill.19.t:0 "《反贿选法》在立法机构表决通过！"
+  NRR_bill.20.t:0 "《反贿选法》在立法机构暂未通过！"
+  NRR_bill.21.t:0 "《社会福利法》在立法机构表决通过！"
+  NRR_bill.22.t:0 "《社会福利法》在立法机构暂未通过！"
+  NRR_bill.23.t:0 "《食物配给法令》在立法机构表决通过！"
+  NRR_bill.24.t:0 "《食物配给法令》在立法机构暂未通过！"
+
+  # ========================================================
+  #  重建阶段军事线 · 新增国家精神与先发制人战争决议
+  # ========================================================
+  NRR_Weapon_Modernization_idea:0 "制式装备现代化"
+  NRR_Weapon_Modernization_idea_desc:0 "统一口径、规范产线与标准化的军工验收流程，使恒河共和国陆军的步兵轻武器与支援火炮既更可靠，又更易于大批量列装。"
+  NRR_company_core_idea:0 "连队级合成战术"
+  NRR_company_core_idea_desc:0 "以步兵连为核心的班排协同、前线炮兵引导与轻量化野战后勤体系，极大提升了共和军在南亚河网、丛林与漫长战线上的持续突击能力。"
+  NRR_air_defense_network_idea:0 "野战防空火力网"
+  NRR_air_defense_network_idea_desc:0 "高密度配属至师团与重要枢纽的高射炮阵地，为共和国地面部队撑起了抵御圣杯王国空军袭扰的可靠保护伞。"
+  NRR_Sea_Eagle_idea:0 "印度洋海空猎杀网"
+  NRR_Sea_Eagle_idea_desc:0 "依托岸基雷达与高强度反舰演练打造的恒河海军航空兵，随时准备将任何胆敢逼近孟加拉湾与印度洋沿岸的敌方舰队送入海底。"
+  NRR_Focus_on_submarine_idea:0 "恒河水下封锁线"
+  NRR_Focus_on_submarine_idea_desc:0 "隐蔽而致命的潜艇破交舰队活跃在阿拉伯海与锡兰海峡之间，专门切断殖民帝国跨越重洋的增援与补给生命线。"
+  NRR_our_Army_world_army_idea:0 "共和三军联合作战司令部"
+  NRR_our_Army_world_army_idea_desc:0 "陆、海、空三军在统一总参谋部的协调下完成了从起义义勇军到现代国防军的蜕变，后勤、规划与跨军种协同皆已臻于成熟。"
+  NRR_launch_preemptive_strike:0 "发动「先发制人」攻势"
+  NRR_launch_preemptive_strike_desc:0 "总参谋部已为全面决战做好了周密预案。趁战争打响之机下达总攻令，全军将在接下来的 180 天内以雷霆万钧之势撕碎敌军防线！"
+  NRR_preemptive_strike_unlock_tt:0 "§G解锁战争决议「发动『先发制人』攻势」§!（战时可随时以 0 政治点数激活持续 §Y180§! 天的国家精神 §Y先发制人§!）"
+
+  # ========================================================
+  #  重建阶段政治线 · 新增国家精神、财报提示与 MFD 统一回复事件
+  # ========================================================
+ 
+  NRR.event.120.t:0 "魔防队接受南亚统一方案！"
+  NRR.event.120.d:0 "令人振奋的消息从南方传来：魔防队高层经过紧急磋商，正式接受了恒河共和国提出的南亚统一方案！他们已按约定将所辖的恒河共和国核心领土和平移交并放弃相关宣称，同时正式宣誓加入我们的阵营，愿与恒河共和国携手共御外侮、推进南亚的最终统合。"
+  NRR.event.120.a:0 "欢迎归队，为了统一的南亚！"
+  NRR.event.121.t:0 "魔防队拒绝了我们的统一要求"
+  NRR.event.121.d:0 "魔防队方面回绝了恒河共和国和平移交领土与加入同盟的提议。既然外交谈判已经破裂，我们只能做好以武力完成南亚统一的准备。"
+  NRR.event.121.a:0 "那就别怪我们不客气了！"
+
+  # ========================================================
+  #  恒河共和国参战世界新闻（对应超事件 203 / 206，正文与选项留空待填）
+  # ========================================================
+  NRR_news.1.t:0 "恒河共和国向魔导国宣战！"
+  NRR_news.1.d:0 ""
+  NRR_news.1.a:0 ""
+  NRR_news.1.b:0 ""
+  NRR_news.2.t:0 "恒河共和国加入对樱大战！"
+  NRR_news.2.d:0 ""
+  NRR_news.2.a:0 ""
+  NRR_news.2.b:0 ""
+  NRR_nightraid_lead_idea:0 "夜袭团游击精锐"
+  NRR_nightraid_lead_idea_desc:0 "以“夜袭”的敌后穿插与快速机动经验重塑常规步兵连队，使革命军擅长侦察渗透与长途奔袭，在南亚复杂地形中如鱼得水。"
+  NRR_ubs_add_50_tt:0 "国库增加 §G50§! 圣杯盾"
+  NRR_ganges_revolutionary_army_spirit:0 "恒河革命军之魂"
+  NRR_ganges_revolutionary_army_spirit_desc:0 "从德干山谷的星火游击到横跨南亚与印度洋的现代合成三军，恒河革命军将一路走来淬炼出的游击机动、基层军官团传统、联合作战体系与海空铁翼融为一体。所有已获军事民族精神的属性及装备制造与作战加成均已无损整合入此军魂之中。"
+  NRR_our_Army_world_army_consolidate_tt:0 "获得动态民族精神 §Y恒河革命军之魂§!（基础加成：最大计划加成 §G+10.0%§!、损耗 §G-10.0%§!、指挥点数增长 §G+20.0%§!、陆/海/空军经验获取 §G+10.0%§!）。\n§G将当前已拥有的全部陆海空军事民族精神（含第一阶段与重建军事线）无损整合进「恒河革命军之魂」，原有装备生产与属性加成亦将完整保留生效！§!\n（此后若再完成其余可选军事支线国策，其精神加成也将自动并入「恒河革命军之魂」。）"

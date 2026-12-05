@@ -1,4 +1,35 @@
-characters = {	
+characters = {
+	LOS_LOS = {
+		name = "莱欧斯"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/LOS/leos.png"
+				small = "gfx/leaders/LOS/small/leos.png"
+			}
+			army = {
+				large = "gfx/leaders/LOS/leos.png"
+				small = "gfx/leaders/LOS/small/leos.png"
+			}
+		}
+		country_leader = {
+			desc = LOS_LOS_desc_leader
+			ideology = Utopian_Socialism
+			traits = {
+				LOS_trait_Devourer_King
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		field_marshal = {
+			skill = 3
+			traits = { career_officer brilliant_strategist }
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
 	LOS_FL = {
 		name = "法琳"
 		portraits = {
@@ -11,7 +42,23 @@ characters = {
 				small = "gfx/leaders/LOS/small/farlin.png"
 			}
 		}
-												
+		advisor = {
+			slot = political_advisor
+			idea_token = LOS_farlin
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Gentle_Healer
+			}
+			cost = 150
+			ai_will_do = {
+				base = 1.5
+			}
+		}
 		corps_commander = {
 			skill = 2
 			traits = { career_officer order_mahoushojo }
@@ -30,17 +77,23 @@ characters = {
 				small = "gfx/leaders/LOS/small/kikuchi.png"
 			}
 		}
-						
 		advisor = {
 			slot = army_chief
 			idea_token = LOS_alta
-			traits = { army_chief_offensive_2 }
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Eastern_Swordsman
+			}
 			cost = 150
 			ai_will_do = {
 				base = 2.0
 			}
 		}
-		
 		corps_commander = {
 			skill = 3
 			traits = { career_officer commando cavalry_officer }
@@ -54,14 +107,40 @@ characters = {
 	LOS_kabul = {
 		name = "卡布尔"
 		portraits = {
+			civilian = {
+				large = "gfx/leaders/LOS/kabul.png"
+				small = "gfx/leaders/LOS/small/kabul.png"
+			}
 			army = {
 				large = "gfx/leaders/LOS/kabul.png"
 				small = "gfx/leaders/LOS/small/kabul.png"
 			}
 		}
 		country_leader = {
-			ideology = democratic
-		}	
+			ideology = liberalism
+			traits = {
+				LOS_trait_Insightful_Statesman
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = LOS_kabul_advisor
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Insightful_Statesman
+			}
+			cost = 150
+			ai_will_do = {
+				base = 2.0
+			}
+		}
 		corps_commander = {
 			skill = 1
 			traits = { panzer_leader brilliant_strategist }
@@ -69,37 +148,6 @@ characters = {
 			defense_skill = 1
 			planning_skill = 1
 			logistics_skill = 1
-		}
-	}
-
-	LOS_LOS = {
-		name = "莱欧斯"
-		portraits = {
-			civilian = {
-				large = "gfx/leaders/LOS/leos.png"
-				small = "gfx/leaders/LOS/small/leos.png"
-			}
-			army = {
-				large = "gfx/leaders/LOS/leos.png"
-				small = "gfx/leaders/LOS/small/leos.png"
-			}
-		}
-		country_leader = {
-			desc = LOS_LOS_desc_leader
-			ideology = Utopian_Socialism
-			traits = {
-				
-			}
-			expire = "1965.1.1.1"
-			id = -1
-		}
-		corps_commander = {
-			skill = 3
-			traits = { career_officer brilliant_strategist }
-			attack_skill = 4
-			defense_skill = 2
-			planning_skill = 2
-			logistics_skill = 2
 		}
 	}
 
@@ -111,17 +159,23 @@ characters = {
 				small = "gfx/leaders/LOS/small/linxia.png"
 			}
 		}
-								
 		advisor = {
 			slot = air_chief
 			idea_token = LOS_linxia
-			traits = { air_chief_reform_3 }
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Lightning_Mage
+			}
 			cost = 150
 			ai_will_do = {
 				base = 1.0
 			}
 		}
-										
 		corps_commander = {
 			skill = 2
 			traits = { career_officer order_mahoushojo }
@@ -147,10 +201,18 @@ characters = {
 		advisor = {
 			slot = political_advisor
 			idea_token = LOS_malucil
-			traits = { DEN_Sakurayist }
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Court_Mage
+			}
 			cost = 150
 			ai_will_do = {
-				base = 1.0
+				base = 2.0
 			}
 		}
 		corps_commander = {
@@ -178,10 +240,18 @@ characters = {
 		advisor = {
 			slot = political_advisor
 			idea_token = LOS_zilchak
-			traits = { BAL_business_ties }
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Guild_Master
+			}
 			cost = 150
 			ai_will_do = {
-				base = 1.0
+				base = 1.5
 			}
 		}
 	}
@@ -201,12 +271,21 @@ characters = {
 		advisor = {
 			slot = high_command
 			idea_token = LOS_sensi
-			traits = { army_logistics_3 }
-			cost = 200
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Dungeon_Chef
+			}
+			cost = 150
 			ai_will_do = {
 				base = 3.0
 			}
-		}				
+		}
 		corps_commander = {
 			skill = 3
 			traits = { career_officer inflexible_strategist }
@@ -225,7 +304,24 @@ characters = {
 				small = "gfx/leaders/LOS/small/kinmei.png"
 			}
 		}
-												
+		advisor = {
+			slot = high_command
+			idea_token = LOS_kinmei
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Cat_Ninja
+			}
+			cost = 150
+			ai_will_do = {
+				base = 1.5
+			}
+		}
 		corps_commander = {
 			skill = 2
 			traits = { biological_weapon }
@@ -233,8 +329,9 @@ characters = {
 			defense_skill = 1
 			planning_skill = 1
 			logistics_skill = 2
-		    }
+		}
 	}
+
 	LOS_maizuru = {
 		name = "舞鹤"
 		portraits = {
@@ -243,28 +340,43 @@ characters = {
 				small = "gfx/leaders/LOS/small/maizuru.png"
 			}
 		}
-								
 		advisor = {
-			slot = air_chief
-			idea_token = LOS_maizuru
-			traits = { air_chief_ground_support_2 }
+			slot = navy_chief
+			idea_token = LOS_maizuru_navy
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Eastern_Fleet_Steward
+			}
 			cost = 150
 			ai_will_do = {
-				base = 2.0
+				base = 1.0
 			}
 		}
-								
 		advisor = {
 			slot = theorist
-			idea_token = LOS_maizuru
-			traits = { air_warfare_theorist }
-			cost = 100
+			idea_token = LOS_maizuru_theorist
+			ledger = air
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Shikigami_Master
+			}
+			cost = 150
 			ai_will_do = {
 				base = 1.0
 			}
 		}
 	}
-	
+
 	LOS_knotweed = {
 		name = "犬蓼"
 		portraits = {
@@ -273,17 +385,24 @@ characters = {
 				small = "gfx/leaders/LOS/small/knotweed.png"
 			}
 		}
-										
 		advisor = {
 			slot = high_command
 			idea_token = LOS_knotweed
-			traits = { army_armored_2 }
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Ogre_Vanguard
+			}
 			cost = 150
 			ai_will_do = {
 				base = 2.0
 			}
 		}
-		
 		corps_commander = {
 			skill = 1
 			traits = { panzer_leader commando }
@@ -302,17 +421,24 @@ characters = {
 				small = "gfx/leaders/LOS/small/namiri.png"
 			}
 		}
-														
 		advisor = {
 			slot = high_command
 			idea_token = LOS_namiri
-			traits = { army_artillery_2 }
+			ledger = army
+			allowed = {
+				OR = {
+					original_tag = LOS
+					original_tag = NRR
+				}
+			}
+			traits = {
+				LOS_trait_Weapon_Connoisseur
+			}
 			cost = 150
 			ai_will_do = {
 				base = 2.0
 			}
 		}
-										
 		corps_commander = {
 			skill = 2
 			traits = { career_officer bearer_of_artillery }
@@ -322,6 +448,4 @@ characters = {
 			logistics_skill = 2
 		}
 	}
-
-
 }

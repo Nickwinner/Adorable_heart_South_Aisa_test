@@ -10,10 +10,14 @@ state={
 		add_core_of = RAJ
 		buildings = {
 			infrastructure = 2
+			industrial_complex = 2
+			arms_factory = 2
 		}
 	}
-	resources={
-		coal = 15
+	resources = {
+		steel = 24
+		coal = 22
+		aluminium = 10
 	}
 	provinces={
 		10471 12307 18834 16105 12452 16111 16106

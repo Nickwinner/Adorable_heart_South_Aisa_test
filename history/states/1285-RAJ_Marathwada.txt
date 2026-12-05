@@ -3,6 +3,9 @@ state={
 	name="STATE_1285"
 	manpower=4020000
 	state_category = three
+	resources = {
+		aluminium = 4
+	}
 	history = {
 		set_state_flag = is_RAJ_state_area
 		owner = NRR

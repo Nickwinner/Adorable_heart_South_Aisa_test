@@ -14,8 +14,9 @@ state={
 			infrastructure = 2
 		}
 	}
-	resources={
-		tungsten = 37
+	resources = {
+		tungsten = 16
+		steel = 6
 	}
 	provinces={
 		1908 2054 4971 7905 7998 12041 12844 12868 1199 16056 18898 18994 18995 16063 13482 16064 18991 19000 16035 18822 2002

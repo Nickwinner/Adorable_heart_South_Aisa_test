@@ -125,7 +125,12 @@ focus_tree={
 				type = annex_everything
 			 }
 			
-			news_event = LOS_news.001
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = LOS_news.001 days = 1 }
+				}
+			}
     }
 
 	}

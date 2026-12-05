@@ -14,8 +14,8 @@ state={
 			infrastructure = 1
 		}
 	}
-	resources={
-		tungsten = 1
+	resources = {
+		tungsten = 4
 	}
 	provinces={
 		8010 12860 16133 16131 16132 16134 18866

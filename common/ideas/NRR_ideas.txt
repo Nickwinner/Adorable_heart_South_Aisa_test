@@ -78,8 +78,7 @@ ideas = {
 		    picture = NRR_zsjzdkyll
 
 			modifier = {
-				political_power_gain = -0.1
-				research_speed_factor = -0.05
+				research_speed_factor = 0.03
 			}
 		}
 
@@ -148,18 +147,24 @@ ideas = {
 		    picture = NRR_gydgmdz
 
 			modifier = {
-				
+				war_support_factor = 0.10
+				army_org_factor = 0.05
 			}
 			targeted_modifier = {
-			        tag = ANR
-			        attack_bonus_against = 0.3
-			        defense_bonus_against = 0.3
-		        }
-				targeted_modifier = {
-			        tag = RAJ
-			        attack_bonus_against = 0.3
-			        defense_bonus_against = 0.3
-		        }
+				tag = MOE
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			targeted_modifier = {
+				tag = ANR
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			targeted_modifier = {
+				tag = RAJ
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
 		}
 		NRR_continue_onslaught ={ #继续猛攻
 		    picture = NRR_continue_onslaught
@@ -177,19 +182,30 @@ ideas = {
 
 			modifier = {
 				equipment_capture_factor = 0.25
-				
-
 			}
 			equipment_bonus = {
-			        infantry_equipment = {
-				        build_cost_ic = -0.3
-				        reliability = -0.25
-			        }
-					artillery_equipment = {
-				        build_cost_ic = -0.3
-				        reliability = -0.25
-			        }
-		        }
+				infantry_equipment = {
+					build_cost_ic = -0.25
+					reliability = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.25
+					reliability = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		NRR_nightraid_lead_idea = { #夜袭团游击精锐
+			picture = NRR_nightraid_lead_idea
+
+			modifier = {
+				experience_gain_army_factor = 0.10
+				recon_factor = 0.15
+				army_speed_factor = 0.05
+				org_loss_when_moving = -0.10
+			}
 		}
 
 		NRR_education_act ={ #《教育法案》
@@ -613,6 +629,220 @@ ideas = {
 				naval_speed_factor = 0.15
 				spotting_chance = 0.15
 				naval_coordination = 0.10
+				amphibious_invasion = 0.15
+				invasion_preparation = -0.25
+			}
+		}
+
+		NRR_Weapon_Modernization_idea = {
+			picture = NRR_Weapon_Modernization_idea
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05
+					reliability = 0.05
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.05
+					reliability = 0.05
+					instant = yes
+				}
+			}
+		}
+
+		NRR_company_core_idea = {
+			picture = NRR_company_core_idea
+
+			modifier = {
+				army_org_regain = 0.10
+				land_reinforce_rate = 0.02
+				planning_speed = 0.15
+				supply_consumption_factor = -0.10
+				army_artillery_attack_factor = 0.08
+			}
+		}
+
+		NRR_air_defense_network_idea = {
+			picture = NRR_air_defense_network_idea
+
+			modifier = {
+				static_anti_air_hit_chance_factor = 0.15
+			}
+			equipment_bonus = {
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					air_attack = 0.10
+					instant = yes
+				}
+			}
+		}
+
+		NRR_Sea_Eagle_idea = {
+			picture = NRR_Sea_Eagle_idea
+
+			modifier = {
+				naval_strike_attack_factor = 0.15
+				naval_strike_targetting_factor = 0.15
+				navy_intel_factor = 0.15
+			}
+			equipment_bonus = {
+				small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.10
+					reliability = 0.10
+					instant = yes
+				}
+			}
+		}
+
+		NRR_Focus_on_submarine_idea = {
+			picture = NRR_Focus_on_submarine_idea
+
+			modifier = {
+				convoy_raiding_efficiency_factor = 0.15
+				sub_visibility = -0.10
+			}
+			equipment_bonus = {
+				ship_hull_submarine = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		NRR_our_Army_world_army_idea = {
+			picture = NRR_our_Army_world_army_idea
+
+			modifier = {
+				max_planning = 0.10
+				attrition = -0.10
+				command_power_gain_mult = 0.20
+				experience_gain_army_factor = 0.10
+				experience_gain_navy_factor = 0.10
+				experience_gain_air_factor = 0.10
+			}
+		}
+
+		# === 重建政治线与法案补强精神 ===
+		NRR_scalpel_idea = {
+			picture = NRR_scalpel_idea
+
+			modifier = {
+				political_advisor_cost_factor = -0.15
+				compliance_gain = 0.01
+				stability_factor = 0.05
+			}
+		}
+
+		NRR_broadsword_idea = {
+			picture = NRR_broadsword_idea
+
+			modifier = {
+				political_power_gain = 0.15
+				resistance_decay = 0.15
+				agency_upgrade_time = -0.15
+			}
+		}
+
+		NRR_reorganize_DR_idea = {
+			picture = NRR_reorganize_DR_idea
+
+			modifier = {
+				party_popularity_stability_factor = 0.15
+				political_power_factor = 0.05
+				improve_relations_maintain_cost_factor = -0.25
+			}
+		}
+
+		NRR_liquidate_DR_idea = {
+			picture = NRR_liquidate_DR_idea
+
+			modifier = {
+				drift_defence_factor = 0.25
+				war_support_factor = 0.05
+				subversive_activites_upkeep = -0.25
+			}
+		}
+
+		NRR_Textbook_Management_Law_idea = {
+			picture = NRR_Textbook_Management_Law_idea
+
+			modifier = {
+				research_speed_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		NRR_Statutes_of_public_institutions_idea = {
+			picture = NRR_Statutes_of_public_institutions_idea
+
+			modifier = {
+				research_speed_factor = 0.1
+				political_power_factor = -0.05
+			}
+		}
+
+		NRR_Political_donation_law_idea = {
+			picture = NRR_Political_donation_law_idea
+
+			modifier = {
+				political_power_factor = 0.08
+				consumer_goods_factor = -0.02
+				economy_cost_factor = -0.15
+			}
+		}
+
+		NRR_Anti_Bribery_Law_idea = {
+			picture = NRR_Anti_Bribery_Law_idea
+
+			modifier = {
+				stability_factor = 0.05
+				drift_defence_factor = 0.20
+				political_power_gain = 0.15
+			}
+		}
+
+		NRR_Discipline_Inspection_idea = {
+			picture = NRR_Discipline_Inspection_idea
+
+			modifier = {
+				operative_slot = 1
+				root_out_resistance_effectiveness_factor = 0.15
+				stability_weekly = 0.002
+			}
+		}
+
+		NRR_education_act_upgraded = {
+			picture = NRR_education_act_upgraded
+
+			modifier = {
+				political_power_factor = 0.25
+				drift_defence_factor = 0.25
+				communism_drift = 0.01
+				democratic_drift = 0.02
+				research_speed_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		NRR_Multi_party_joint_meeting_idea = {
+			picture = NRR_Multi_party_joint_meeting_idea
+
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.05
+				command_power_gain_mult = 0.10
+			}
+		}
+
+		NRR_Famine_Relief_Act_idea = {
+			picture = NRR_Famine_Relief_Act_idea
+
+			modifier = {
+				monthly_population = 0.20
+				stability_factor = 0.10
+				supply_consumption_factor = -0.05
+				local_resources_factor = 0.10
 			}
 		}
 
@@ -828,6 +1058,148 @@ ideas = {
 		# --- Merged from NRR_parliament_ideas.txt ---
 		# 在此添加你自己的法案通过国家精神
 	
+	}
+
+	hidden_ideas = {
+		# ========================================================
+		#  恒河革命军之魂 · 隐藏装备造价/属性加成（供动态修正无损继承）
+		# ========================================================
+		NRR_gras_eq_weapon_mod = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05
+					reliability = 0.05
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.05
+					reliability = 0.05
+					instant = yes
+				}
+			}
+		}
+
+		NRR_gras_eq_air_defense = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					air_attack = 0.10
+					instant = yes
+				}
+			}
+		}
+
+		NRR_gras_eq_cas_support = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				small_plane_cas_airframe = {
+					build_cost_ic = -0.15
+					soft_attack = 0.10
+					reliability = 0.15
+					instant = yes
+				}
+			}
+		}
+
+		NRR_gras_eq_dive_bombing = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.15
+					air_attack = 0.15
+					reliability = 0.15
+					instant = yes
+				}
+			}
+		}
+
+		NRR_gras_eq_sea_eagle = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.10
+					reliability = 0.10
+					instant = yes
+				}
+			}
+		}
+
+		NRR_gras_eq_submarine = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				ship_hull_submarine = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		# ========================================================
+		#  印度洋互助协定（经济阵营隐藏民族精神 · 新版 Token 架构）
+		# ========================================================
+		AH_Indian_Ocean_Pact_idea = {
+			name = eco_Indian_Ocean_Pact_Title
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			available = {
+				has_global_flag = NRR_indian_ocean_pact_formed
+				NRR = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+				}
+				OR = {
+					tag = NRR
+					is_in_faction_with = NRR
+					is_subject_of = NRR
+					has_country_flag = NRR_iop_special_member
+				}
+				check_variable = { ROOT.economy_faction_var = token:eco_Indian_Ocean_Pact }
+				is_in_the_same_economy_faction_with_overlord = yes
+			}
+			modifier = {
+				consumer_goods_factor = -0.10
+				production_speed_buildings_factor = 0.10
+				hcp_income_factor_monthly = 0.10
+			}
+			on_add = {
+				hidden_effect = {
+					set_variable = { economy_faction_var = token:eco_Indian_Ocean_Pact }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = Indian_Ocean_Pact_member_modifier } } }
+						add_dynamic_modifier = { modifier = Indian_Ocean_Pact_member_modifier }
+					}
+					Indian_Ocean_Pact_effect = yes
+				}
+			}
+			on_remove = {
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { ROOT.economy_faction_var = token:eco_Indian_Ocean_Pact } }
+						clear_variable = economy_faction_var
+					}
+					if = {
+						limit = { has_dynamic_modifier = { modifier = Indian_Ocean_Pact_member_modifier } }
+						remove_dynamic_modifier = { modifier = Indian_Ocean_Pact_member_modifier }
+					}
+					Indian_Ocean_Pact_effect = yes
+				}
+			}
+		}
 	}
 }
 

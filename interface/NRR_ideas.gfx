@@ -251,4 +251,80 @@ spriteTypes = {
 		name = "GFX_idea_NRR_tiger_debt_sphere"
 		texturefile = "gfx/interface/ideas/NRR/NRR_tiger_debt_sphere.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_NRR_Weapon_Modernization_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Weapon_Modernization_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_company_core_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_company_core_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_air_defense_network_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_air_defense_network_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Sea_Eagle_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Sea_Eagle_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Focus_on_submarine_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Focus_on_submarine_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_our_Army_world_army_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_our_Army_world_army_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_scalpel_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_scalpel_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_broadsword_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_broadsword_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_reorganize_DR_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_reorganize_DR_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_liquidate_DR_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_liquidate_DR_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Textbook_Management_Law_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Textbook_Management_Law_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Statutes_of_public_institutions_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Statutes_of_public_institutions_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Political_donation_law_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Political_donation_law_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Anti_Bribery_Law_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Anti_Bribery_Law_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Discipline_Inspection_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Discipline_Inspection_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_education_act_upgraded"
+		texturefile = "gfx/interface/ideas/NRR/NRR_education_act.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Multi_party_joint_meeting_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Multi_party_joint_meeting_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_Famine_Relief_Act_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Famine_Relief_Act_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_nightraid_lead_idea"
+		texturefile = "gfx/interface/ideas/NRR/NRR_nightraid_lead_idea.dds"
+	}
 }

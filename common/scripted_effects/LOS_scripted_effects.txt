@@ -100,6 +100,7 @@ LOS_cul_start_research_effect = {
 	set_variable = { LOS_cul_days_left = 15 }
 	set_variable = { LOS_cul_progress = 0 }
 	set_country_flag = LOS_cul_research_active
+	scoped_play_song = "LOS_culinary_cooktime"
 }
 
 # ========================================================

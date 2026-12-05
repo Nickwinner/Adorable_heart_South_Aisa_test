@@ -3,6 +3,10 @@ state={
 	name="STATE_891"
 	manpower=10710000
 	state_category = seven
+	resources = {
+		steel = 8
+		coal = 4
+	}
 	history = {
 		owner = MOE
 		add_core_of = NRR

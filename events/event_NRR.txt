@@ -3,6 +3,7 @@ add_namespace = NRR_news
 add_namespace = NRR.event.askforhelp
 add_namespace = NRR_night_raid
 add_namespace = NRR_tiger
+add_namespace = NRR_bill
 
 # 1. 请求圣杯王国（ENG）与幻想乡（FRA）装备支援（双方均可独立触发，勿加 fire_only_once）
 country_event = {
@@ -215,11 +216,13 @@ country_event = {
 	id =  NRR.event.1
 	title = NRR.event.1.t
 	desc = NRR.event.1.d
+	picture = GFX_NRR_event029
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.1.a
+		custom_effect_tooltip = NRR_night_raid_is_ready
 
 	}
 }
@@ -370,6 +373,7 @@ country_event = {
 
 	option = {
 		name = NRR.event.8.a
+		custom_effect_tooltip = NRR_this_deal_must_have_its_cost
 		hidden_effect = {
 			MOE = {
 				1237 = { add_core_of = ANR }
@@ -528,6 +532,7 @@ country_event = {
 	id =  NRR.event.9
 	title = NRR.event.9.t
 	desc = NRR.event.9.dec
+	picture = GFX_NRR_event030
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -588,6 +593,7 @@ country_event = {
 	id =  NRR.event.10
 	title = NRR.event.10.t
 	desc = NRR.event.10.d
+	picture = GFX_NRR_event031
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -595,7 +601,7 @@ country_event = {
 	    name = NRR.event.10.a
 
 		set_country_flag = NRR_national_parliament
-		
+		custom_effect_tooltip = NRR_national_parliament_is_ready
 		set_party_name = { 
 				ideology = democratic 
 				long_name =  NRR_democratic_republic_party
@@ -638,13 +644,14 @@ country_event = {
 	id =  NRR.event.11
 	title = NRR.event.11.t
 	desc = NRR.event.11.d
+	picture = GFX_NRR_event032
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.11.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
@@ -653,9 +660,6 @@ country_event = {
 	}
 	option = {
 	    name = NRR.event.11.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		set_country_flag = NRR_has_senate
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
@@ -668,13 +672,14 @@ country_event = {
 	id =  NRR.event.12
 	title = NRR.event.12.t
 	desc = NRR.event.12.d
+	picture = GFX_NRR_event033
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.12.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
@@ -683,9 +688,6 @@ country_event = {
 	}
 	option = {
 	    name = NRR.event.12.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = -0.05
@@ -697,6 +699,7 @@ country_event = {
 	id =  NRR.event.13
 	title = NRR.event.13.t
 	desc = NRR.event.13.d
+	picture = GFX_NRR_event034
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -709,26 +712,24 @@ country_event = {
 	id =  NRR.event.14
 	title = NRR.event.14.t
 	desc = NRR.event.14.d
+	picture = GFX_NRR_event035
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.14.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = 0.05
 		}
-		#add_ideas = NRR_education_act
+		
 		NRR_submit_bill_1 = yes
 	}
 	option = {
 	    name = NRR.event.14.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = -0.05
@@ -741,31 +742,29 @@ country_event = {
 	id =  NRR.event.15
 	title = NRR.event.15.t
 	desc = NRR.event.15.d
+	picture = GFX_NRR_event036
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.15.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = 0.05
 		}
-		#add_ideas = NRR_investigation_act_amendment
+		
 		NRR_submit_bill_3 = yes
 	}
 	option = {
 	    name = NRR.event.15.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = -0.05
 		}		
-		#add_ideas = NRR_investigation_act
+		
 		NRR_submit_bill_4 = yes
 	}
 }
@@ -774,13 +773,14 @@ country_event = { #清白先生
 	id =  NRR.event.16
 	title = NRR.event.16.t
 	desc = NRR.event.16.d
+	picture = GFX_NRR_event037
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.16.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 		NRR_submit_bill_5 = yes
         hidden_effect ={
@@ -789,9 +789,6 @@ country_event = { #清白先生
 	}
 	option = {
 	    name = NRR.event.16.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		NRR_submit_bill_6 = yes
 		hidden_effect ={
 		
@@ -837,13 +834,14 @@ country_event = { #除鼠计划
 	id =  NRR.event.19
 	title = NRR.event.19.t
 	desc = NRR.event.19.d
+	picture = GFX_NRR_event038
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.19.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 		NRR_submit_bill_7 = yes
         hidden_effect ={
@@ -852,9 +850,6 @@ country_event = { #除鼠计划
 	}
 	option = {
 	    name = NRR.event.19.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		NRR_submit_bill_8 = yes
 		hidden_effect ={
 		
@@ -910,11 +905,13 @@ country_event = {
 	id =  NRR.event.22
 	title = NRR.event.22.t
 	desc = NRR.event.22.d
+	picture = GFX_NRR_event039
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.22.a
+		
 	}
 }
 country_event = {
@@ -922,6 +919,7 @@ country_event = {
 	id =  NRR.event.23
 	title = NRR.event.23.t
 	desc = NRR.event.23.d
+	picture = GFX_NRR_event039
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -934,11 +932,14 @@ country_event = {
 	id =  NRR.event.24
 	title = NRR.event.24.t
 	desc = NRR.event.24.d
+	picture = GFX_NRR_event040
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.24.a
+		clr_country_flag = NRR_night_raid_unlocked
+		custom_effect_tooltip = NRR_night_raid_is_reorganizing
 	}
 }
 country_event = {
@@ -946,6 +947,7 @@ country_event = {
 	id =  NRR.event.25
 	title = NRR.event.25.t
 	desc = NRR.event.25.d
+	picture = GFX_NRR_event041
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -958,6 +960,7 @@ country_event = {
 	id =  NRR.event.26
 	title = NRR.event.26.t
 	desc = NRR.event.26.d
+	picture = GFX_NRR_event042
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1018,6 +1021,7 @@ country_event = {
 	id =  NRR.event.31
 	title = NRR.event.31.t
 	desc = NRR.event.31.d
+	picture = GFX_NRR_event043
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1032,6 +1036,7 @@ country_event = {
 	id =  NRR.event.32
 	title = NRR.event.32.t
 	desc = NRR.event.32.d
+	picture = GFX_NRR_event045
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1046,6 +1051,7 @@ country_event = {
 	id =  NRR.event.33
 	title = NRR.event.33.t
 	desc = NRR.event.33.d
+	picture = GFX_NRR_event046
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1060,6 +1066,7 @@ country_event = {
 	id =  NRR.event.34
 	title = NRR.event.34.t
 	desc = NRR.event.34.d
+	picture = GFX_NRR_event047
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1077,32 +1084,41 @@ country_event = {
 	id =  NRR.event.35
 	title = NRR.event.35.t
 	desc = NRR.event.35.d
+	picture = GFX_NRR_event048
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.35.a
+		custom_effect_tooltip = NRR_the_first_round_is_done
+		hidden_effect = {
+			clr_country_flag = NRR_fate_crossroad
+			set_country_flag = NRR_TZM_revolution
+			mark_focus_tree_layout_dirty = yes
 
-		clr_country_flag = NRR_fate_crossroad
-		set_country_flag = NRR_TZM_revolution
-		mark_focus_tree_layout_dirty = yes
-
-		set_party_name = { 
+			set_party_name = { 
 				ideology = communism 
 				long_name =  Rebuild_committee_long
 				name = Rebuild_committee 
 			}
-		set_politics = {
+			set_politics = {
 				ruling_party = communism
 				elections_allowed = no
 			}
-			
-		remove_power_balance = {
-            id = NRR_crossroad_balance
-        }
+				
+			remove_power_balance = {
+				id = NRR_crossroad_balance
+			}
 
-		set_variable = { adorable_heart_super_event_var = 201 }
-		adorable_heart_fire_super_event = yes
+			# every_country = {
+			# 	limit = { is_ai = no }
+				if = {
+					limit = { is_ai = no }
+					set_variable = { adorable_heart_super_event_var = 201 }
+					adorable_heart_fire_super_event = yes
+				}
+			# }
+		}
 	}
 }
 
@@ -1127,6 +1143,7 @@ country_event = {  #雨夜·致我的同仁们……
 	id =  NRR.event.37
 	title = NRR.event.37.t
 	desc = NRR.event.37.d
+	picture = GFX_NRR_event044
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1208,14 +1225,11 @@ country_event = {
 	option = {
 	    name = NRR.event.42.a
 		trigger = {
-			has_country_flag = NRR_choose_fight
+			NOT = { has_country_flag = NRR_choose_coop }
 		}
 	}
 	option = {
 	    name = NRR.event.42.b
-		trigger = {
-			has_country_flag = NRR_choose_coop
-		}
 		hidden_effect ={
 		country_event = {
 			    id = NRR.event.31
@@ -1302,13 +1316,27 @@ country_event = { #重建宣言3
 
 	option = {
 	    name = NRR.event.46.a
-
+		custom_effect_tooltip = NRR_get_those_assholes_out
+		hidden_effect = {
 			add_stability = -0.15
-		add_manpower = -450
+			add_manpower = -450
 
-		add_popularity = { ideology = neutrality popularity = -0.1 } 
-		set_country_flag = NRR_senate_is_committee
-		remove_ideas = NRR_mhsddgmjgc 
+			add_popularity = { ideology = neutrality popularity = -0.1 } 
+			set_country_flag = NRR_has_senate
+			set_country_flag = NRR_senate_is_committee
+			remove_ideas = NRR_mhsddgmjgc 
+			NRR_init_parliament_if_needed = yes
+			set_variable = { NRR_seats_dem = 153 }
+			set_variable = { NRR_seats_soc = 95 }
+			set_variable = { NRR_seats_peo = 34 }
+			set_variable = { NRR_seats_rec = 68 }
+
+			set_variable = { NRR_sen_seats_dem = 17 }
+			set_variable = { NRR_sen_seats_soc = 11 }
+			set_variable = { NRR_sen_seats_peo = 5 }
+			set_variable = { NRR_sen_seats_rec = 17 }
+			NRR_calculate_parliament_all = yes
+		}
 	}
 }
 country_event = { 
@@ -1600,6 +1628,16 @@ country_event = {
 
 		create_faction_from_template = faction_template_league_of_the_just
 		add_faction_initiative = 1
+		set_global_flag = NRR_indian_ocean_pact_formed
+		NRR_join_Indian_Ocean_Pact = yes
+		hidden_effect = {
+			every_allied_country = {
+				limit = {
+					not_in_any_economy_faction = yes
+				}
+				NRR_join_Indian_Ocean_Pact = yes
+			}
+		}
 	}
 }
 country_event = { 
@@ -1615,12 +1653,15 @@ country_event = {
 	    name = NRR.event.61.a
 		ROOT = {
 			every_state = {
-					limit = {
+				limit = {
+					OR = {
 						is_controlled_by = LOS
-						}
-					add_claim_by = ROOT
-					add_core_of = ROOT
+						is_core_of = LOS
+					}
 				}
+				add_claim_by = ROOT
+				add_core_of = ROOT
+			}
 		}
 
 		country_event = { id = NRR.event.62  days = 7}
@@ -1888,6 +1929,7 @@ country_event = {
 
 	option = {
 	    name = NRR.event.76.a
+		add_ideas = NRR_Famine_Relief_Act_idea
 	}
 }
 country_event = { #嗜血提议
@@ -1992,6 +2034,21 @@ country_event = {  #使命完成
 
 	option = {
 	    name = NRR.event.80.a
+
+		NRR_init_parliament_if_needed = yes
+		set_variable = { NRR_seats_dem = 195 }
+        set_variable = { NRR_seats_soc = 121 }
+        set_variable = { NRR_seats_peo = 34 }
+        set_variable = { NRR_seats_rec = 0 }
+
+        set_variable = { NRR_sen_seats_dem = 23 }
+        set_variable = { NRR_sen_seats_soc = 22 }
+        set_variable = { NRR_sen_seats_peo = 5 }
+        set_variable = { NRR_sen_seats_rec = 0 }
+        NRR_calculate_parliament_all = yes
+
+		clr_country_flag = NRR_senate_is_committee
+		clr_country_flag = NRR_has_senate
 
 		country_event={
 			id =  NRR.event.81 days = 5
@@ -2173,8 +2230,16 @@ country_event = {  #第一天 加尔各答
 			transfer_state = 445
 			transfer_state = 1259
 	    }
-		set_variable = { adorable_heart_super_event_var = 205 }
-		adorable_heart_fire_super_event = yes
+		hidden_effect = {
+			# every_country = {
+			# 	limit = { is_ai = no }
+				if = {
+					limit = { is_ai = no }
+					set_variable = { adorable_heart_super_event_var = 205 }
+					adorable_heart_fire_super_event = yes
+				}
+			# }
+		}
 	}
 }
 country_event = { 
@@ -2258,6 +2323,7 @@ country_event = {
 	id =  NRR.event.93
 	title = NRR.event.93.t
 	desc = NRR.event.93.d
+	picture = GFX_NRR_event028
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -2840,5 +2906,676 @@ country_event = {
 	option = {
 		name = NRR_tiger.7.a
 		NRR_MOE_tiger_apply_pledged_debuffs = yes
+	}
+}
+
+# ========================================================
+#  恒河议会 · 法案表决结果事件（按顺序 NRR_bill.1–24 排列：单数 = 通过 / 双数 = 暂未通过）
+#  注：5–8 号与 17 号法案已有专属剧情事件，保持原逻辑不变
+# ========================================================
+
+# --- 1号法案：《教育改革法案》及社会党修正案 ---
+country_event = {
+	id = NRR_bill.1
+	title = NRR_bill.1.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_ideas = NRR_education_act
+	}
+}
+
+country_event = {
+	id = NRR_bill.2
+	title = NRR_bill.2.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_opt
+	}
+}
+
+# --- 2号法案：《教育改革法案》 ---
+country_event = {
+	id = NRR_bill.3
+	title = NRR_bill.3.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_ideas = NRR_education_act
+	}
+}
+
+country_event = {
+	id = NRR_bill.4
+	title = NRR_bill.4.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_opt
+	}
+}
+
+# --- 3号法案：《投资促进法案》及附属修正案 ---
+country_event = {
+	id = NRR_bill.5
+	title = NRR_bill.5.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_ideas = NRR_investigation_act_amendment
+	}
+}
+
+country_event = {
+	id = NRR_bill.6
+	title = NRR_bill.6.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_opt
+	}
+}
+
+# --- 4号法案：《投资促进法案》 ---
+country_event = {
+	id = NRR_bill.7
+	title = NRR_bill.7.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_ideas = NRR_investigation_act
+	}
+}
+
+country_event = {
+	id = NRR_bill.8
+	title = NRR_bill.8.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_opt
+	}
+}
+
+# --- 9号法案（重建时期）：《国家监察法》 ---
+country_event = {
+	id = NRR_bill.9
+	title = NRR_bill.9.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = -0.05
+		}
+		add_ideas = NRR_National_Supervision_Law
+	}
+}
+
+country_event = {
+	id = NRR_bill.10
+	title = NRR_bill.10.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_ideas = NRR_National_Supervision_Law
+	}
+}
+
+# --- 10号法案（重建时期）：《国家政行分离监督法》 ---
+country_event = {
+	id = NRR_bill.11
+	title = NRR_bill.11.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_ideas = NRR_Independent_system
+	}
+}
+
+country_event = {
+	id = NRR_bill.12
+	title = NRR_bill.12.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.1
+		}
+		add_ideas = NRR_Independent_system
+	}
+}
+
+# --- 11号法案（重建时期）：《国家教材管理法》 ---
+country_event = {
+	id = NRR_bill.13
+	title = NRR_bill.13.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = -0.05
+		}
+		add_research_slot = 1
+		add_ideas = NRR_Textbook_Management_Law_idea
+	}
+}
+
+country_event = {
+	id = NRR_bill.14
+	title = NRR_bill.14.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_research_slot = 1
+		add_ideas = NRR_Textbook_Management_Law_idea
+	}
+}
+
+# --- 12号法案（重建时期）：《国家教育机构公制法令》 ---
+country_event = {
+	id = NRR_bill.15
+	title = NRR_bill.15.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.1
+		}
+		add_research_slot = 2
+		add_ideas = NRR_Statutes_of_public_institutions_idea
+	}
+}
+
+country_event = {
+	id = NRR_bill.16
+	title = NRR_bill.16.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.2
+		}
+		add_research_slot = 2
+		add_ideas = NRR_Statutes_of_public_institutions_idea
+	}
+}
+
+# --- 13号法案（重建时期）：《政治献金管理法》 ---
+country_event = {
+	id = NRR_bill.17
+	title = NRR_bill.17.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = -0.05
+		}
+		add_to_variable = {
+			NRR_rebuild_unity_point = 2
+		}
+		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
+		add_ideas = NRR_Political_donation_law_idea
+	}
+}
+
+country_event = {
+	id = NRR_bill.18
+	title = NRR_bill.18.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_to_variable = {
+			NRR_rebuild_unity_point = 2
+		}
+		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
+		add_ideas = NRR_Political_donation_law_idea
+	}
+}
+
+# --- 14号法案（重建时期）：《反贿选法》 ---
+country_event = {
+	id = NRR_bill.19
+	title = NRR_bill.19.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_to_variable = {
+			NRR_rebuild_arbitrary_point = 1
+		}
+		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
+		add_ideas = NRR_Anti_Bribery_Law_idea
+	}
+}
+
+country_event = {
+	id = NRR_bill.20
+	title = NRR_bill.20.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.1
+		}
+		add_to_variable = {
+			NRR_rebuild_arbitrary_point = 1
+		}
+		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
+		add_ideas = NRR_Anti_Bribery_Law_idea
+	}
+}
+
+# --- 15号法案（重建时期）：《社会福利法》 ---
+country_event = {
+	id = NRR_bill.21
+	title = NRR_bill.21.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = -0.05
+		}
+		add_to_variable = {
+			NRR_rebuild_unity_point = 2
+		}
+		add_ideas = NRR_Social_Insurance_Law
+		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
+	}
+}
+
+country_event = {
+	id = NRR_bill.22
+	title = NRR_bill.22.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_to_variable = {
+			NRR_rebuild_unity_point = 2
+		}
+		add_ideas = NRR_Social_Insurance_Law
+		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
+	}
+}
+
+# --- 16号法案（重建时期）：《食物配给法令》 ---
+country_event = {
+	id = NRR_bill.23
+	title = NRR_bill.23.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.05
+		}
+		add_to_variable = {
+			NRR_rebuild_arbitrary_point = 1
+		}
+		add_ideas = NRR_Food_rationing_system
+		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
+	}
+}
+
+country_event = {
+	id = NRR_bill.24
+	title = NRR_bill.24.t
+	desc = NRR_bill_event_desc_empty
+	is_triggered_only = yes
+
+	option = {
+		name = NRR_bill_event_fail_rebuild_opt
+		add_power_balance_value = {
+			id = NRR_TZM_balance
+			value = 0.1
+		}
+		add_to_variable = {
+			NRR_rebuild_arbitrary_point = 1
+		}
+		add_ideas = NRR_Food_rationing_system
+		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
+	}
+}
+
+# ========================================================
+#  圣杯王国寻求有条件停火（由 NRR_force_ENG_chooes_peace 90天倒计时触发）
+# ========================================================
+country_event = {
+	id = NRR.event.119
+	title = NRR.event.119.t
+	desc = NRR.event.119.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# 接受有条件停火：RAJ 脱离 ENG 附庸与阵营，NRR（及盟友）与 ENG 及其盟友无条件和平
+	option = {
+		name = NRR.event.119.a
+		ai_chance = {
+			base = 100
+		}
+		custom_effect_tooltip = NRR_ENG_ceasefire_accept_tt
+		hidden_effect = {
+			# 1. 解除英属印度（RAJ）的附庸关系并令其离开圣杯王国（ENG）阵营
+			RAJ = {
+				if = {
+					limit = { is_subject = yes }
+					overlord = {
+						end_puppet = RAJ
+					}
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+			}
+			# 2. 恒河共和国与圣杯王国达成无条件和平
+			if = {
+				limit = { has_war_with = ENG }
+				white_peace = {
+					tag = ENG
+					message = NRR_ENG_ceasefire_wp_tt
+				}
+			}
+			# 3. 与圣杯王国其余仍在阵营或附庸体系中的盟友逐一停火（严格排除 RAJ）
+			every_enemy_country = {
+				limit = {
+					NOT = { tag = RAJ }
+					OR = {
+						tag = ENG
+						is_in_faction_with = ENG
+						is_subject_of = ENG
+					}
+				}
+				white_peace = ROOT
+			}
+			# 4. 兜底：若我方盟国/附庸仍与 ENG 或其盟友交战，一并停火（严格排除 RAJ）
+			every_allied_country = {
+				every_enemy_country = {
+					limit = {
+						NOT = { tag = RAJ }
+						OR = {
+							tag = ENG
+							is_in_faction_with = ENG
+							is_subject_of = ENG
+						}
+					}
+					white_peace = PREV
+				}
+			}
+		}
+	}
+
+	# 拒绝停火：继续对圣杯王国全面作战
+	option = {
+		name = NRR.event.119.b
+		ai_chance = {
+			base = 0
+		}
+		add_war_support = 0.05
+	}
+}
+
+# ========================================================
+#  魔防队（MFD）回应南亚统一要求（由 MFD.event.302 触发）
+# ========================================================
+country_event = {
+	id = NRR.event.120
+	title = NRR.event.120.t
+	desc = NRR.event.120.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = NRR.event.120.a
+		add_political_power = 50
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = NRR.event.121
+	title = NRR.event.121.t
+	desc = NRR.event.121.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = NRR.event.121.a
+		create_wargoal = {
+			type = annex_everything
+			target = MFD
+		}
+	}
+}
+
+# ========================================================
+#  邀请特雷森加入正义者同萌（TAM 响应及 NRR 回执）
+# ========================================================
+country_event = {
+	id = NRR.event.122
+	title = NRR.event.122.t
+	desc = NRR.event.122.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = NRR.event.122.a
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 0.5
+				OR = {
+					has_global_flag = Tresen_civil_war_has_end
+					has_country_flag = Reunit_Tresen_country
+				}
+			}
+			modifier = {
+				factor = 0
+				is_in_faction = yes
+			}
+		}
+		if = {
+			limit = {
+				NRR = { is_faction_leader = yes }
+				is_in_faction = no
+			}
+			NRR = {
+				add_to_faction = TAM
+			}
+		}
+		NRR = {
+			country_event = {
+				id = NRR.event.123
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = NRR.event.122.b
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 50
+				OR = {
+					has_global_flag = Tresen_civil_war_has_end
+					has_country_flag = Reunit_Tresen_country
+				}
+			}
+			modifier = {
+				add = 100
+				is_in_faction = yes
+			}
+		}
+		NRR = {
+			set_country_flag = NRR_TAM_refused_faction
+			country_event = {
+				id = NRR.event.124
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NRR.event.123
+	title = NRR.event.123.t
+	desc = NRR.event.123.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = NRR.event.123.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = NRR.event.124
+	title = NRR.event.124.t
+	desc = NRR.event.124.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = NRR.event.124.a
+		custom_effect_tooltip = NRR_TAM_refused_unlock_librate_tt
+	}
+}
+
+# ========================================================
+#  恒河共和国世界新闻（参战触发超事件 203 / 206，遵循联机同步规范）
+# ========================================================
+news_event = {
+	id = NRR_news.1
+	title = NRR_news.1.t
+	desc = NRR_news.1.d
+	picture = GFX_news_event_001
+	is_triggered_only = yes
+	major = no
+
+	option = {
+		name = NRR_news.1.a
+		trigger = {
+			tag = NRR
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 203 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+	option = {
+		name = NRR_news.1.b
+		trigger = {
+			NOT = { tag = NRR }
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 203 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+}
+
+news_event = {
+	id = NRR_news.2
+	title = NRR_news.2.t
+	desc = NRR_news.2.d
+	picture = GFX_news_event_001
+	is_triggered_only = yes
+	major = no
+
+	option = {
+		name = NRR_news.2.a
+		trigger = {
+			tag = NRR
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 206 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+	option = {
+		name = NRR_news.2.b
+		trigger = {
+			NOT = { tag = NRR }
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 206 }
+			adorable_heart_fire_super_event = yes
+		}
 	}
 }

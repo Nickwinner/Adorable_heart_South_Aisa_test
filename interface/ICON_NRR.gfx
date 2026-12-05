@@ -3,6 +3,22 @@
 # ========================================================
 spriteTypes = {
 
+	# --- NRR Economy Faction (印度洋互助协定) ---
+	# 24x24 行内文字小图标：本地化中用 £Indian_Ocean_Pact_text_icon 引用
+	spriteType = {
+		name = "GFX_Indian_Ocean_Pact_text_icon"
+		texturefile = "gfx/interface/gui/NRR/Indian_Ocean_Pact_text_icon.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	# 60x60 界面图标：单帧独立图（严禁写 noOfFrames），GUI 自动按 GFX_eco_Indian_Ocean_Pact_icon 读取
+	spriteType = {
+		name = "GFX_eco_Indian_Ocean_Pact_icon"
+		texturefile = "gfx/interface/gui/NRR/eco_Indian_Ocean_Pact_icon.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+
 	# --- NRR Event Pictures ---
 	#副领袖
 	spriteType = {
@@ -40,121 +56,198 @@ spriteTypes = {
 
 
 
-	#超事件
-	spriteType = {
-		name = "GFX_super_event_LOS_start_war"
-		texturefile = "gfx/superevent_picutures/LOS_start_war.dds"
-	}
-
-
 	#事件
 	SpriteType = {
 		name = "GFX_NRR_event001"
-		texturefile = "gfx/event_pictures/NRR/NRR_event001.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event001.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event002"
-		texturefile = "gfx/event_pictures/NRR/NRR_event002.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event002.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event003"
-		texturefile = "gfx/event_pictures/NRR/NRR_event003.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event003.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event004"
-		texturefile = "gfx/event_pictures/NRR/NRR_event004.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event004.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event005"
-		texturefile = "gfx/event_pictures/NRR/NRR_event005.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event005.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event006"
-		texturefile = "gfx/event_pictures/NRR/NRR_event006.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event006.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event007"
-		texturefile = "gfx/event_pictures/NRR/NRR_event007.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event007.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event008"
-		texturefile = "gfx/event_pictures/NRR/NRR_event008.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event008.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event009"
-		texturefile = "gfx/event_pictures/NRR/NRR_event009.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event009.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event010"
-		texturefile = "gfx/event_pictures/NRR/NRR_event010.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event010.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event011"
-		texturefile = "gfx/event_pictures/NRR/NRR_event011.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event011.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event012"
-		texturefile = "gfx/event_pictures/NRR/NRR_event012.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event012.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event013"
-		texturefile = "gfx/event_pictures/NRR/NRR_event013.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event013.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event014"
-		texturefile = "gfx/event_pictures/NRR/NRR_event014.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event014.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event015"
-		texturefile = "gfx/event_pictures/NRR/NRR_event015.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event015.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event016"
-		texturefile = "gfx/event_pictures/NRR/NRR_event016.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event016.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event017"
-		texturefile = "gfx/event_pictures/NRR/NRR_event017.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event017.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event018"
-		texturefile = "gfx/event_pictures/NRR/NRR_event018.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event018.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event019"
-		texturefile = "gfx/event_pictures/NRR/NRR_event019.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event019.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event020"
-		texturefile = "gfx/event_pictures/NRR/NRR_event020.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event020.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event021"
-		texturefile = "gfx/event_pictures/NRR/NRR_event021.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event021.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event022"
-		texturefile = "gfx/event_pictures/NRR/NRR_event022.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event022.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event023"
-		texturefile = "gfx/event_pictures/NRR/NRR_event023.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event023.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event024"
-		texturefile = "gfx/event_pictures/NRR/NRR_event024.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event024.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event025"
-		texturefile = "gfx/event_pictures/NRR/NRR_event025.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event025.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event026"
-		texturefile = "gfx/event_pictures/NRR/NRR_event026.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event026.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_event027"
-		texturefile = "gfx/event_pictures/NRR/NRR_event027.png"
+		texturefile = "gfx/event_pictures/NRR/NRR_event027.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event028"
+		texturefile = "gfx/event_pictures/NRR/NRR_event028.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event029"
+		texturefile = "gfx/event_pictures/NRR/NRR_event029.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event030"
+		texturefile = "gfx/event_pictures/NRR/NRR_event030.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event031"
+		texturefile = "gfx/event_pictures/NRR/NRR_event031.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event032"
+		texturefile = "gfx/event_pictures/NRR/NRR_event032.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event033"
+		texturefile = "gfx/event_pictures/NRR/NRR_event033.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event034"
+		texturefile = "gfx/event_pictures/NRR/NRR_event034.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event035"
+		texturefile = "gfx/event_pictures/NRR/NRR_event035.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event036"
+		texturefile = "gfx/event_pictures/NRR/NRR_event036.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event037"
+		texturefile = "gfx/event_pictures/NRR/NRR_event037.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event038"
+		texturefile = "gfx/event_pictures/NRR/NRR_event038.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event039"
+		texturefile = "gfx/event_pictures/NRR/NRR_event039.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event040"
+		texturefile = "gfx/event_pictures/NRR/NRR_event040.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event041"
+		texturefile = "gfx/event_pictures/NRR/NRR_event041.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event042"
+		texturefile = "gfx/event_pictures/NRR/NRR_event042.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event043"
+		texturefile = "gfx/event_pictures/NRR/NRR_event043.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event044"
+		texturefile = "gfx/event_pictures/NRR/NRR_event044.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event045"
+		texturefile = "gfx/event_pictures/NRR/NRR_event045.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event046"
+		texturefile = "gfx/event_pictures/NRR/NRR_event046.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event047"
+		texturefile = "gfx/event_pictures/NRR/NRR_event047.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_event048"
+		texturefile = "gfx/event_pictures/NRR/NRR_event048.dds"
 	}
 
 	#国策
@@ -223,19 +316,27 @@ spriteTypes = {
 	#mio
 	SpriteType = {
 		name = "GFX_idea_Mandalay_Republican_Arsenal"
-		texturefile = "gfx/interface/ideas/NRR/idea_Mandalay_Republican_Arsenal.png"
+		texturefile = "gfx/interface/ideas/NRR/idea_Mandalay_Republican_Arsenal.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_Ganges_Independent_Tank_Factory"
-		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Independent_Tank_Factory.png"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Independent_Tank_Factory.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_Ganges_Blue_Dive_Shipyard"
-		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Blue_Dive_Shipyard.png"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Blue_Dive_Shipyard.dds"
 	}
 	SpriteType = {
 		name = "GFX_NRR_Ganges_Soaring_Aircraft_Factory"
-		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Soaring_Aircraft_Factory.png"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Soaring_Aircraft_Factory.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_Ganges_Heavy_Artillery_Arsenal"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Ganges_Heavy_Artillery_Arsenal.dds"
+	}
+	SpriteType = {
+		name = "GFX_NRR_Deccan_Motor_Works"
+		texturefile = "gfx/interface/ideas/NRR/NRR_Deccan_Motor_Works.dds"
 	}
 
  
@@ -6777,5 +6878,90 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 	# === END NRR_BLUE_LINE_SHINE ===
+
+
+	# === BEGIN NRR_FACTION_LOGOS ===
+	spriteType = {
+		name = "GFX_faction_logo_league_of_the_just"
+		texturefile = "gfx/interface/factions/faction_logos/faction_logo_league_of_the_just.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_faction_logo_league_of_the_just_miniature"
+		texturefile = "gfx/interface/factions/faction_logos/faction_logo_league_of_the_just_miniature.dds"
+	}
+	# === END NRR_FACTION_LOGOS ===
+
+
+	# === BEGIN NRR_PARLIAMENT_BILLS ===
+	spriteType = {
+		name = "GFX_NRR_bill_1_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_1_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_2_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_2_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_3_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_3_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_4_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_4_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_5_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_5_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_6_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_6_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_7_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_7_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_8_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_8_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_9_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_9_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_10_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_10_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_11_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_11_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_12_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_12_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_13_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_13_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_14_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_14_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_15_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_15_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_16_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_16_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_NRR_bill_17_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/bills/NRR_bill_17_icon.dds"
+	}
+	# === END NRR_PARLIAMENT_BILLS ===
 
 }

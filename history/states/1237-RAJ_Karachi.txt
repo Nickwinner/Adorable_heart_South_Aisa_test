@@ -22,9 +22,9 @@ state={
 			}
 		}
 	}
-	resources={
-		steel = 2
-		coal = 3
+	resources = {
+		steel = 4
+		coal = 4
 	}
 	provinces={
 		3456 10108 16016

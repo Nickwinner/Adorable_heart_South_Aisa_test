@@ -1,3 +1,26 @@
 # NRR 副领袖已改为在 history/countries/NRR.txt 中直接设置 deputy_country_leader_var = token:NRR_chitong
+# 印度洋互助协定自动成员同步：凡加入第二正义者同萌（与 NRR 同阵营）或成为 NRR 附庸的国家自动入协
 on_actions = {
+	on_daily_NRR = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = NRR_indian_ocean_pact_formed
+					check_variable = { economy_faction_var = token:eco_Indian_Ocean_Pact }
+				}
+				every_other_country = {
+					limit = {
+						exists = yes
+						NOT = { has_war_with = NRR }
+						OR = {
+							is_in_faction_with = NRR
+							is_subject_of = NRR
+						}
+						NOT = { has_idea = AH_Indian_Ocean_Pact_idea }
+					}
+					NRR_join_Indian_Ocean_Pact = yes
+				}
+			}
+		}
+	}
 }

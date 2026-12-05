@@ -15,8 +15,9 @@ state={
 			}
 		}
 	}
-	resources={
-		rubber = 9
+	resources = {
+		rubber = 14
+		aluminium = 6
 	}
 	provinces={
 		4327 4416 7265 7288 18969 10246

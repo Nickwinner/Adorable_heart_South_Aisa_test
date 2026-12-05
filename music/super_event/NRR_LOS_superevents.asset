@@ -26,3 +26,11 @@ music = {
 	name = "super_event_206"
 	file = "NRR_fight_Against_JAP.ogg"
 }
+music = {
+	name = "LOS_culinary_cooktime"
+	file = "Cooktime.ogg"
+}
+music = {
+	name = "LOS_culinary_cookfinish"
+	file = "Cookfinish.ogg"
+}

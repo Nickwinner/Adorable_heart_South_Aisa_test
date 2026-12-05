@@ -36,7 +36,10 @@ characters = {
 			slot = political_advisor
 			idea_token = MFD_lian
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_WanWuWanXiang
@@ -84,7 +87,10 @@ characters = {
 			slot = army_chief
 			idea_token = MFD_Uzen_Kyoka
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Eternal_Chains
@@ -123,7 +129,10 @@ characters = {
 			slot = air_chief
 			idea_token = MFD_Tenka_Izumo
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Ame_no_Mitori
@@ -162,7 +171,10 @@ characters = {
 			slot = navy_chief
 			idea_token = MFD_Azuma_Fubuki
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Spear_of_the_Sun
@@ -201,7 +213,10 @@ characters = {
 			idea_token = MFD_Varvara_Pilipenko
 			ledger = army
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Holy_Icon
@@ -239,7 +254,10 @@ characters = {
 			slot = air_chief
 			idea_token = MFD_Ezo_Yakumo
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Wind_God_Dash
@@ -277,7 +295,10 @@ characters = {
 			slot = political_advisor
 			idea_token = MFD_Bell_Tsukiyono
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_BuSiNiaoZhiLei
@@ -316,7 +337,10 @@ characters = {
 			slot = army_chief
 			idea_token = MFD_Mira_Kamiunten
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_All_Out_Assault
@@ -355,7 +379,10 @@ characters = {
 			idea_token = MFD_Azuma_Himari
 			ledger = army
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Blue_Cloud_Ambition
@@ -395,7 +422,10 @@ characters = {
 			idea_token = MFD_Azuma_Yachiho
 			ledger = army
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Golden_Hour
@@ -435,7 +465,10 @@ characters = {
 			idea_token = MFD_Konomi_Tatara
 			ledger = army
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Heavenly_Thunder
@@ -474,7 +507,10 @@ characters = {
 			slot = political_advisor
 			idea_token = MFD_Yuuki_Wakura
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_NuLiQiYue
@@ -513,7 +549,10 @@ characters = {
 			idea_token = MFD_Shushu_Suruga
 			ledger = army
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Pandora
@@ -551,7 +590,10 @@ characters = {
 			slot = navy_chief
 			idea_token = MFD_Nei_Ookawamura
 			allowed = {
-				original_tag = MFD
+				OR = {
+					original_tag = MFD
+					original_tag = NRR
+				}
 			}
 			traits = {
 				MFD_trait_Clairvoyance

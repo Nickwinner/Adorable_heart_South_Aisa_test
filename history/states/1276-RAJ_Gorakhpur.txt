@@ -3,6 +3,9 @@ state={
 	name="STATE_1276"
 	manpower=13390000
 	state_category = five
+	resources = {
+		coal = 4
+	}
 	history = {
 		owner = RAJ
 		add_core_of = MOE
@@ -12,6 +15,8 @@ state={
 		victory_points = { 4459 1 }  ##戈勒克布尔
 		buildings = {
 			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
 		}
 	}
 	provinces={

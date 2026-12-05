@@ -236,6 +236,70 @@ defined_text = {
 		localization_key = NRR_BILL_1_TITLE
 	}
 	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 2 } }
+		localization_key = NRR_BILL_2_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 3 } }
+		localization_key = NRR_BILL_3_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 4 } }
+		localization_key = NRR_BILL_4_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 5 } }
+		localization_key = NRR_BILL_5_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 6 } }
+		localization_key = NRR_BILL_6_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 7 } }
+		localization_key = NRR_BILL_7_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 8 } }
+		localization_key = NRR_BILL_8_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 9 } }
+		localization_key = NRR_BILL_9_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 10 } }
+		localization_key = NRR_BILL_10_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 11 } }
+		localization_key = NRR_BILL_11_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 12 } }
+		localization_key = NRR_BILL_12_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 13 } }
+		localization_key = NRR_BILL_13_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 14 } }
+		localization_key = NRR_BILL_14_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 15 } }
+		localization_key = NRR_BILL_15_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 16 } }
+		localization_key = NRR_BILL_16_TITLE
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 17 } }
+		localization_key = NRR_BILL_17_TITLE
+	}
+	text = {
 		localization_key = NRR_BILL_NONE_TITLE
 	}
 }
@@ -246,6 +310,70 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { NRR_active_bill_id = 1 } }
 		localization_key = NRR_BILL_1_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 2 } }
+		localization_key = NRR_BILL_2_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 3 } }
+		localization_key = NRR_BILL_3_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 4 } }
+		localization_key = NRR_BILL_4_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 5 } }
+		localization_key = NRR_BILL_5_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 6 } }
+		localization_key = NRR_BILL_6_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 7 } }
+		localization_key = NRR_BILL_7_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 8 } }
+		localization_key = NRR_BILL_8_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 9 } }
+		localization_key = NRR_BILL_9_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 10 } }
+		localization_key = NRR_BILL_10_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 11 } }
+		localization_key = NRR_BILL_11_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 12 } }
+		localization_key = NRR_BILL_12_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 13 } }
+		localization_key = NRR_BILL_13_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 14 } }
+		localization_key = NRR_BILL_14_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 15 } }
+		localization_key = NRR_BILL_15_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 16 } }
+		localization_key = NRR_BILL_16_DESC
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 17 } }
+		localization_key = NRR_BILL_17_DESC
 	}
 	text = {
 		localization_key = NRR_BILL_NONE_DESC
@@ -265,6 +393,77 @@ defined_text = {
 	#  3. 完成以上两步后进游戏即可显示（不需要改 .gui 或 _sgui.txt）；新加 .dds 需重启游戏，复用现有 GFX 可直接控制台 reload scripted_localisation。
 	# ========================================================
 
+	# === BEGIN NRR_BILL_ICON_BINDINGS ===
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 1 } }
+		localization_key = GFX_NRR_bill_1_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 2 } }
+		localization_key = GFX_NRR_bill_2_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 3 } }
+		localization_key = GFX_NRR_bill_3_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 4 } }
+		localization_key = GFX_NRR_bill_4_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 5 } }
+		localization_key = GFX_NRR_bill_5_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 6 } }
+		localization_key = GFX_NRR_bill_6_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 7 } }
+		localization_key = GFX_NRR_bill_7_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 8 } }
+		localization_key = GFX_NRR_bill_8_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 9 } }
+		localization_key = GFX_NRR_bill_9_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 10 } }
+		localization_key = GFX_NRR_bill_10_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 11 } }
+		localization_key = GFX_NRR_bill_11_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 12 } }
+		localization_key = GFX_NRR_bill_12_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 13 } }
+		localization_key = GFX_NRR_bill_13_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 14 } }
+		localization_key = GFX_NRR_bill_14_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 15 } }
+		localization_key = GFX_NRR_bill_15_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 16 } }
+		localization_key = GFX_NRR_bill_16_icon
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 17 } }
+		localization_key = GFX_NRR_bill_17_icon
+	}
+	# === END NRR_BILL_ICON_BINDINGS ===
+
 	# 默认无图标（未配置专属图标的法案保持透明不显示，请勿删改此项并保持它在最后）
 	text = {
 		localization_key = GFX_tiled_window_transparent
@@ -281,6 +480,19 @@ defined_text = {
 	}
 	text = {
 		localization_key = NRR_BILL_COUNTDOWN_IDLE
+	}
+}
+
+defined_text = {
+	name = GetNRRBillQueueStatusText
+	text = {
+		trigger = {
+			check_variable = { NRR_bill_queue^num > 0 }
+		}
+		localization_key = NRR_BILL_QUEUE_STATUS_WAITING
+	}
+	text = {
+		localization_key = NRR_BILL_QUEUE_STATUS_EMPTY
 	}
 }
 
@@ -320,5 +532,22 @@ defined_text = {
 	}
 	text = {
 		localization_key = GFX_NRR_parl_leader_xitan
+	}
+}
+
+# ========================================================
+#  印度洋互助协定 · 经济阵营修正展示（新版 Token 架构）
+# ========================================================
+defined_text = {
+	name = GET_Indian_Ocean_Pact_modifier
+	text = {
+		localization_key = idea_desc|AH_Indian_Ocean_Pact_idea
+	}
+}
+
+defined_text = {
+	name = GET_Indian_Ocean_Pact_dynamic_modifier
+	text = {
+		localization_key = Indian_Ocean_Pact_dynamic_modifier_tt
 	}
 }

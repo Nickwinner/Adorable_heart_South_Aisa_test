@@ -18,8 +18,9 @@ state={
 			}
 		}
 	}
-	resources={
-		chromium = 14
+	resources = {
+		aluminium = 12
+		chromium = 10
 	}
 	provinces={
 		4237 10001 10255 18875 18865 18963 18838
