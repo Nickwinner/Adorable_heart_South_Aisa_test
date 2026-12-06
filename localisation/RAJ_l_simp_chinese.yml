@@ -50,5 +50,15 @@
  ANR_anti_NRR: "革命军克星"
  ANR_anti_NRR_desc: "在革命军中，艾斯德斯元帅的威名无人不知无人不晓，就连最善战的敌将，在听闻艾斯德斯的威名后也无不胆寒，任何螳臂当车的叛匪在狩人军团面前也只是一群负隅顽抗的虫豸。"
 #bop
+
+  # 开局界面 · 国家介绍 / 路线指南 / 开始按钮（地区设定与南亚各国共用）
+  RAJ_start_game_text:0 "开始游戏"
+  RAJ_his_page_01_title:0 "王冠与东印"
+  RAJ_his_page_02_title:0 "艾恩格朗特总督府"
+  RAJ_his_page_03_title:0 "暗云密布"
+  RAJ_Country_History_Page_01:0 "（待补充：艾恩格朗特王冠领国家介绍第一页）"
+  RAJ_Country_History_Page_02:0 "（待补充：艾恩格朗特王冠领国家介绍第二页）"
+  RAJ_Country_History_Page_03:0 "（待补充：艾恩格朗特王冠领国家介绍第三页）"
+  RAJ_route_guide_desc:0 "（待补充：艾恩格朗特王冠领路线指南）"
  
   

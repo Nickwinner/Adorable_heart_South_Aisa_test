@@ -1342,7 +1342,7 @@ NRR_MOE_tiger_start_system = {
 	}
 }
 
-# 180 天倒计时结束：判定圣杯王国（ENG）承认归属（最低门槛 30 分，平分偏袒 MOE）
+# 480 天倒计时结束：判定圣杯王国（ENG）承认归属（最低门槛 30 分，平分偏袒 MOE）
 NRR_MOE_tiger_resolve_bidding = {
 	set_global_flag = NRR_MOE_tiger_ended
 	clr_global_flag = NRR_MOE_tiger_active

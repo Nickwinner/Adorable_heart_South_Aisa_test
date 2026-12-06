@@ -58,5 +58,15 @@
 
 
 #bop
+
+  # 开局界面 · 国家介绍 / 路线指南 / 开始按钮（地区设定与南亚各国共用）
+  MFD_start_game_text:0 "开始游戏"
+  MFD_his_page_01_title:0 "魔防队南迁"
+  MFD_his_page_02_title:0 "德干防线"
+  MFD_his_page_03_title:0 "决断时刻"
+  MFD_Country_History_Page_01:0 "（待补充：魔防队国家介绍第一页）"
+  MFD_Country_History_Page_02:0 "（待补充：魔防队国家介绍第二页）"
+  MFD_Country_History_Page_03:0 "（待补充：魔防队国家介绍第三页）"
+  MFD_route_guide_desc:0 "（待补充：魔防队路线指南）"
  
   

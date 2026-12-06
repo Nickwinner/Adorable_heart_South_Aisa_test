@@ -1698,7 +1698,7 @@ NRR_remove_the_old_problem = {
 NRR_MOE_tiger_category = {
 
 	# ====================================================
-	#  180 天竞价倒计时任务
+	#  480 天竞价倒计时任务
 	# ====================================================
 	NRR_MOE_tiger_mission = {
 		icon = GFX_decision_eng_trade_unions_demand
@@ -1723,7 +1723,7 @@ NRR_MOE_tiger_category = {
 			}
 		}
 		is_good = no
-		days_mission_timeout = 360
+		days_mission_timeout = 480
 
 		timeout_effect = {
 			if = {

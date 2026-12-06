@@ -256,7 +256,7 @@ country_event = {
 	option = {
 	    name = NRR.event.3.a
 		ai_chance = {
-			base = 1
+			base = 0
 		}
 
 		set_country_flag = NRR_choose_coop
@@ -1257,8 +1257,11 @@ country_event = { #尼古喵喵
 	option = {
 	    name = NRR.event.43.b	
 		add_ideas = NRR_cigeratte_company
-		recruit_character = NRR_YaniNeko
-
+		ZIM = {
+			NRR_YaniNeko = {
+				set_nationality = NRR
+			}
+		}
 	}
 	option = {
 	    name = NRR.event.43.c	
@@ -2818,6 +2821,7 @@ country_event = {
 
 	option = {
 		name = NRR_tiger.2.a
+		set_country_flag = NRR_tiger_settled_flag
 		custom_effect_tooltip = NRR_TIGER_WIN_WAIT_WAR_TT
 	}
 }
@@ -2832,6 +2836,7 @@ country_event = {
 
 	option = {
 		name = NRR_tiger.3.a
+		set_country_flag = NRR_tiger_settled_flag
 		custom_effect_tooltip = NRR_TIGER_LOSE_WAIT_WAR_TT
 	}
 }
@@ -2846,6 +2851,7 @@ country_event = {
 
 	option = {
 		name = NRR_tiger.4.a
+		set_country_flag = NRR_tiger_settled_flag
 	}
 }
 
@@ -2873,6 +2879,7 @@ country_event = {
 	# 选项 A：霸气掀桌！撕毁此前一切对圣杯王国的让步许诺（战后零债务）
 	option = {
 		name = NRR_tiger.6.a
+		set_country_flag = NRR_tiger_settled_flag
 		set_global_flag = NRR_MOE_tiger_table_flipped
 		NRR_MOE_tiger_clear_all_pledges = yes
 		add_stability = 0.05
@@ -2883,6 +2890,7 @@ country_event = {
 	# 选项 B：顺势压价，保留外交承认但免除所有重磅主权债务
 	option = {
 		name = NRR_tiger.6.b
+		set_country_flag = NRR_tiger_settled_flag
 		set_global_flag = NRR_MOE_tiger_winner_NRR
 		clr_country_flag = tiger_pledge_mumbai
 		clr_country_flag = tiger_pledge_sphere

@@ -239,4 +239,14 @@
   LOS_cul_buff_raw_great:0 "奇思妙想魔物刺身"
   LOS_cul_buff_raw_normal:0 "清爽魔物冷盘"
   LOS_cul_debuff_dark_cuisine:0 "黑暗料理后遗症"
+
+  # 开局界面 · 国家介绍 / 路线指南 / 开始按钮（地区设定与南亚各国共用）
+  LOS_start_game_text:0 "开始游戏"
+  LOS_his_page_01_title:0 "黄金乡的诞生"
+  LOS_his_page_02_title:0 "迷宫与人间"
+  LOS_his_page_03_title:0 "风浪前夕"
+  LOS_Country_History_Page_01:0 "（待补充：黄金国国家介绍第一页）"
+  LOS_Country_History_Page_02:0 "（待补充：黄金国国家介绍第二页）"
+  LOS_Country_History_Page_03:0 "（待补充：黄金国国家介绍第三页）"
+  LOS_route_guide_desc:0 "（待补充：黄金国路线指南）"
   

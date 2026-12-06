@@ -129,7 +129,7 @@ focus_tree={
 		mutually_exclusive={focus=NRR_not_a_chance }
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=0
 		}
 		available_if_capitulated=yes
 		available = {
@@ -346,6 +346,12 @@ focus_tree={
 		cost=3
 		ai_will_do={
 			factor=1
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = NRR_tiger_settled_flag_tt
+				has_country_flag = NRR_tiger_settled_flag
+			}
 		}
 		available_if_capitulated=yes
 		search_filters={

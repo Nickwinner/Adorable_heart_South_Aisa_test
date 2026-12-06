@@ -2,6 +2,52 @@ defined_text = {
     #开始游戏
     name = start_game_text
     text = {
+        trigger = { tag = NRR }
+        localization_key = NRR_start_game_text
+    }
+    text = {
+        trigger = { tag = LOS }
+        localization_key = LOS_start_game_text
+    }
+    text = {
+        trigger = { tag = MOE }
+        localization_key = MOE_start_game_text
+    }
+    text = {
+        trigger = { tag = RAJ }
+        localization_key = RAJ_start_game_text
+    }
+    text = {
+        trigger = { tag = MFD }
+        localization_key = MFD_start_game_text
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_start_game_text
+    }
+        text = {
+        trigger = { tag = LIB}
+        localization_key = LIB_start_game_text
+        }
+    text = {
+        trigger = {
+            tag = WUH
+        }
+        localization_key = WUH_start_game_text
+    }
+    text = {
+        trigger = {
+            tag = GXC
+        }
+        localization_key = GXC_start_game_text
+    }
+    text = {
+        trigger = {
+            tag = FUJ
+        }
+        localization_key = FUJ_start_game_text
+    }
+    text = {
         trigger = {
             tag = SOV
         }
@@ -18,6 +64,12 @@ defined_text = {
             tag = ENG
         }
         localization_key = ENG_start_game_text
+    }
+    text = {
+        trigger = {
+            tag = LFC
+        }
+        localization_key = LFC_start_game_text
     }
     text = {
         trigger = {
@@ -168,6 +220,10 @@ defined_text = {
         localization_key = GRE_start_game_text
     }
     text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_start_game_text
+    }
+    text = {
         trigger = { tag = LHS }
         localization_key = LHS_start_game_text
     }
@@ -184,6 +240,10 @@ defined_text = {
         localization_key = PAM_start_game_text
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = PAU_start_game_text
+    }
+    text = {
         trigger = { tag = PAQ }
         localization_key = PAQ_start_game_text
     }   
@@ -196,17 +256,29 @@ defined_text = {
         localization_key = PAW_start_game_text
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_start_game_text
+        trigger = { tag = PA1 }
+        localization_key = PA1_start_game_text
     }
     text = {
-        localization_key = "开始游戏"
+        trigger = { tag = LIB }
+        localization_key = LIB_start_game_text
+    }
+    text = {
+        localization_key = FE_NEW
     }
 }
 
 defined_text = {
     #侧图
     name = GET_Welcome_Window_Picture
+    text = {
+        trigger = { tag = YSS }
+        localization_key = GFX_YSS_Side_Picture
+    }
+    text = {
+        trigger = { tag = LIB }
+        localization_key = GFX_LIB_Side_Picture
+    }
     text = {
         trigger = { tag = SOV }
         localization_key = GFX_SOV_Side_Picture
@@ -234,6 +306,10 @@ defined_text = {
     text = {
         trigger = { tag = ENG }
         localization_key = GFX_ENG_Side_Picture
+    }
+    text = {
+        trigger = { tag = LFC }
+        localization_key = GFX_LFC_Side_Picture
     }
     text = {
         trigger = { tag = CHI }
@@ -380,12 +456,20 @@ defined_text = {
          localization_key = GFX_PAM_Side_Picture
     }
     text = {
+         trigger = { tag = PAU }
+         localization_key = GFX_PAU_Side_Picture
+    }
+    text = {
         trigger = { tag = PAQ }
         localization_key = GFX_PAQ_Side_Picture
     }   
 	text = {
         trigger = { tag = MON }
         localization_key = GFX_MON_Side_Picture
+    }
+    text = {
+        trigger = { tag = PA1 }
+        localization_key = GFX_PA1_Side_Picture
     }
     text = {
         trigger = { 
@@ -406,6 +490,14 @@ defined_text = {
         localization_key = GFX_PAW_Side_Picture_true
     }
     text = {
+        trigger = { tag = LIB }
+        localization_key = GFX_LIB_Side_Picture
+    }
+    text = {
+        trigger = { tag = GXC }
+        localization_key = GFX_GXC_Side_Picture
+    }
+    text = {
         localization_key = GFX_Generic_Side_Picture
     }
 }
@@ -414,6 +506,10 @@ defined_text = {
 defined_text = {
     #国家介绍-按钮
     name = GET_Country_History_Button_Picture
+    text = {
+        trigger = { tag = YSS }
+        localization_key = GFX_Country_History_Button_YSS
+    }
     text = {
         trigger = { tag = SOV }
         localization_key = GFX_Country_History_Button_SOV
@@ -479,6 +575,10 @@ defined_text = {
         localization_key = GFX_Country_History_Button_PAM
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = GFX_Country_History_Button_PAU
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = GFX_Country_History_Button_CHI
     }    
@@ -491,10 +591,6 @@ defined_text = {
         localization_key = GFX_Country_History_Button_PAW
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = GFX_Country_History_Button_NRR
-    }
-    text = {
         localization_key = GFX_Country_History_Button
     }
 }
@@ -502,6 +598,10 @@ defined_text = {
 defined_text = {
     #地区介绍-按钮
     name = GET_Local_History_Button_Picture
+    text = {
+        trigger = { tag = YSS }
+        localization_key = GFX_Local_History_Button_YSS
+    }
     text = {
         trigger = { tag = SOV }
         localization_key = GFX_Local_History_Button_SOV
@@ -567,6 +667,10 @@ defined_text = {
         localization_key = GFX_Local_History_Button_PAM
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = GFX_Local_History_Button_PAU
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = GFX_Local_History_Button_CHI
     }   
@@ -579,10 +683,6 @@ defined_text = {
         localization_key = GFX_Local_History_Button_PAW
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = GFX_Local_History_Button_NRR
-    }
-    text = {
         localization_key = GFX_Local_History_Button
     }
 }
@@ -590,6 +690,10 @@ defined_text = {
 defined_text = {
     #全局介绍-按钮
     name = GET_World_History_Button_Picture
+    text = {
+        trigger = { tag = YSS }
+        localization_key = GFX_World_History_Button_YSS
+    }
     text = {
         trigger = { tag = SOV }
         localization_key = GFX_World_History_Button_SOV
@@ -655,6 +759,10 @@ defined_text = {
         localization_key = GFX_World_History_Button_PAM
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = GFX_World_History_Button_PAU
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = GFX_World_History_Button_CHI
     }   
@@ -667,10 +775,6 @@ defined_text = {
         localization_key = GFX_World_History_Button_PAW
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = GFX_World_History_Button_NRR
-    }
-    text = {
         localization_key = GFX_World_History_Button
     }
 }
@@ -678,6 +782,10 @@ defined_text = {
 defined_text = {
     #路线指南-按钮
     name = GET_Route_Guide_Button_Picture
+    text = {
+        trigger = { tag = YSS }
+        localization_key = GFX_Route_Guide_Button_YSS
+    }
     text = {
         trigger = { tag = SOV }
         localization_key = GFX_Route_Guide_Button_SOV
@@ -743,6 +851,10 @@ defined_text = {
         localization_key = GFX_Route_Guide_Button_PAM
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = GFX_Route_Guide_Button_PAU
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = GFX_Route_Guide_Button_CHI
     }   
@@ -753,10 +865,6 @@ defined_text = {
     text = {
         trigger = { tag = PAW }
         localization_key = GFX_Route_Guide_Button_PAW
-    }
-    text = {
-        trigger = { tag = NRR }
-        localization_key = GFX_Route_Guide_Button_NRR
     }
     text = {
         localization_key = GFX_Route_Guide_Button
@@ -770,12 +878,98 @@ defined_text = {
     #国家介绍-文本
     name = GET_Country_History
     text = {
+        trigger = { tag = NRR }
+        localization_key = [GET_NRR_Country_History]
+    }
+    text = {
+        trigger = { tag = LOS }
+        localization_key = [GET_LOS_Country_History]
+    }
+    text = {
+        trigger = { tag = MOE }
+        localization_key = [GET_MOE_Country_History]
+    }
+    text = {
+        trigger = { tag = RAJ }
+        localization_key = [GET_RAJ_Country_History]
+    }
+    text = {
+        trigger = { tag = MFD }
+        localization_key = [GET_MFD_Country_History]
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = [GET_YSS_Country_History]
+    }
+    text = {
+        trigger = { tag = LIB }
+        localization_key = [GET_LIB_Country_History]
+    }
+    text = {
+        trigger = { tag = FUJ check_variable = { Country_History_Page_Var = 2 } }
+        localization_key = FUJ_Country_History_Page_02
+    }
+    text = {
+        trigger = { tag = FUJ check_variable = { Country_History_Page_Var = 3 } }
+        localization_key = FUJ_Country_History_Page_03
+    }
+    text = {
+        trigger = { tag = FUJ }
+        localization_key = FUJ_Country_History_Page_01
+    }
+    text = {
+        trigger = { tag = YUN check_variable = { Country_History_Page_Var = 2 } }
+        localization_key = YUN_Country_History_Page_02
+    }
+    text = {
+        trigger = { tag = YUN check_variable = { Country_History_Page_Var = 3 } }
+        localization_key = YUN_Country_History_Page_03
+    }
+    text = {
+        trigger = { tag = YUN }
+        localization_key = YUN_Country_History_Page_01
+    }
+    text = {
+        trigger = { tag = WUH check_variable = { Country_History_Page_Var = 2 } }
+        localization_key = WUH_Country_History_Page_02
+    }
+    text = {
+        trigger = { tag = WUH check_variable = { Country_History_Page_Var = 3 } }
+        localization_key = WUH_Country_History_Page_03
+    }
+    text = {
+        trigger = { tag = WUH }
+        localization_key = WUH_Country_History_Page_01
+    }
+    text = {
+        trigger = { tag = GXC check_variable = { Country_History_Page_Var = 2 } }
+        localization_key = GXC_Country_History_Page_02
+    }
+    text = {
+        trigger = { tag = GXC check_variable = { Country_History_Page_Var = 3 } }
+        localization_key = GXC_Country_History_Page_03
+    }
+    text = {
+        trigger = { tag = GXC }
+        localization_key = GXC_Country_History_Page_01
+    }
+	text = {
+		trigger = {
+            has_variable = welcome_ui_var
+        }
+		localization_key = [ROOT.GetTag]_Country_History_Page_[?Country_History_Page_Var]
+	}
+    text = {
         trigger = { tag = SOV }
         localization_key = [GET_SOV_Country_History]
     }
     text = {
         trigger = { tag = ENG }
         localization_key = [GET_ENG_Country_History]
+    }
+     text = {
+        trigger = { tag = LFC }
+        localization_key = [GET_LFC_Country_History]
     }
     text = {
         trigger = { tag = GER }
@@ -886,8 +1080,16 @@ defined_text = {
         localization_key = [GET_PAM_Country_History]
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = [GET_PAU_Country_History]
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = [GET_CHI_Country_History]
+    }
+    text = {
+        trigger = { tag = ROC }
+        localization_key = [GET_ROC_Country_History]
     }
     text = {
         trigger = { tag = PAQ }
@@ -902,8 +1104,16 @@ defined_text = {
         localization_key = [GET_PAW_Country_History]
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = [GET_NRR_Country_History]
+        trigger = { tag = PA1 }
+        localization_key = [GET_PA1_Country_History]
+    }
+    text = {
+        trigger = { tag = TAM }
+        localization_key = [GET_TAM_Country_History]
+    }
+    text = {
+        trigger = { tag = AFG }
+        localization_key = [GET_AFG_Country_History]
     }
     text = {
         localization_key = coming_soon
@@ -914,12 +1124,66 @@ defined_text = {
     #国家介绍-小标题1
     name = GET_Country_History_Button_01
     text = {
+        trigger = { tag = NRR }
+        localization_key = NRR_his_page_01_title
+    }
+    text = {
+        trigger = { tag = LOS }
+        localization_key = LOS_his_page_01_title
+    }
+    text = {
+        trigger = { tag = MOE }
+        localization_key = MOE_his_page_01_title
+    }
+    text = {
+        trigger = { tag = RAJ }
+        localization_key = RAJ_his_page_01_title
+    }
+    text = {
+        trigger = { tag = MFD }
+        localization_key = MFD_his_page_01_title
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_his_page_01_title
+    }
+    text = {
+        trigger = { tag = LIB }
+        localization_key = LIB_his_page_01_title
+    }
+    text = {
+        trigger = { tag = FUJ }
+        localization_key = FUJ_his_page_01_title
+    }
+    text = {
+        trigger = { tag = YUN }
+        localization_key = YUN_his_page_01_title
+    }
+    text = {
+        trigger = { tag = WUH }
+        localization_key = WUH_his_page_01_title
+    }
+    text = {
+        trigger = { tag = GXC }
+        localization_key = GXC_his_page_01_title
+    }
+	text = {
+		trigger = {
+            has_variable = welcome_ui_var
+        }
+		localization_key = [ROOT.GetTag]_his_page_01_title
+	}
+    text = {
         trigger = { tag = SOV }
         localization_key = SOV_his_page_01_title
     }
     text = {
         trigger = { tag = ENG }
         localization_key = ENG_his_page_01_title
+    }
+    text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_his_page_01_title
     }
     text = {
         trigger = { tag = GER }
@@ -1026,12 +1290,20 @@ defined_text = {
         localization_key = PAM_his_page_01_title
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = PAU_his_page_01_title
+    }
+    text = {
         trigger = { tag = PAO }
         localization_key = PAO_his_page_01_title
     }
     text = {
         trigger = { tag = CHI }
         localization_key = CHI_his_page_01_title
+    }
+    text = {
+        trigger = { tag = ROC }
+        localization_key = ROC_his_page_01_title
     }
     text = {
         trigger = { tag = PAQ }
@@ -1046,14 +1318,72 @@ defined_text = {
         localization_key = PAW_his_page_01_title
     } 
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_his_page_01_title
-    }
+        trigger = { tag = PA1 }
+        localization_key = PA1_his_page_01_title
+    } 
+    text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_his_page_01_title
+    } 
+    text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_his_page_01_title
+    } 
 }
 
 defined_text = {
     #国家介绍-小标题2
     name = GET_Country_History_Button_02
+    text = {
+        trigger = { tag = NRR }
+        localization_key = NRR_his_page_02_title
+    }
+    text = {
+        trigger = { tag = LOS }
+        localization_key = LOS_his_page_02_title
+    }
+    text = {
+        trigger = { tag = MOE }
+        localization_key = MOE_his_page_02_title
+    }
+    text = {
+        trigger = { tag = RAJ }
+        localization_key = RAJ_his_page_02_title
+    }
+    text = {
+        trigger = { tag = MFD }
+        localization_key = MFD_his_page_02_title
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_his_page_02_title
+    }
+    text = {
+        trigger = { tag = LIB }
+        localization_key = LIB_his_page_02_title
+    }
+    text = {
+        trigger = { tag = FUJ }
+        localization_key = FUJ_his_page_02_title
+    }
+    text = {
+        trigger = { tag = YUN }
+        localization_key = YUN_his_page_02_title
+    }
+    text = {
+        trigger = { tag = WUH }
+        localization_key = WUH_his_page_02_title
+    }
+    text = {
+        trigger = { tag = GXC }
+        localization_key = GXC_his_page_02_title
+    }
+	text = {
+		trigger = {
+            has_variable = welcome_ui_var
+        }
+		localization_key = [ROOT.GetTag]_his_page_02_title
+	}
     text = {
         trigger = { tag = SOV }
         localization_key = SOV_his_page_02_title
@@ -1061,6 +1391,10 @@ defined_text = {
     text = {
         trigger = { tag = ENG }
         localization_key = ENG_his_page_02_title
+    }
+    text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_his_page_02_title
     }
     text = {
         trigger = { tag = GER }
@@ -1171,8 +1505,16 @@ defined_text = {
         localization_key = PAM_his_page_02_title
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = PAU_his_page_02_title
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = CHI_his_page_02_title
+    }
+    text = {
+        trigger = { tag = ROC }
+        localization_key = ROC_his_page_02_title
     }
     text = {
         trigger = { tag = PAQ }
@@ -1185,16 +1527,74 @@ defined_text = {
     text = {
         trigger = { tag = PAW }
         localization_key = PAW_his_page_02_title
-    }
-    text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_his_page_02_title
     }  
+    text = {
+        trigger = { tag = PA1 }
+        localization_key = PA1_his_page_02_title
+    } 
+    text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_his_page_02_title
+    } 
+    text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_his_page_02_title
+    } 
 }
 
 defined_text = {
     #国家介绍-小标题3
     name = GET_Country_History_Button_03
+    text = {
+        trigger = { tag = NRR }
+        localization_key = NRR_his_page_03_title
+    }
+    text = {
+        trigger = { tag = LOS }
+        localization_key = LOS_his_page_03_title
+    }
+    text = {
+        trigger = { tag = MOE }
+        localization_key = MOE_his_page_03_title
+    }
+    text = {
+        trigger = { tag = RAJ }
+        localization_key = RAJ_his_page_03_title
+    }
+    text = {
+        trigger = { tag = MFD }
+        localization_key = MFD_his_page_03_title
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_his_page_03_title
+    }
+    text = {
+        trigger = { tag = LIB }
+        localization_key = LIB_his_page_03_title
+    }
+    text = {
+        trigger = { tag = FUJ }
+        localization_key = FUJ_his_page_03_title
+    }
+    text = {
+        trigger = { tag = YUN }
+        localization_key = YUN_his_page_03_title
+    }
+    text = {
+        trigger = { tag = WUH }
+        localization_key = WUH_his_page_03_title
+    }
+    text = {
+        trigger = { tag = GXC }
+        localization_key = GXC_his_page_03_title
+    }
+	text = {
+		trigger = {
+            has_variable = welcome_ui_var
+        }
+		localization_key = [ROOT.GetTag]_his_page_03_title
+	}
     text = {
         trigger = { tag = SOV }
         localization_key = SOV_his_page_03_title
@@ -1202,6 +1602,10 @@ defined_text = {
     text = {
         trigger = { tag = ENG }
         localization_key = ENG_his_page_03_title
+    }
+    text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_his_page_03_title
     }
     text = {
         trigger = { tag = GER }
@@ -1312,8 +1716,16 @@ defined_text = {
         localization_key = PAM_his_page_03_title
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = PAU_his_page_03_title
+    }
+    text = {
         trigger = { tag = CHI }
         localization_key = CHI_his_page_03_title
+    }
+    text = {
+        trigger = { tag = ROC }
+        localization_key = ROC_his_page_03_title
     }
     text = {
         trigger = { tag = PAQ }
@@ -1328,9 +1740,17 @@ defined_text = {
         localization_key = PAW_his_page_03_title
     } 
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_his_page_03_title
-    }
+        trigger = { tag = PA1 }
+        localization_key = PA1_his_page_03_title
+    } 
+    text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_his_page_03_title
+    } 
+    text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_his_page_03_title
+    } 
 }
 
 ###  国家介绍  ###
@@ -1340,7 +1760,23 @@ defined_text = {
     #地区介绍-标题
     name = GET_Local_History_Title
     text = {
-        trigger = { is_russia_tag = yes }
+        trigger = {
+            OR = {
+                tag = NRR
+                tag = LOS
+                tag = MOE
+                tag = RAJ
+                tag = MFD
+            }
+        }
+        localization_key = NRR_Local_History_Title
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_Local_History_Title
+    }
+    text = {
+        trigger = { is_russia_tag = yes NOT = { tag = TAM } }
         localization_key = Eastern_Europe_and_Russia_Title
     }
     text = {
@@ -1376,6 +1812,10 @@ defined_text = {
         localization_key = ENG_Local_History_Title
     }
     text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_Local_History_Title
+    }
+    text = {
         trigger = { tag = JAP }
         localization_key = JAP_Local_History_Title
     }
@@ -1398,16 +1838,40 @@ defined_text = {
     text = {
          trigger = { tag = PAM }
          localization_key = LHS_Local_History_Title
-     }
+    }
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_Local_History_Title
+        trigger = { tag = TAM }
+        localization_key = TAM_Local_History_Title
+    }
+    text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_Local_History_Title
+    }
+    text = {
+         trigger = { tag = PAU }
+         localization_key = LHS_Local_History_Title
     }
 }
 
 defined_text = {
     #地区介绍-文本
     name = GET_Local_History
+    text = {
+        trigger = {
+            OR = {
+                tag = NRR
+                tag = LOS
+                tag = MOE
+                tag = RAJ
+                tag = MFD
+            }
+        }
+        localization_key = [GET_NRR_Local_History]
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = [GET_YSS_Local_History]
+    }
     text = {
         trigger = { is_germany_tag = yes }
         localization_key = [GET_Germany_Local_History]
@@ -1441,6 +1905,10 @@ defined_text = {
         localization_key = [GET_ENG_Local_History]
     }
     text = {
+        trigger = { tag = LFC }
+        localization_key = [GET_LFC_Local_History]
+    }
+    text = {
         trigger = { tag = JAP }
         localization_key = [GET_JAP_Local_History]
     }
@@ -1465,8 +1933,20 @@ defined_text = {
         localization_key = [GET_LHS_Local_History]
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = [GET_NRR_Local_History]
+        trigger = { tag = PAU }
+        localization_key = [GET_LHS_Local_History]
+    }
+    text = {
+        trigger = { tag = PA1 }
+        localization_key = [GET_PA1_Local_History]
+    }
+    text = {
+        trigger = { tag = TAM }
+        localization_key = [GET_TAM_Local_History]
+    }
+    text = {
+        trigger = { tag = AFG }
+        localization_key = [GET_AFG_Local_History]
     }
     text = {
         localization_key = coming_soon
@@ -1476,6 +1956,22 @@ defined_text = {
 defined_text = {
     #地区介绍-小标题1
     name = GET_Local_History_Button_01
+    text = {
+        trigger = {
+            OR = {
+                tag = NRR
+                tag = LOS
+                tag = MOE
+                tag = RAJ
+                tag = MFD
+            }
+        }
+        localization_key = NRR_loca_his_t_01
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_loca_his_t_01
+    }
     text = {
         trigger = { is_germany_tag = yes }
         localization_key = Germany_Local_History_Title_01
@@ -1509,6 +2005,10 @@ defined_text = {
         localization_key = ENG_loca_his_t_01
     }
     text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_loca_his_t_01
+    }
+    text = {
         trigger = { tag = JAP }
         localization_key = JAP_loca_his_t_01
     }
@@ -1533,14 +2033,42 @@ defined_text = {
         localization_key = LHS_loca_his_t_01
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_loca_his_t_01
+        trigger = { tag = PAU }
+        localization_key = LHS_loca_his_t_01
+    }
+     text = {
+        trigger = { tag = PA1 }
+        localization_key = PA1_loca_his_t_01
+    }
+    text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_loca_his_t_01
+    }
+     text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_loca_his_t_01
     }
 }
 
 defined_text = {
     #地区介绍-小标题2
     name = GET_Local_History_Button_02
+    text = {
+        trigger = {
+            OR = {
+                tag = NRR
+                tag = LOS
+                tag = MOE
+                tag = RAJ
+                tag = MFD
+            }
+        }
+        localization_key = NRR_loca_his_t_02
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_loca_his_t_02
+    }
     text = {
         trigger = { is_germany_tag = yes }
         localization_key = Germany_Local_History_Title_02
@@ -1574,6 +2102,10 @@ defined_text = {
         localization_key = ENG_loca_his_t_02
     }
     text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_loca_his_t_02
+    }
+    text = {
         trigger = { tag = JAP }
         localization_key = JAP_loca_his_t_02
     }
@@ -1598,14 +2130,42 @@ defined_text = {
         localization_key = LHS_loca_his_t_02
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_loca_his_t_02
+        trigger = { tag = PAU }
+        localization_key = LHS_loca_his_t_02
+    }
+    text = {
+        trigger = { tag = PA1 }
+        localization_key = PA1_loca_his_t_02
+    }
+    text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_loca_his_t_02
+    }
+     text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_loca_his_t_02
     }
 }
 
 defined_text = {
     #地区介绍-小标题3
     name = GET_Local_History_Button_03
+    text = {
+        trigger = {
+            OR = {
+                tag = NRR
+                tag = LOS
+                tag = MOE
+                tag = RAJ
+                tag = MFD
+            }
+        }
+        localization_key = NRR_loca_his_t_03
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_loca_his_t_03
+    }
     text = {
         trigger = { is_germany_tag = yes }
         localization_key = Germany_Local_History_Title_03
@@ -1639,6 +2199,10 @@ defined_text = {
         localization_key = ENG_loca_his_t_03
     }
     text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_loca_his_t_03
+    }
+    text = {
         trigger = { tag = JAP }
         localization_key = JAP_loca_his_t_06
     }
@@ -1663,8 +2227,20 @@ defined_text = {
         localization_key = LHS_loca_his_t_03
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_loca_his_t_03
+        trigger = { tag = PAU }
+        localization_key = LHS_loca_his_t_03
+    }
+    text = {
+        trigger = { tag = PA1 }
+        localization_key = PA1_loca_his_t_03
+    }
+    text = {
+        trigger = { tag = TAM }
+        localization_key = TAM_loca_his_t_03
+    }
+     text = {
+        trigger = { tag = AFG }
+        localization_key = AFG_loca_his_t_03
     }
 }
 
@@ -1675,12 +2251,50 @@ defined_text = {
     #路线指南
     name = GET_Route_Guide_Text
     text = {
+        trigger = { tag = NRR }
+        localization_key = NRR_route_guide_desc
+    }
+    text = {
+        trigger = { tag = LOS }
+        localization_key = LOS_route_guide_desc
+    }
+    text = {
+        trigger = { tag = MOE }
+        localization_key = MOE_route_guide_desc
+    }
+    text = {
+        trigger = { tag = RAJ }
+        localization_key = RAJ_route_guide_desc
+    }
+    text = {
+        trigger = { tag = MFD }
+        localization_key = MFD_route_guide_desc
+    }
+	text = {
+		trigger = {
+            has_variable = welcome_ui_var
+        }
+		localization_key = [ROOT.GetTag]_route_guide_desc
+	}
+    text = {
         trigger = { tag = TRB }
         localization_key = TRB_route_guide_desc
     }
     text = {
+        trigger = { tag = LIB }
+        localization_key = LIB_route_guide_desc
+    }
+    text = {
+        trigger = { tag = YSS }
+        localization_key = YSS_route_guide_desc
+    }
+    text = {
         trigger = { tag = ENG }
         localization_key = ENG_route_guide_desc
+    }
+    text = {
+        trigger = { tag = LFC }
+        localization_key = LFC_route_guide_desc
     }
     text = {
         trigger = { tag = MOR }
@@ -1714,6 +2328,14 @@ defined_text = {
     text = {
         trigger = { tag = PRC }
         localization_key = PRC_route_guide_desc
+    }
+    text = {
+        trigger = { tag = WUH }
+        localization_key = WUH_route_guide_desc
+    }
+    text = {
+        trigger = { tag = GXC }
+        localization_key = GXC_route_guide_desc
     }
     text = {
         trigger = { tag = UKR }
@@ -1828,6 +2450,10 @@ defined_text = {
         localization_key = PAM_route_guide_desc
     }
     text = {
+        trigger = { tag = PAU }
+        localization_key = PAU_route_guide_desc
+    }
+    text = {
         trigger = { tag = PAQ }
         localization_key = PAQ_route_guide_desc
     }   
@@ -1835,6 +2461,10 @@ defined_text = {
         trigger = { tag = MON }
         localization_key = MON_route_guide_desc
     }
+    text = {
+        trigger = { tag = PA1 }
+        localization_key = PA1_route_guide_desc
+    } 
     text = {
         trigger = { 
             tag = PAW
@@ -1854,8 +2484,10 @@ defined_text = {
         localization_key = PAW_route_guide_desc2
     }
     text = {
-        trigger = { tag = NRR }
-        localization_key = NRR_route_guide_desc
+        trigger = {
+            tag = TAM
+        }
+        localization_key = TAM_route_guide_desc
     }
     text = { localization_key = coming_soon }
 }
@@ -1982,3 +2614,27 @@ defined_text = {
 }
 
 ###  全局介绍  ###
+
+
+defined_text = {  ##图片
+    name = GET_welcome_background_left
+    text = {
+        trigger = { has_variable = welcome_ui_bg_side_var }
+        localization_key = GFX_[ROOT.GetTag]_welcome_background_left_[?welcome_ui_bg_side_var]
+    }
+    text = {
+        localization_key = GFX_welcome_background_left
+    }
+}
+
+defined_text = {  ##图片
+    name = GET_welcome_background_right
+    text = {
+        trigger = { has_variable = welcome_ui_bg_side_var }
+        localization_key = GFX_[ROOT.GetTag]_welcome_background_right_[?welcome_ui_bg_side_var]
+    }
+    text = {
+        localization_key = GFX_welcome_background_right
+    }
+}
+
