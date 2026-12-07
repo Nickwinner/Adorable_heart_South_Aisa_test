@@ -480,3 +480,13 @@ LOS_cul_apply_success_effect = {
 		add_timed_idea = { idea = LOS_cul_buff_raw_normal days = 90 }
 	}
 }
+
+# 每次美食研究结算事件结束后，清除全部界面选择（食材/做法/主厨）与执行中参数
+LOS_cul_clear_selections_and_active = {
+	set_variable = { LOS_cul_selected_ing = 0 }
+	set_variable = { LOS_cul_selected_cook = 0 }
+	set_variable = { LOS_cul_selected_chef = 0 }
+	clear_variable = LOS_cul_active_ing
+	clear_variable = LOS_cul_active_cook
+	clear_variable = LOS_cul_active_chef
+}

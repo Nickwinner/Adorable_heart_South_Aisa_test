@@ -11,7 +11,10 @@ NRR_inner_circle_inlay_window = {
 		# 顶部当前国家领袖头像
 		NRR_ic_leader_portrait = {
 			GFX_NRR_parl_leader_TZM = {
-				has_country_leader = { ruling_only = yes character = NRR_TZM }
+				OR = {
+					has_country_leader = { ruling_only = yes character = NRR_TZM }
+					has_country_leader = { ruling_only = yes character = NRR_TZM_2 }
+				}
 			}
 			GFX_NRR_parl_leader_xitan = {
 				has_country_leader = { ruling_only = yes character = NRR_xitan }

@@ -89,6 +89,21 @@ defined_text = {
 	}
 }
 
+defined_text = {
+	name = GET_BLS_Country_History
+	text = {
+		trigger = { check_variable = { Country_History_Page_Var = 2 } }
+		localization_key = BLS_Country_History_Page_02
+	}
+	text = {
+		trigger = { check_variable = { Country_History_Page_Var = 3 } }
+		localization_key = BLS_Country_History_Page_03
+	}
+	text = {
+		localization_key = BLS_Country_History_Page_01
+	}
+}
+
 # === Merged from NRR_inner_circle_sloc.txt ===
 defined_text = {
 	name = GetNRRICTitle
@@ -177,6 +192,46 @@ defined_text = {
 	}
 	text = {
 		localization_key = NRR_IC_VACANT_TITLE
+	}
+}
+
+defined_text = {
+	name = GetNRRICLeaderTooltip
+	text = {
+		localization_key = NRR_IC_LEADER_TT
+	}
+}
+
+defined_text = {
+	name = GetNRRICSlot1Tooltip
+	text = {
+		trigger = { has_country_flag = NRR_ic_MY }
+		localization_key = NRR_IC_MY_TT
+	}
+	text = {
+		localization_key = NRR_IC_VACANT_TT
+	}
+}
+
+defined_text = {
+	name = GetNRRICSlot2Tooltip
+	text = {
+		trigger = { has_country_flag = NRR_ic_LBK }
+		localization_key = NRR_IC_LBK_TT
+	}
+	text = {
+		localization_key = NRR_IC_VACANT_TT
+	}
+}
+
+defined_text = {
+	name = GetNRRICSlot3Tooltip
+	text = {
+		trigger = { has_country_flag = NRR_ic_chitong }
+		localization_key = NRR_IC_CHITONG_TT
+	}
+	text = {
+		localization_key = NRR_IC_VACANT_TT
 	}
 }
 
@@ -562,7 +617,12 @@ defined_text = {
 		localization_key = GFX_NRR_parl_leader_xitan
 	}
 	text = {
-		trigger = { has_country_leader = { ruling_only = yes character = NRR_TZM } }
+		trigger = {
+			OR = {
+				has_country_leader = { ruling_only = yes character = NRR_TZM }
+				has_country_leader = { ruling_only = yes character = NRR_TZM_2 }
+			}
+		}
 		localization_key = GFX_NRR_parl_leader_TZM
 	}
 	text = {

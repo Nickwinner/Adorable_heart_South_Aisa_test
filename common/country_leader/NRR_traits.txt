@@ -13,6 +13,19 @@ leader_traits = {
 		}
 	}
 
+	NRR_calm_person = { # 平静之人 塔兹米（好结局）
+		random = no
+		stability_factor = 0.15
+		political_power_factor = 0.15
+		consumer_goods_factor = -0.10
+		monthly_population = 0.15
+		opinion_gain_monthly_factor = 0.20
+		communism_drift = 0.01
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
 	NRR_Marshall = { # 革命军统帅 娜洁希坦
 		random = no
 		stability_factor = 0.15

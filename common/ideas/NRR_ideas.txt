@@ -1200,6 +1200,70 @@ ideas = {
 				}
 			}
 		}
+
+		# ========================================================
+		#  核心圈成员隐藏数值加成（随 NRR_inner_circle_unlocked 自动生效/失效）
+		# ========================================================
+		NRR_ic_buff_leader = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_country_flag = NRR_inner_circle_unlocked } }
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.03
+				war_support_factor = 0.03
+			}
+		}
+		NRR_ic_buff_MY = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			cancel = {
+				OR = {
+					NOT = { has_country_flag = NRR_inner_circle_unlocked }
+					NOT = { has_country_flag = NRR_ic_MY }
+				}
+			}
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.05
+				compliance_growth = 0.05
+			}
+		}
+		NRR_ic_buff_LBK = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			cancel = {
+				OR = {
+					NOT = { has_country_flag = NRR_inner_circle_unlocked }
+					NOT = { has_country_flag = NRR_ic_LBK }
+				}
+			}
+			modifier = {
+				consumer_goods_factor = -0.03
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+		NRR_ic_buff_chitong = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			cancel = {
+				OR = {
+					NOT = { has_country_flag = NRR_inner_circle_unlocked }
+					NOT = { has_country_flag = NRR_ic_chitong }
+				}
+			}
+			modifier = {
+				army_org_factor = 0.03
+				army_attack_factor = 0.03
+				army_defence_factor = 0.03
+				command_power_gain_mult = 0.10
+			}
+		}
 	}
 }
 

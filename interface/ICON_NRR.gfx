@@ -296,10 +296,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/NRR/NRR_uphold_the_constitution.dds"
 	}
 	SpriteType = {
-		name = "GFX_TZM"
-		texturefile = "gfx/interface/goals/NRR/TZM.dds"
-	}
-	SpriteType = {
 		name = "GFX_NRR_agricultural_recovery"
 		texturefile = "gfx/interface/goals/NRR/NRR_agricultural_recovery.dds"
 	}

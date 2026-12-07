@@ -1499,6 +1499,10 @@ country_event = {
 		country_event = { id = NRR.event.57  days = 7}
 		custom_effect_tooltip = NRR_for_friend_and_country
 		set_country_flag = NRR_ic_LBK
+		custom_effect_tooltip = NRR_ic_LBK_effect_tt
+		hidden_effect = {
+			add_ideas = NRR_ic_buff_LBK
+		}
 	}
 }
 country_event = { 
@@ -2212,8 +2216,15 @@ country_event = {  #第一天 加尔各答
 	option = {
 	    name = NRR.event.87.a
 		clr_country_flag = NRR_TZM_revolution
+		clr_country_flag = NRR_inner_circle_unlocked
 		set_country_flag = NRR_kolkata_crisis
 		mark_focus_tree_layout_dirty = yes
+		hidden_effect = {
+			if = { limit = { has_idea = NRR_ic_buff_leader } remove_ideas = NRR_ic_buff_leader }
+			if = { limit = { has_idea = NRR_ic_buff_MY } remove_ideas = NRR_ic_buff_MY }
+			if = { limit = { has_idea = NRR_ic_buff_LBK } remove_ideas = NRR_ic_buff_LBK }
+			if = { limit = { has_idea = NRR_ic_buff_chitong } remove_ideas = NRR_ic_buff_chitong }
+		}
 
 
 		NRR = {
@@ -2421,6 +2432,10 @@ country_event = { #只是平凡的一天 好结局end
 	option = {
 	    name = NRR.event.100.a
 
+		promote_character = {
+			character = NRR_TZM_2
+			ideology = warm_syndicalism_group
+		}
 		country_event={
 			id = NRR.event.116
 			days = 3

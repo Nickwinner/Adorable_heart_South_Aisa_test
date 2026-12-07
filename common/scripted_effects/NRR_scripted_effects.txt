@@ -1191,8 +1191,33 @@ NRR_nr_execute_mission_effect = {
 	set_country_flag = NRR_nr_mission_active
 }
 
+# --- 校验选定目标与执行中目标是否仍处于交战状态；和平或目标灭亡时自动清除 ---
+NRR_nr_sanitize_target_country = {
+	if = {
+		limit = {
+			has_variable = NRR_nr_target_country
+			NOT = { has_war_with = var:NRR_nr_target_country }
+		}
+		clear_variable = NRR_nr_target_country
+	}
+	if = {
+		limit = {
+			has_country_flag = NRR_nr_mission_active
+			OR = {
+				NOT = { has_variable = NRR_nr_active_target }
+				NOT = { has_war_with = var:NRR_nr_active_target }
+			}
+		}
+		clr_country_flag = NRR_nr_mission_active
+		set_variable = { NRR_nr_mission_days_left = 0 }
+		set_variable = { NRR_nr_mission_progress = 0 }
+		NRR_nr_clear_active_mission_vars = yes
+	}
+}
+
 # --- 每日推进 20 天夜袭任务进度条，到期按成功率弹出成功/失败事件 ---
 NRR_nr_daily_mission_tick = {
+	NRR_nr_sanitize_target_country = yes
 	if = {
 		limit = {
 			has_country_flag = NRR_nr_mission_active
@@ -1235,6 +1260,9 @@ NRR_nr_clear_active_mission_vars = {
 	clear_variable = NRR_nr_active_op
 	clear_variable = NRR_nr_active_tier
 	clear_variable = NRR_nr_active_target
+	clear_variable = NRR_nr_target_country
+	set_variable = { NRR_nr_selected_op = 0 }
+	set_variable = { NRR_nr_exec_tier = 0 }
 }
 
 NRR_nr_apply_selected_op_effect = {

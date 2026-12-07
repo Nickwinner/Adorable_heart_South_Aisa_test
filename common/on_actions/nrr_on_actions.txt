@@ -1,8 +1,110 @@
 # NRR 副领袖已改为在 history/countries/NRR.txt 中直接设置 deputy_country_leader_var = token:NRR_chitong
 # 印度洋互助协定自动成员同步：凡加入第二正义者同萌（与 NRR 同阵营）或成为 NRR 附庸的国家自动入协
+# 同时确保南亚六国（NRR/MOE/MFD/BLS/LOS/RAJ）随时可从顶栏按钮打开欢迎/国家介绍/地区设定界面（含控制台 tag 切国或中途独立）
 on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = NRR
+						tag = MOE
+						tag = MFD
+						tag = BLS
+						tag = LOS
+						tag = RAJ
+					}
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+		}
+	}
+
+	on_daily_MOE = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+		}
+	}
+	on_daily_MFD = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+		}
+	}
+	on_daily_BLS = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+		}
+	}
+	on_daily_LOS = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+		}
+	}
+	on_daily_RAJ = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+		}
+	}
+
 	on_daily_NRR = {
 		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
+				}
+				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+			# 核心圈成员加成自检同步（兼容已有存档）
+			if = {
+				limit = { has_country_flag = NRR_inner_circle_unlocked }
+				if = {
+					limit = { NOT = { has_idea = NRR_ic_buff_leader } }
+					add_ideas = NRR_ic_buff_leader
+				}
+				if = {
+					limit = { has_country_flag = NRR_ic_MY NOT = { has_idea = NRR_ic_buff_MY } }
+					add_ideas = NRR_ic_buff_MY
+				}
+				if = {
+					limit = { has_country_flag = NRR_ic_LBK NOT = { has_idea = NRR_ic_buff_LBK } }
+					add_ideas = NRR_ic_buff_LBK
+				}
+				if = {
+					limit = { has_country_flag = NRR_ic_chitong NOT = { has_idea = NRR_ic_buff_chitong } }
+					add_ideas = NRR_ic_buff_chitong
+				}
+			}
 			if = {
 				limit = {
 					has_global_flag = NRR_indian_ocean_pact_formed

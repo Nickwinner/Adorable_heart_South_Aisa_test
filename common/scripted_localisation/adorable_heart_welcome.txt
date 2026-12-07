@@ -22,6 +22,10 @@ defined_text = {
         localization_key = MFD_start_game_text
     }
     text = {
+        trigger = { tag = BLS }
+        localization_key = BLS_start_game_text
+    }
+    text = {
         trigger = { tag = YSS }
         localization_key = YSS_start_game_text
     }
@@ -898,6 +902,10 @@ defined_text = {
         localization_key = [GET_MFD_Country_History]
     }
     text = {
+        trigger = { tag = BLS }
+        localization_key = [GET_BLS_Country_History]
+    }
+    text = {
         trigger = { tag = YSS }
         localization_key = [GET_YSS_Country_History]
     }
@@ -1144,6 +1152,10 @@ defined_text = {
         localization_key = MFD_his_page_01_title
     }
     text = {
+        trigger = { tag = BLS }
+        localization_key = BLS_his_page_01_title
+    }
+    text = {
         trigger = { tag = YSS }
         localization_key = YSS_his_page_01_title
     }
@@ -1353,6 +1365,10 @@ defined_text = {
     text = {
         trigger = { tag = MFD }
         localization_key = MFD_his_page_02_title
+    }
+    text = {
+        trigger = { tag = BLS }
+        localization_key = BLS_his_page_02_title
     }
     text = {
         trigger = { tag = YSS }
@@ -1566,6 +1582,10 @@ defined_text = {
         localization_key = MFD_his_page_03_title
     }
     text = {
+        trigger = { tag = BLS }
+        localization_key = BLS_his_page_03_title
+    }
+    text = {
         trigger = { tag = YSS }
         localization_key = YSS_his_page_03_title
     }
@@ -1767,6 +1787,7 @@ defined_text = {
                 tag = MOE
                 tag = RAJ
                 tag = MFD
+                tag = BLS
             }
         }
         localization_key = NRR_Local_History_Title
@@ -1864,6 +1885,7 @@ defined_text = {
                 tag = MOE
                 tag = RAJ
                 tag = MFD
+                tag = BLS
             }
         }
         localization_key = [GET_NRR_Local_History]
@@ -1964,6 +1986,7 @@ defined_text = {
                 tag = MOE
                 tag = RAJ
                 tag = MFD
+                tag = BLS
             }
         }
         localization_key = NRR_loca_his_t_01
@@ -2061,6 +2084,7 @@ defined_text = {
                 tag = MOE
                 tag = RAJ
                 tag = MFD
+                tag = BLS
             }
         }
         localization_key = NRR_loca_his_t_02
@@ -2158,6 +2182,7 @@ defined_text = {
                 tag = MOE
                 tag = RAJ
                 tag = MFD
+                tag = BLS
             }
         }
         localization_key = NRR_loca_his_t_03
@@ -2269,6 +2294,10 @@ defined_text = {
     text = {
         trigger = { tag = MFD }
         localization_key = MFD_route_guide_desc
+    }
+    text = {
+        trigger = { tag = BLS }
+        localization_key = BLS_route_guide_desc
     }
 	text = {
 		trigger = {

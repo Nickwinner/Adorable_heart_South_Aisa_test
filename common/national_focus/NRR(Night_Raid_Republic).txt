@@ -2091,6 +2091,10 @@ focus_tree={
 			    id=NRR.event.50
 		    }
 			set_country_flag = NRR_inner_circle_unlocked
+			custom_effect_tooltip = NRR_ic_leader_effect_tt
+			hidden_effect = {
+				add_ideas = NRR_ic_buff_leader
+			}
 		}
 	}
 	focus={
@@ -2114,6 +2118,10 @@ focus_tree={
 			    id=NRR.event.51
 		    }
 			set_country_flag = NRR_ic_MY
+			custom_effect_tooltip = NRR_ic_MY_effect_tt
+			hidden_effect = {
+				add_ideas = NRR_ic_buff_MY
+			}
 		}
 	}
 	focus={
@@ -2137,6 +2145,10 @@ focus_tree={
 			    id=NRR.event.52
 		    }
 			set_country_flag = NRR_ic_chitong
+			custom_effect_tooltip = NRR_ic_chitong_effect_tt
+			hidden_effect = {
+				add_ideas = NRR_ic_buff_chitong
+			}
 		}
 	}
 	focus={
@@ -5006,7 +5018,7 @@ focus_tree={
 		x=11
 		y=6
 		prerequisite={focus=NRR_pyrrhic_victory}
-		cost=10
+		cost=1
 		ai_will_do={
 			factor=1
 		}
@@ -5092,7 +5104,7 @@ focus_tree={
 		y=10
 		prerequisite={focus=NRR_safe_return}
 		prerequisite={focus=NRR_victorious_but_defeated}
-		cost=12
+		cost=1
 		ai_will_do={
 			factor=1
 		}

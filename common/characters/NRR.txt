@@ -238,6 +238,24 @@ characters = {
 			}
 		}
 	}
+	NRR_TZM_2 = {
+		name = "塔兹米"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NRR/Tatsumi_alternate_1.dds"
+				small = "gfx/interface/ideas/NRR/idea_TZM.dds"
+			}
+		}
+		country_leader = {
+			desc = NRR_TZM_2_desc_leader
+			ideology = warm_syndicalism_group
+			traits = {
+				NRR_calm_person
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
 	NRR_XE = {
 		name = "希儿"
 		portraits = {
