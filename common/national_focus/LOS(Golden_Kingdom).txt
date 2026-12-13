@@ -1,417 +1,2134 @@
-focus_tree={
+focus_tree = {
 	id = LOS_focus_tree
-	country={
-		factor=0
-		modifier={
-			add=10
-			tag=LOS
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = LOS
 		}
 	}
-	default=no
-	focus={
-		id=LOS_one_day
-		icon= GFX_focus_PHI_open_borders
-		x=1
-		y=0
-		cost=1
-		ai_will_do={
-			factor=1
+	default = no
+	continuous_focus_position = { x = 3400 y = 1600 }
+
+	# =========================================================================
+	#  第一阶段：迷宫出海 & 吞 BLS 后、打 MFD 前（22 国策）
+	#  进入二阶段（LOS_phase2_started）后自动隐藏一阶段全部国策（沿 prerequisite 继承）
+	# =========================================================================
+	focus = {
+		id = LOS_one_day
+		icon = GFX_focus_LOS_one_day
+		x = 1
+		y = 0
+		cost = 1
+		allow_branch = {
+			NOT = { has_country_flag = LOS_phase2_started }
 		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-			
-		}
-	}
-	focus={
-		id=LOS_the_king_is_thinking
-		icon=GFX_focus_RAJ_the_legacy_of_babur
-		x=1
-		y=1
-		prerequisite={focus=LOS_one_day}
-		cost=1
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
 		}
 	}
-	focus={
-		id=LOS_new_food
-		icon= GFX_focus_RAJ_specialized_dietery_requirements
-		x=1
-		y=2
-		prerequisite={focus=LOS_the_king_is_thinking}
-		cost=1
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_he_ask_the_witch
-		icon= GFX_goal_generic_national_unity
-		x=1
-		y=3
-		prerequisite={focus=LOS_new_food}
-		cost=1
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_the_king_is_thinking
+		icon = GFX_focus_LOS_the_king_is_thinking
+		x = 1
+		y = 1
+		prerequisite = { focus = LOS_one_day }
+		cost = 1
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
 		}
 	}
-	focus={
-		id=LOS_sure_We_can
-		icon= GFX_focus_generic_supply_line
-		x=0
-		y=4
-		prerequisite={focus=LOS_he_ask_the_witch}
-		mutually_exclusive={focus=LOS_nonono }
-		cost=2
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_nonono
-		icon= GFX_focus_generic_turning_a_blind_eye
-		x=2
-		y=4
-		prerequisite={focus=LOS_he_ask_the_witch}
-		mutually_exclusive={focus=LOS_sure_We_can }
-		cost=2
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_new_food
+		icon = GFX_focus_LOS_new_food
+		x = 1
+		y = 2
+		prerequisite = { focus = LOS_the_king_is_thinking }
+		cost = 1
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = LOS }
+			add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = LOS }
 		}
 	}
-	focus={
-		id=LOS_start
-		icon= GFX_focus_BEL_legacy_of_the_great_war
-		x=1
-		y=5
-		prerequisite={focus=LOS_sure_We_can focus=LOS_nonono }
-		cost=4
-		ai_will_do={
-			factor=1
+
+	focus = {
+		id = LOS_he_ask_the_witch
+		icon = GFX_focus_LOS_he_ask_the_witch
+		x = 1
+		y = 3
+		prerequisite = { focus = LOS_new_food }
+		cost = 1
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_political_power = 20
+			add_tech_bonus = {
+				name = LOS_he_ask_the_witch
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
 		}
-		available_if_capitulated=yes
-		search_filters={
+	}
+
+	focus = {
+		id = LOS_sure_We_can
+		icon = GFX_focus_LOS_sure_We_can
+		x = 0
+		y = 4
+		prerequisite = { focus = LOS_he_ask_the_witch }
+		mutually_exclusive = { focus = LOS_nonono }
+		cost = 2
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = { idea = LOS_prologue_feast_buff days = 180 }
 		}
-		completion_reward={
-			declare_war_on = { 
-				target = BLS 
-				type = annex_everything
-			 }
-			
+	}
+
+	focus = {
+		id = LOS_nonono
+		icon = GFX_focus_LOS_nonono
+		x = 2
+		y = 4
+		prerequisite = { focus = LOS_he_ask_the_witch }
+		mutually_exclusive = { focus = LOS_sure_We_can }
+		cost = 2
+		ai_will_do = { factor = 5 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = LOS_start
+		icon = GFX_focus_LOS_start
+		x = 1
+		y = 5
+		prerequisite = { focus = LOS_sure_We_can focus = LOS_nonono }
+		cost = 4
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = {
+				limit = { country_exists = BLS }
+				declare_war_on = { target = BLS type = annex_everything }
+			}
 			hidden_effect = {
-				every_country = {
-					limit = { is_ai = no }
-					news_event = { id = LOS_news.001 days = 1 }
+				if = {
+					limit = { NOT = { has_global_flag = LOS_start_war } }
+					set_global_flag = LOS_start_war
+					every_country = {
+						limit = { is_ai = no }
+						news_event = { id = LOS_news.001 days = 1 }
+					}
 				}
 			}
-    }
+		}
+	}
 
-	}
-	focus={
-		id=LOS_training
-		icon= GFX_focus_CHI_meritocratic_principles
-		x=6
-		y=0
-		cost=10
-		ai_will_do={
-			factor=1
+	focus = {
+		id = LOS_training
+		icon = GFX_focus_LOS_training
+		x = 6
+		y = 0
+		cost = 2
+		allow_branch = {
+			NOT = { has_country_flag = LOS_phase2_started }
 		}
-		available = {
-			NOT = { country_exists = BLS }
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_pacify
-		icon=GFX_focus_BRA_support_sugar_barons
-		x=8
-		y=0
-		cost=10
-		available = {
-			NOT = { country_exists = BLS }
-		}
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+		ai_will_do = { factor = 10 }
+		available = { NOT = { country_exists = BLS } }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 10000
+			add_tech_bonus = { name = LOS_training bonus = 0.5 uses = 1 category = infantry_weapons }
 		}
 	}
-	focus={
-		id=LOS_share_food
-		icon=GFX_focus_BRA_cafe_com_leite_politics
-		x=10
-		y=0
-		cost=10
-		available = {
-			NOT = { country_exists = BLS }
+
+	focus = {
+		id = LOS_pacify
+		icon = GFX_focus_LOS_pacify
+		x = 8
+		y = 0
+		cost = 2
+		allow_branch = {
+			NOT = { has_country_flag = LOS_phase2_started }
 		}
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_protect_people
-		icon= GFX_focus_CHL_focus_on_cattle_and_wool
-		x=12
-		y=0
-		cost=10
-		available = {
-			NOT = { 
-				country_exists = BLS 
+		available = { NOT = { country_exists = BLS } }
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.06
+			if = {
+				limit = { controls_state = 1034 1034 = { NOT = { is_core_of = LOS } } }
+				1034 = { add_compliance = 15 }
+			}
+			if = {
+				limit = { controls_state = 1291 1291 = { NOT = { is_core_of = LOS } } }
+				1291 = { add_compliance = 15 }
 			}
 		}
-		ai_will_do={
-			factor=1
+	}
+
+	focus = {
+		id = LOS_share_food
+		icon = GFX_focus_LOS_share_food
+		x = 10
+		y = 0
+		cost = 2
+		allow_branch = {
+			NOT = { has_country_flag = LOS_phase2_started }
 		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+		available = { NOT = { country_exists = BLS } }
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.04
+			add_manpower = 15000
+			set_country_flag = LOS_cul_unlock_shuuki
+			LOS_cul_sync_unlocked_ingredients = yes
+			custom_effect_tooltip = LOS_UNLOCK_SHUUKI_ING_TT
 		}
 	}
-	focus={
-		id=LOS_a_large_land
-		icon= GFX_focus_SWE_refuge_from_war
-		x=9
-		y=1
-		prerequisite={focus=LOS_training}
-		prerequisite={focus=LOS_pacify}
-		prerequisite={focus=LOS_share_food}
-		prerequisite={focus=LOS_protect_people}
-		cost=10
-		ai_will_do={
-			factor=1
+
+	focus = {
+		id = LOS_protect_people
+		icon = GFX_focus_LOS_protect_people
+		x = 12
+		y = 0
+		cost = 2
+		allow_branch = {
+			NOT = { has_country_flag = LOS_phase2_started }
 		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-			add_state_core = 424
-			add_state_core = 424
-			add_state_core = 427
-			add_state_core = 429
-			add_state_core = 868
+		available = { NOT = { country_exists = BLS } }
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 15000
+			add_ideas = LOS_aoba_scouts_idea
 		}
 	}
-	focus={
-		id=LOS_industry
-		icon=GFX_focus_CHI_found_fertiliser_plant
-		x=8
-		y=2
-		prerequisite={focus=LOS_a_large_land}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_agriculture
-		icon= GFX_focus_PRC_rural_region_development
-		x=10
-		y=2
-		prerequisite={focus=LOS_a_large_land}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_a_large_land
+		icon = GFX_focus_LOS_a_large_land
+		x = 9
+		y = 1
+		prerequisite = { focus = LOS_training }
+		prerequisite = { focus = LOS_pacify }
+		prerequisite = { focus = LOS_share_food }
+		prerequisite = { focus = LOS_protect_people }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_state_core = 1034
+			add_state_core = 1291
+			if = {
+				limit = { owns_state = 1034 }
+				set_capital = { state = 1034 }
+			}
+			if = {
+				limit = { has_idea = LOS_stranded_in_south_asia }
+				swap_ideas = { remove_idea = LOS_stranded_in_south_asia add_idea = LOS_stranded_in_south_asia_2 }
+			}
 		}
 	}
-	focus={
-		id=LOS_ask_association
-		icon=GFX_focus_CHL_strengthen_the_central_bank
-		x=7
-		y=3
-		prerequisite={focus=LOS_industry}
-		prerequisite={focus=LOS_agriculture}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_our_man
-		icon=GFX_focus_ETH_ecole_militaire_haile_selassie_1er
-		x=9
-		y=3
-		prerequisite={focus=LOS_industry}
-		prerequisite={focus=LOS_agriculture}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_industry
+		icon = GFX_focus_LOS_industry
+		x = 8
+		y = 2
+		prerequisite = { focus = LOS_a_large_land }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			1034 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = LOS_industry bonus = 0.5 uses = 1 category = industry }
 		}
 	}
-	focus={
-		id=LOS_promote_monsteranimal
-		icon=GFX_focus_SWI_spirit_of_saint_bernard
-		x=11
-		y=3
-		prerequisite={focus=LOS_industry}
-		prerequisite={focus=LOS_agriculture}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_excessive_issuance_of_currency
-		icon= GFX_focus_CHL_silverworking
-		x=7
-		y=4
-		prerequisite={focus=LOS_ask_association}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_agriculture
+		icon = GFX_focus_LOS_agriculture
+		x = 10
+		y = 2
+		prerequisite = { focus = LOS_a_large_land }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			LOS_upgrade_autoconstruction_effect = yes
+			1291 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
-	focus={
-		id=LOS_strong_army
-		icon= GFX_focus_AUS_osterreichische_gebirgsjager
-		x=9
-		y=4
-		prerequisite={focus=LOS_our_man}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_tame_the_new_monster
-		icon= GFX_focus_RAJ_contamination_cleanup_crew
-		x=11
-		y=4
-		prerequisite={focus=LOS_promote_monsteranimal}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_ask_association
+		icon = GFX_focus_LOS_ask_association
+		x = 7
+		y = 3
+		prerequisite = { focus = LOS_industry }
+		prerequisite = { focus = LOS_agriculture }
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			1034 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = LOS_ask_association bonus = 0.5 uses = 1 category = industry }
 		}
 	}
-	focus={
-		id=LOS_broaden_the_road
-		icon= GFX_focus_generic_currency_reforms
-		x=8
-		y=5
-		prerequisite={focus=LOS_excessive_issuance_of_currency}
-		prerequisite={focus=LOS_strong_army}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
-		}
-	}
-	focus={
-		id=LOS_fill_the_belly
-		icon= GFX_focus_RAJ_tea_exports
-		x=10
-		y=5
-		prerequisite={focus=LOS_strong_army}
-		prerequisite={focus=LOS_tame_the_new_monster}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_our_man
+		icon = GFX_focus_LOS_our_man
+		x = 9
+		y = 3
+		prerequisite = { focus = LOS_industry }
+		prerequisite = { focus = LOS_agriculture }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = LOS_our_man cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = LOS }
+			add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = LOS }
 		}
 	}
-	focus={
-		id=LOS_yummy
-		icon= GFX_focus_RAJ_specialized_dietery_requirements
-		x=9
-		y=6
-		prerequisite={focus=LOS_broaden_the_road}
-		prerequisite={focus=LOS_fill_the_belly}
-		cost=10
-		ai_will_do={
-			factor=1
-		}
-		available_if_capitulated=yes
-		search_filters={
-		}
-		completion_reward={
+
+	focus = {
+		id = LOS_promote_monsteranimal
+		icon = GFX_focus_LOS_promote_monsteranimal
+		x = 11
+		y = 3
+		prerequisite = { focus = LOS_industry }
+		prerequisite = { focus = LOS_agriculture }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			LOS_upgrade_autoconstruction_effect = yes
+			1034 = { add_extra_state_shared_building_slots = 1 }
+			1291 = { add_extra_state_shared_building_slots = 1 }
 		}
 	}
+
+	focus = {
+		id = LOS_excessive_issuance_of_currency
+		icon = GFX_focus_LOS_excessive_issuance_of_currency
+		x = 7
+		y = 4
+		prerequisite = { focus = LOS_ask_association }
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = -0.05
+			add_timed_idea = { idea = LOS_food_voucher_boom_idea days = 180 }
+			1034 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			1291 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = LOS_strong_army
+		icon = GFX_focus_LOS_strong_army
+		x = 9
+		y = 4
+		prerequisite = { focus = LOS_our_man }
+		cost = 4
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			LOS_upgrade_cookbook_effect = yes
+			add_manpower = 20000
+			add_tech_bonus = { name = LOS_strong_army bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = LOS_tame_the_new_monster
+		icon = GFX_focus_LOS_tame_the_new_monster
+		x = 11
+		y = 4
+		prerequisite = { focus = LOS_promote_monsteranimal }
+		cost = 4
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			LOS_upgrade_mana_effect = yes
+			1291 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = LOS_broaden_the_road
+		icon = GFX_focus_LOS_broaden_the_road
+		x = 8
+		y = 5
+		prerequisite = { focus = LOS_excessive_issuance_of_currency }
+		prerequisite = { focus = LOS_strong_army }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			867 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1034 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1291 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = { type = train_equipment amount = 15 producer = LOS }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 150 producer = LOS }
+		}
+	}
+
+	focus = {
+		id = LOS_fill_the_belly
+		icon = GFX_focus_LOS_fill_the_belly
+		x = 10
+		y = 5
+		prerequisite = { focus = LOS_strong_army }
+		prerequisite = { focus = LOS_tame_the_new_monster }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			remove_ideas = LOS_stranded_in_south_asia
+			remove_ideas = LOS_stranded_in_south_asia_2
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = LOS }
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = LOS }
+		}
+	}
+
+	focus = {
+		id = LOS_have_a_rest
+		icon = GFX_focus_LOS_have_a_rest
+		x = 8
+		y = 6
+		prerequisite = { focus = LOS_broaden_the_road }
+		prerequisite = { focus = LOS_fill_the_belly }
+		mutually_exclusive = { focus = LOS_thereiswill_thereisaway }
+		cost = 3
+		available = { is_ai = yes }
+		ai_will_do = { factor = 100 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = LOS_thereiswill_thereisaway
+		icon = GFX_focus_LOS_thereiswill_thereisaway
+		x = 10
+		y = 6
+		prerequisite = { focus = LOS_fill_the_belly }
+		prerequisite = { focus = LOS_broaden_the_road }
+		mutually_exclusive = { focus = LOS_have_a_rest }
+		cost = 3
+		available = { is_ai = no }
+		ai_will_do = { factor = 0 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			1034 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_timed_idea = { idea = LOS_mfd_intel_buff days = 180 }
+			set_country_flag = LOS_ready_for_mfd_arc
+			set_country_flag = LOS_phase2_started
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = LOS_READY_FOR_MFD_ARC_TT
+		}
+	}
+
+	# =========================================================================
+	#  第二阶段 A：魔防队战争与南方建国起手（x = 5..9, y = 0..6）
+	# =========================================================================
+	focus = {
+		id = LOS_waralert
+		icon = GFX_focus_BEL_legacy_of_the_great_war
+		x = 7
+		y = 0
+		cost = 1
+		allow_branch = {
+			has_country_flag = LOS_phase2_started
+		}
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.10
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = LOS_ready_for_order
+		icon = GFX_focus_AUS_osterreichische_gebirgsjager
+		x = 7
+		y = 1
+		prerequisite = { focus = LOS_waralert }
+		cost = 1
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = LOS }
+		}
+	}
+
+	focus = {
+		id = LOS_lets_go
+		icon = GFX_focus_CHI_meritocratic_principles
+		x = 7
+		y = 2
+		prerequisite = { focus = LOS_ready_for_order }
+		cost = 1
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			1034 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			if = {
+				limit = {
+					country_exists = MFD
+					NOT = { has_war_with = MFD }
+				}
+				MFD = {
+					declare_war_on = { target = LOS type = annex_everything }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = LOS_PropagandaAgainsttheEnemy
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 3
+		prerequisite = { focus = LOS_lets_go }
+		cost = 2
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_PROPAGANDA }
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = { idea = LOS_mfd_breakthrough_buff days = 180 }
+		}
+	}
+
+	focus = {
+		id = LOS_EmergencySnack
+		icon = GFX_focus_RAJ_tea_exports
+		x = 7
+		y = 3
+		prerequisite = { focus = LOS_lets_go }
+		cost = 2
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = LOS }
+			add_timed_idea = { idea = LOS_emergency_snack_buff days = 180 }
+		}
+	}
+
+	focus = {
+		id = LOS_Helpfromlocals
+		icon = GFX_focus_CHL_focus_on_cattle_and_wool
+		x = 9
+		y = 3
+		prerequisite = { focus = LOS_lets_go }
+		cost = 2
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 25000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = LOS }
+		}
+	}
+
+	focus = {
+		id = LOS_victory_against_MFD
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 7
+		y = 4
+		prerequisite = { focus = LOS_EmergencySnack }
+		available = {
+			NOT = { country_exists = MFD }
+		}
+		cost = 3
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = LOS_royal_court_unlocked
+			set_country_flag = LOS_cul_unlock_peach
+			LOS_cul_sync_unlocked_ingredients = yes
+			custom_effect_tooltip = LOS_ROYAL_COURT_UNLOCKED_TT
+			custom_effect_tooltip = LOS_UNLOCK_PEACH_ING_TT
+		}
+	}
+
+	focus = {
+		id = LOS_howtodealwith_MFDcharacters
+		icon = GFX_focus_BRA_support_sugar_barons
+		x = 6
+		y = 5
+		prerequisite = { focus = LOS_victory_against_MFD }
+		cost = 3
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL_CHARACTER }
+		completion_reward = {
+			add_political_power = 50
+			country_event = { id = LOS.event.24 }
+		}
+	}
+
+	focus = {
+		id = LOS_what_a_largelarge_land
+		icon = GFX_focus_PRC_rural_region_development
+		x = 8
+		y = 5
+		prerequisite = { focus = LOS_victory_against_MFD }
+		cost = 3
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = MFD
+					NOT = { is_core_of = LOS }
+				}
+				add_core_of = LOS
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = LOS_a_new_country
+		icon = GFX_focus_RAJ_the_legacy_of_babur
+		x = 7
+		y = 6
+		prerequisite = { focus = LOS_howtodealwith_MFDcharacters }
+		prerequisite = { focus = LOS_what_a_largelarge_land }
+		cost = 4
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 100
+		}
+	}
+
+	# =========================================================================
+	#  第二阶段 B：四大立国支柱（16 组左温和/右疯狂 莱欧斯王庭博弈，y = 7..13）
+	# =========================================================================
+
+	# --- 支柱 1：魔法线（x = 0..2） ---
+	focus = {
+		id = LOS_the_magic
+		icon = GFX_focus_RAJ_contamination_cleanup_crew
+		x = 1
+		y = 7
+		prerequisite = { focus = LOS_a_new_country }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = LOS_the_magic bonus = 0.5 uses = 1 category = electronics }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = LOS_magic_reg_academy
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 8
+		prerequisite = { focus = LOS_the_magic }
+		mutually_exclusive = { focus = LOS_magic_mad_ancient }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_stability = 0.05
+			add_tech_bonus = { name = LOS_magic_reg_academy bonus = 0.5 uses = 1 category = electronics }
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_mad_ancient
+		icon = GFX_focus_RAJ_contamination_cleanup_crew
+		x = 2
+		y = 8
+		prerequisite = { focus = LOS_the_magic }
+		mutually_exclusive = { focus = LOS_magic_reg_academy }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = LOS_magic_ancient_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_reg_peach_lab
+		icon = GFX_focus_CHI_found_fertiliser_plant
+		x = 0
+		y = 9
+		prerequisite = { focus = LOS_magic_reg_academy focus = LOS_magic_mad_ancient }
+		mutually_exclusive = { focus = LOS_magic_mad_male_peach }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = LOS_magic_reg_peach_lab bonus = 0.5 uses = 1 category = industry }
+			LOS_add_food_point_1 = yes
+			LOS_decrease_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_mad_male_peach
+		icon = GFX_focus_RAJ_specialized_dietery_requirements
+		x = 2
+		y = 9
+		prerequisite = { focus = LOS_magic_reg_academy focus = LOS_magic_mad_ancient }
+		mutually_exclusive = { focus = LOS_magic_reg_peach_lab }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = LOS_magic_peach_mad_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_reg_spirit_grid
+		icon = GFX_focus_generic_currency_reforms
+		x = 0
+		y = 10
+		prerequisite = { focus = LOS_magic_reg_peach_lab focus = LOS_magic_mad_male_peach }
+		mutually_exclusive = { focus = LOS_magic_mad_overclock }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_mad_overclock
+		icon = GFX_focus_CHL_silverworking
+		x = 2
+		y = 10
+		prerequisite = { focus = LOS_magic_reg_peach_lab focus = LOS_magic_mad_male_peach }
+		mutually_exclusive = { focus = LOS_magic_reg_spirit_grid }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			add_tech_bonus = { name = LOS_magic_mad_overclock bonus = 0.75 uses = 1 category = electronics }
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_reg_heal_corps
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 0
+		y = 11
+		prerequisite = { focus = LOS_magic_reg_spirit_grid focus = LOS_magic_mad_overclock }
+		mutually_exclusive = { focus = LOS_magic_mad_chimera_echo }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = LOS_magic_heal_corps_idea
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_mad_chimera_echo
+		icon = GFX_focus_BEL_legacy_of_the_great_war
+		x = 2
+		y = 11
+		prerequisite = { focus = LOS_magic_reg_spirit_grid focus = LOS_magic_mad_overclock }
+		mutually_exclusive = { focus = LOS_magic_reg_heal_corps }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = LOS_magic_chimera_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_magic_capstone
+		icon = GFX_focus_RAJ_the_legacy_of_babur
+		x = 1
+		y = 12
+		prerequisite = { focus = LOS_magic_reg_heal_corps focus = LOS_magic_mad_chimera_echo }
+		cost = 4
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			LOS_upgrade_mana_effect = yes
+			add_tech_bonus = { name = LOS_magic_capstone bonus = 0.5 uses = 2 category = electronics }
+		}
+	}
+
+	# --- 支柱 2：食物线（x = 4..6） ---
+	focus = {
+		id = LOS_the_food
+		icon = GFX_focus_RAJ_specialized_dietery_requirements
+		x = 5
+		y = 7
+		prerequisite = { focus = LOS_a_new_country }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_reg_grain
+		icon = GFX_focus_PRC_rural_region_development
+		x = 4
+		y = 8
+		prerequisite = { focus = LOS_the_food }
+		mutually_exclusive = { focus = LOS_food_mad_shuuki_farm }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_mad_shuuki_farm
+		icon = GFX_focus_SWI_spirit_of_saint_bernard
+		x = 6
+		y = 8
+		prerequisite = { focus = LOS_the_food }
+		mutually_exclusive = { focus = LOS_food_reg_grain }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			add_manpower = 30000
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_reg_hygiene
+		icon = GFX_focus_BRA_support_sugar_barons
+		x = 4
+		y = 9
+		prerequisite = { focus = LOS_food_reg_grain focus = LOS_food_mad_shuuki_farm }
+		mutually_exclusive = { focus = LOS_food_mad_everything_edible }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.06
+			LOS_add_food_point_1 = yes
+			LOS_decrease_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_mad_everything_edible
+		icon = GFX_focus_generic_supply_line
+		x = 6
+		y = 9
+		prerequisite = { focus = LOS_food_reg_grain focus = LOS_food_mad_shuuki_farm }
+		mutually_exclusive = { focus = LOS_food_reg_hygiene }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = LOS_food_edible_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_reg_canteen
+		icon = GFX_focus_BRA_cafe_com_leite_politics
+		x = 4
+		y = 10
+		prerequisite = { focus = LOS_food_reg_hygiene focus = LOS_food_mad_everything_edible }
+		mutually_exclusive = { focus = LOS_food_mad_royal_tasting }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 40
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_mad_royal_tasting
+		icon = GFX_focus_RAJ_tea_exports
+		x = 6
+		y = 10
+		prerequisite = { focus = LOS_food_reg_hygiene focus = LOS_food_mad_everything_edible }
+		mutually_exclusive = { focus = LOS_food_reg_canteen }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = LOS_food_tasting_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_reg_ration
+		icon = GFX_focus_generic_supply_line
+		x = 4
+		y = 11
+		prerequisite = { focus = LOS_food_reg_canteen focus = LOS_food_mad_royal_tasting }
+		mutually_exclusive = { focus = LOS_food_mad_field_hunt }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = LOS }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = LOS }
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_mad_field_hunt
+		icon = GFX_focus_AUS_osterreichische_gebirgsjager
+		x = 6
+		y = 11
+		prerequisite = { focus = LOS_food_reg_canteen focus = LOS_food_mad_royal_tasting }
+		mutually_exclusive = { focus = LOS_food_reg_ration }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			LOS_upgrade_cookbook_effect = yes
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_food_capstone
+		icon = GFX_focus_RAJ_specialized_dietery_requirements
+		x = 5
+		y = 12
+		prerequisite = { focus = LOS_food_reg_ration focus = LOS_food_mad_field_hunt }
+		cost = 4
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			LOS_upgrade_autoconstruction_effect = yes
+			LOS_add_food_point_2 = yes
+		}
+	}
+
+	# --- 支柱 3：钢铁线（x = 8..10） ---
+	focus = {
+		id = LOS_the_iron
+		icon = GFX_focus_CHI_found_fertiliser_plant
+		x = 9
+		y = 7
+		prerequisite = { focus = LOS_a_new_country }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			425 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = LOS_iron_reg_steel
+		icon = GFX_focus_generic_currency_reforms
+		x = 8
+		y = 8
+		prerequisite = { focus = LOS_the_iron }
+		mutually_exclusive = { focus = LOS_iron_mad_golem_mine }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_resource = { type = steel amount = 24 state = 425 }
+			add_resource = { type = chromium amount = 12 state = 425 }
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_mad_golem_mine
+		icon = GFX_focus_CHL_silverworking
+		x = 10
+		y = 8
+		prerequisite = { focus = LOS_the_iron }
+		mutually_exclusive = { focus = LOS_iron_reg_steel }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_resource = { type = steel amount = 32 state = 425 }
+			add_resource = { type = aluminium amount = 16 state = 425 }
+			add_resource = { type = tungsten amount = 16 state = 1034 }
+			add_ideas = LOS_iron_golem_mine_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_reg_labor
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 9
+		prerequisite = { focus = LOS_iron_reg_steel focus = LOS_iron_mad_golem_mine }
+		mutually_exclusive = { focus = LOS_iron_mad_pot_armor }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			add_tech_bonus = { name = LOS_iron_reg_labor bonus = 0.5 uses = 1 category = industry }
+			LOS_add_food_point_1 = yes
+			LOS_decrease_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_mad_pot_armor
+		icon = GFX_focus_BEL_legacy_of_the_great_war
+		x = 10
+		y = 9
+		prerequisite = { focus = LOS_iron_reg_steel focus = LOS_iron_mad_golem_mine }
+		mutually_exclusive = { focus = LOS_iron_reg_labor }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			425 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_reg_rail
+		icon = GFX_focus_PRC_rural_region_development
+		x = 8
+		y = 10
+		prerequisite = { focus = LOS_iron_reg_labor focus = LOS_iron_mad_pot_armor }
+		mutually_exclusive = { focus = LOS_iron_mad_dungeon_bunker }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_mad_dungeon_bunker
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 10
+		y = 10
+		prerequisite = { focus = LOS_iron_reg_labor focus = LOS_iron_mad_pot_armor }
+		mutually_exclusive = { focus = LOS_iron_reg_rail }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = LOS_iron_dungeon_bunker_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_reg_arsenal
+		icon = GFX_focus_CHI_meritocratic_principles
+		x = 8
+		y = 11
+		prerequisite = { focus = LOS_iron_reg_rail focus = LOS_iron_mad_dungeon_bunker }
+		mutually_exclusive = { focus = LOS_iron_mad_monster_mech }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_mad_monster_mech
+		icon = GFX_focus_AUS_osterreichische_gebirgsjager
+		x = 10
+		y = 11
+		prerequisite = { focus = LOS_iron_reg_rail focus = LOS_iron_mad_dungeon_bunker }
+		mutually_exclusive = { focus = LOS_iron_reg_arsenal }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+			}
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_iron_capstone
+		icon = GFX_focus_CHI_found_fertiliser_plant
+		x = 9
+		y = 12
+		prerequisite = { focus = LOS_iron_reg_arsenal focus = LOS_iron_mad_monster_mech }
+		cost = 4
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = LOS_iron_capstone bonus = 0.5 uses = 2 category = industry }
+		}
+	}
+
+	# --- 支柱 4：商贸线（x = 12..14） ---
+	focus = {
+		id = LOS_the_trade
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 13
+		y = 7
+		prerequisite = { focus = LOS_a_new_country }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			add_political_power = 60
+			add_equipment_to_stockpile = { type = convoy amount = 50 producer = LOS }
+		}
+	}
+
+	focus = {
+		id = LOS_trade_reg_budget
+		icon = GFX_focus_generic_turning_a_blind_eye
+		x = 12
+		y = 8
+		prerequisite = { focus = LOS_the_trade }
+		mutually_exclusive = { focus = LOS_trade_mad_feast_diplomacy }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 50
+			LOS_add_food_point_1 = yes
+			LOS_decrease_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_mad_feast_diplomacy
+		icon = GFX_focus_BRA_cafe_com_leite_politics
+		x = 14
+		y = 8
+		prerequisite = { focus = LOS_the_trade }
+		mutually_exclusive = { focus = LOS_trade_reg_budget }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_ideas = LOS_banquet_court_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_reg_guild_bank
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 12
+		y = 9
+		prerequisite = { focus = LOS_trade_reg_budget focus = LOS_trade_mad_feast_diplomacy }
+		mutually_exclusive = { focus = LOS_trade_mad_food_bond }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_mad_food_bond
+		icon = GFX_focus_CHL_silverworking
+		x = 14
+		y = 9
+		prerequisite = { focus = LOS_trade_reg_budget focus = LOS_trade_mad_feast_diplomacy }
+		mutually_exclusive = { focus = LOS_trade_reg_guild_bank }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = LOS }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_timed_idea = { idea = LOS_food_voucher_boom_idea days = 365 }
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_reg_port
+		icon = GFX_focus_PHI_open_borders
+		x = 12
+		y = 10
+		prerequisite = { focus = LOS_trade_reg_guild_bank focus = LOS_trade_mad_food_bond }
+		mutually_exclusive = { focus = LOS_trade_mad_spice_monopoly }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			1034 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 40 producer = LOS }
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_mad_spice_monopoly
+		icon = GFX_focus_RAJ_tea_exports
+		x = 14
+		y = 10
+		prerequisite = { focus = LOS_trade_reg_guild_bank focus = LOS_trade_mad_food_bond }
+		mutually_exclusive = { focus = LOS_trade_reg_port }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			add_ideas = LOS_trade_spice_idea
+			1034 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_reg_civil_service
+		icon = GFX_focus_BRA_support_sugar_barons
+		x = 12
+		y = 11
+		prerequisite = { focus = LOS_trade_reg_port focus = LOS_trade_mad_spice_monopoly }
+		mutually_exclusive = { focus = LOS_trade_mad_adventurer_visa }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			LOS_add_food_point_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_mad_adventurer_visa
+		icon = GFX_focus_PHI_open_borders
+		x = 14
+		y = 11
+		prerequisite = { focus = LOS_trade_reg_port focus = LOS_trade_mad_spice_monopoly }
+		mutually_exclusive = { focus = LOS_trade_reg_civil_service }
+		cost = 3
+		ai_will_do = { factor = 6 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = LOS_trade_visa_idea
+			LOS_add_food_point_2 = yes
+			LOS_increase_kabru_worry_1 = yes
+		}
+	}
+
+	focus = {
+		id = LOS_trade_capstone
+		icon = GFX_focus_generic_currency_reforms
+		x = 13
+		y = 12
+		prerequisite = { focus = LOS_trade_reg_civil_service focus = LOS_trade_mad_adventurer_visa }
+		cost = 4
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			1034 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	# --- 四柱总收束 ---
+	focus = {
+		id = LOS_golden_kingdom
+		icon = GFX_focus_RAJ_the_legacy_of_babur
+		x = 7
+		y = 13
+		prerequisite = { focus = LOS_magic_capstone }
+		prerequisite = { focus = LOS_food_capstone }
+		prerequisite = { focus = LOS_iron_capstone }
+		prerequisite = { focus = LOS_trade_capstone }
+		cost = 4
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 150
+			add_ideas = LOS_golden_kingdom_idea
+		}
+	}
+
+	# =========================================================================
+	#  第二阶段 C：第五支柱 · 多种族军事改革线（联动 6 大 MIO，x = 16..20, y = 7..12）
+	# =========================================================================
+	focus = {
+		id = LOS_the_race
+		icon = GFX_focus_ETH_ecole_militaire_haile_selassie_1er
+		x = 18
+		y = 7
+		prerequisite = { focus = LOS_a_new_country }
+		cost = 3
+		ai_will_do = { factor = 18 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = { name = LOS_the_race cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	# 左列（x=16）：矮人步兵 -> 长身人炮兵 -> 地灵-半兽人装甲
+	focus = {
+		id = LOS_race_dwarf_infantry
+		icon = GFX_focus_CHI_meritocratic_principles
+		x = 16
+		y = 8
+		prerequisite = { focus = LOS_the_race }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = LOS_race_dwarf_infantry bonus = 0.5 uses = 2 category = infantry_weapons }
+			mio:LOS_Dwarf_Forge_Arsenal = { add_mio_funds = 1000 }
+		}
+	}
+
+	focus = {
+		id = LOS_race_tallman_artillery
+		icon = GFX_focus_BEL_legacy_of_the_great_war
+		x = 16
+		y = 9
+		prerequisite = { focus = LOS_race_dwarf_infantry }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = LOS_race_tallman_art_idea
+			add_tech_bonus = { name = LOS_race_tallman_artillery bonus = 0.5 uses = 2 category = artillery }
+			mio:LOS_Alchemical_Ordnance_Foundry = { add_mio_funds = 1000 }
+		}
+	}
+
+	focus = {
+		id = LOS_race_gnome_orc_armor
+		icon = GFX_focus_AUS_osterreichische_gebirgsjager
+		x = 16
+		y = 10
+		prerequisite = { focus = LOS_race_tallman_artillery }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = LOS_race_gnome_armor_idea
+			add_tech_bonus = { name = LOS_race_gnome_orc_armor bonus = 0.5 uses = 2 category = armor }
+			mio:LOS_Mithril_Foundry_Tank_Works = { add_mio_funds = 1000 }
+		}
+	}
+
+	# 中列（x=18）：精灵空军 -> 东方渡海海军 -> 苍穹与碧海立体投送
+	focus = {
+		id = LOS_race_elf_airforce
+		icon = GFX_focus_PHI_open_borders
+		x = 18
+		y = 8
+		prerequisite = { focus = LOS_the_race }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 35
+			add_ideas = LOS_race_elf_air_idea
+			add_tech_bonus = { name = LOS_race_elf_airforce bonus = 0.5 uses = 2 category = air_equipment }
+			mio:LOS_Golden_Wing_Aircraft_Bureau = { add_mio_funds = 1000 }
+		}
+	}
+
+	focus = {
+		id = LOS_race_eastern_navy
+		icon = GFX_focus_generic_supply_line
+		x = 18
+		y = 9
+		prerequisite = { focus = LOS_race_elf_airforce }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 40
+			1034 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			add_tech_bonus = { name = LOS_race_eastern_navy bonus = 0.5 uses = 2 category = naval_equipment }
+			mio:LOS_Golden_Harbor_Shipyard = { add_mio_funds = 1000 }
+		}
+	}
+
+	focus = {
+		id = LOS_race_air_sea_projection
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 18
+		y = 10
+		prerequisite = { focus = LOS_race_eastern_navy }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_ideas = LOS_race_projection_idea
+			add_equipment_to_stockpile = { type = convoy amount = 80 producer = LOS }
+		}
+	}
+
+	# 右列（x=20）：半身人机械化 -> 异变者与暗夜猫忍特战 -> 冒险团总参谋部
+	focus = {
+		id = LOS_race_halfling_motor
+		icon = GFX_focus_generic_currency_reforms
+		x = 20
+		y = 8
+		prerequisite = { focus = LOS_the_race }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = LOS_race_halfling_motor_idea
+			add_tech_bonus = { name = LOS_race_halfling_motor bonus = 0.5 uses = 2 category = motorized_equipment }
+			mio:LOS_Dwarf_Expedition_Motor_Works = { add_mio_funds = 1000 }
+		}
+	}
+
+	focus = {
+		id = LOS_race_aoba_specops
+		icon = GFX_focus_CHL_focus_on_cattle_and_wool
+		x = 20
+		y = 9
+		prerequisite = { focus = LOS_race_halfling_motor }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = LOS_race_aoba_specops_idea
+			add_tech_bonus = { name = LOS_race_aoba_specops bonus = 0.5 uses = 2 category = mountaineers_tech }
+		}
+	}
+
+	focus = {
+		id = LOS_race_adventurer_staff
+		icon = GFX_focus_ETH_ecole_militaire_haile_selassie_1er
+		x = 20
+		y = 10
+		prerequisite = { focus = LOS_race_aoba_specops }
+		cost = 3
+		ai_will_do = { factor = 15 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = {
+				limit = { has_idea = LOS_dongeon_ace }
+				swap_ideas = { remove_idea = LOS_dongeon_ace add_idea = LOS_dongeon_ace_regular }
+			}
+			add_doctrine_cost_reduction = { name = LOS_race_adventurer_staff cost_reduction = 0.5 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = LOS_all_races_equal
+		icon = GFX_goal_generic_national_unity
+		x = 18
+		y = 12
+		prerequisite = { focus = LOS_race_gnome_orc_armor }
+		prerequisite = { focus = LOS_race_air_sea_projection }
+		prerequisite = { focus = LOS_race_adventurer_staff }
+		cost = 4
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = LOS_race_army_joint_idea
+			army_experience = 50
+		}
+	}
+
+	# =========================================================================
+	#  第二阶段 D：右上南亚外交统一线（x = 29..31, y = 0..5）
+	# =========================================================================
+	focus = {
+		id = LOS_the_diplomacy
+		icon = GFX_focus_BRA_support_sugar_barons
+		x = 30
+		y = 0
+		cost = 3
+		allow_branch = {
+			has_country_flag = LOS_phase2_started
+		}
+		available = {
+			has_completed_focus = LOS_a_new_country
+		}
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = LOS_FoodDeclaration
+		icon = GFX_focus_RAJ_specialized_dietery_requirements
+		x = 30
+		y = 1
+		prerequisite = { focus = LOS_the_diplomacy }
+		cost = 3
+		ai_will_do = { factor = 20 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = LOS_food_alliance_faction
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = LOS_the_friend_from_north
+		icon = GFX_goal_generic_national_unity
+		x = 30
+		y = 2
+		prerequisite = { focus = LOS_FoodDeclaration }
+		cost = 3
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			# 情况 A：MOE 已吞并 NRR -> NRR 角色加入 LOS，解锁对 MOE 宣战决议
+			if = {
+				limit = {
+					NOT = { country_exists = NRR }
+					country_exists = MOE
+				}
+				LOS_transfer_nrr_characters_effect = yes
+				set_country_flag = LOS_can_attack_moe
+				custom_effect_tooltip = LOS_UNLOCK_ATTACK_MOE_DEC_TT
+			}
+			# 情况 B：NRR 已胜出 -> NRR 加入黄金国阵营
+			else_if = {
+				limit = {
+					country_exists = NRR
+					NOT = { country_exists = MOE }
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = NRR
+				}
+				else = {
+					create_faction = LOS_food_alliance_faction
+					add_to_faction = NRR
+				}
+			}
+			# 情况 C：北方内战僵持 -> 拉 NRR 进阵营 + 解锁对 MOE 宣战决议
+			else_if = {
+				limit = {
+					country_exists = NRR
+					country_exists = MOE
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = NRR
+				}
+				set_country_flag = LOS_can_attack_moe
+				custom_effect_tooltip = LOS_UNLOCK_ATTACK_MOE_DEC_TT
+			}
+		}
+	}
+
+	focus = {
+		id = LOS_join_our_party
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 30
+		y = 3
+		prerequisite = { focus = LOS_the_friend_from_north }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LOS_CONTROLS_DELHI_OR_ALLY_TT
+				439 = {
+					controller = {
+						OR = {
+							tag = LOS
+							is_in_faction_with = LOS
+						}
+					}
+				}
+			}
+			NOT = { country_exists = MOE }
+		}
+		cost = 4
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = {
+				limit = { country_exists = NRR }
+				LOS_transfer_nrr_characters_effect = yes
+				annex_country = {
+					target = NRR
+					transfer_troops = yes
+				}
+			}
+			every_owned_state = {
+				limit = {
+					OR = {
+						is_core_of = NRR
+						is_core_of = MOE
+					}
+					NOT = { is_core_of = LOS }
+				}
+				add_core_of = LOS
+			}
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = LOS_trade_and_peace
+		icon = GFX_focus_BRA_support_sugar_barons
+		x = 29
+		y = 4
+		prerequisite = { focus = LOS_join_our_party }
+		mutually_exclusive = { focus = LOS_no_ugly_map }
+		cost = 3
+		ai_will_do = { factor = 12 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = RAJ
+					NOT = { has_war_with = RAJ }
+				}
+				diplomatic_relation = {
+					country = RAJ
+					relation = non_aggression_pact
+					active = yes
+				}
+			}
+			set_country_flag = LOS_raj_peace_port_access
+			add_ideas = LOS_raj_trade_idea
+			custom_effect_tooltip = LOS_RAJ_PEACE_NAVY_MIO_TT
+		}
+	}
+
+	focus = {
+		id = LOS_no_ugly_map
+		icon = GFX_focus_BEL_legacy_of_the_great_war
+		x = 31
+		y = 4
+		prerequisite = { focus = LOS_join_our_party }
+		mutually_exclusive = { focus = LOS_trade_and_peace }
+		available = {
+			country_exists = RAJ
+		}
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			declare_war_on = { target = RAJ type = annex_everything }
+		}
+	}
+
+	focus = {
+		id = LOS_out_of_southasia
+		icon = GFX_focus_PHI_open_borders
+		x = 30
+		y = 5
+		prerequisite = { focus = LOS_trade_and_peace focus = LOS_no_ugly_map }
+		cost = 4
+		ai_will_do = { factor = 25 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_equipment_to_stockpile = { type = convoy amount = 100 producer = LOS }
+			if = {
+				limit = { NOT = { country_exists = RAJ } }
+				every_owned_state = {
+					limit = {
+						is_core_of = RAJ
+						NOT = { is_core_of = LOS }
+					}
+					add_core_of = LOS
+				}
+			}
+		}
+	}
+
+	# =========================================================================
+	#  第三阶段：科尼斯堡急信 · 万里归乡讨伐魔导国（x = 29..31, y = 7..17）
+	#  大战后收到急信时在二阶段右侧亮出，不隐藏二阶段
+	# =========================================================================
+	focus = {
+		id = LOS_UrgentLetter
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 30
+		y = 7
+		cost = 1
+		allow_branch = {
+			has_country_flag = LOS_phase3_urgent_letter
+		}
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.15
+		}
+	}
+
+	focus = {
+		id = LOS_ourhome
+		icon = GFX_focus_RAJ_the_legacy_of_babur
+		x = 30
+		y = 8
+		prerequisite = { focus = LOS_UrgentLetter }
+		cost = 1
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = LOS_we_havetosave_them
+		icon = GFX_focus_AUS_osterreichische_gebirgsjager
+		x = 30
+		y = 9
+		prerequisite = { focus = LOS_ourhome }
+		cost = 2
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 50000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = LOS }
+			add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = LOS }
+		}
+	}
+
+	focus = {
+		id = LOS_buthow
+		icon = GFX_focus_generic_supply_line
+		x = 30
+		y = 10
+		prerequisite = { focus = LOS_we_havetosave_them }
+		cost = 2
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 100 producer = LOS }
+			add_timed_idea = { idea = LOS_buthow_logistics_idea days = 180 }
+		}
+	}
+
+	focus = {
+		id = LOS_walk_and_fight
+		icon = GFX_focus_RAJ_tea_exports
+		x = 30
+		y = 11
+		prerequisite = { focus = LOS_buthow }
+		cost = 3
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = LOS_central_asia_march_idea
+			set_country_flag = LOS_cul_unlock_shawarma
+			set_country_flag = LOS_cul_unlock_rice_spice
+			LOS_cul_sync_unlocked_ingredients = yes
+			custom_effect_tooltip = LOS_UNLOCK_CENTRAL_ASIA_ING_TT
+		}
+	}
+
+	focus = {
+		id = LOS_face_us_evil
+		icon = GFX_focus_BEL_legacy_of_the_great_war
+		x = 30
+		y = 12
+		prerequisite = { focus = LOS_walk_and_fight }
+		cost = 2
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			LOS_upgrade_mana_effect = yes
+			set_country_flag = LOS_cul_unlock_ghost
+			set_country_flag = LOS_cul_unlock_skeleton
+			LOS_cul_sync_unlocked_ingredients = yes
+			custom_effect_tooltip = LOS_UNLOCK_UNDEAD_ING_TT
+			if = {
+				limit = {
+					country_exists = DVL
+					NOT = { has_war_with = DVL }
+				}
+				declare_war_on = { target = DVL type = annex_everything }
+			}
+		}
+	}
+
+	# 以下 4 格留空待用户自行设计
+	focus = {
+		id = LOS_exp_slot_1
+		icon = GFX_focus_generic_supply_line
+		x = 29
+		y = 13
+		prerequisite = { focus = LOS_face_us_evil }
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = LOS_exp_slot_2
+		icon = GFX_focus_PHI_open_borders
+		x = 31
+		y = 13
+		prerequisite = { focus = LOS_face_us_evil }
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = LOS_exp_slot_3
+		icon = GFX_focus_RAJ_tea_exports
+		x = 29
+		y = 14
+		prerequisite = { focus = LOS_exp_slot_1 }
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = LOS_exp_slot_4
+		icon = GFX_focus_RAJ_contamination_cleanup_crew
+		x = 31
+		y = 14
+		prerequisite = { focus = LOS_exp_slot_2 }
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		completion_reward = {
+		}
+	}
+
+	focus = {
+		id = LOS_glory_glory_backtohome
+		icon = GFX_focus_SWE_refuge_from_war
+		x = 30
+		y = 15
+		prerequisite = { focus = LOS_exp_slot_3 }
+		prerequisite = { focus = LOS_exp_slot_4 }
+		available = {
+			OR = {
+				NOT = { country_exists = DVL }
+				DVL = { has_capitulated = yes }
+			}
+		}
+		cost = 3
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.15
+			add_political_power = 150
+		}
+	}
+
+	focus = {
+		id = LOS_what_now
+		icon = GFX_goal_generic_national_unity
+		x = 30
+		y = 16
+		prerequisite = { focus = LOS_glory_glory_backtohome }
+		cost = 2
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = LOS_party_and_food
+		icon = GFX_focus_RAJ_specialized_dietery_requirements
+		x = 30
+		y = 17
+		prerequisite = { focus = LOS_what_now }
+		cost = 2
+		ai_will_do = { factor = 30 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			set_variable = { end_ui_var = 2 }
+		}
+	}
+}
+
+# =========================================================================
+#  卡布尔“我受够了！”政变接管后切换的空国策树（同文件内定义，不新建文件）
+# =========================================================================
+focus_tree = {
+	id = LOS_kabru_takeover_tree
+	country = {
+		factor = 0
+	}
+	default = no
+	continuous_focus_position = { x = 100 y = 100 }
 }

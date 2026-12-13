@@ -722,4 +722,30 @@ scripted_gui = {
 			}
 		}
 	}
+
+	# 国家重建计划决议组内嵌：国家重建委员会核心圈面板 + 团结点/专断点
+	NRR_rebuild_inner_circle_ui = {
+		context_type = decision_category
+		window_name = "NRR_rebuild_inner_circle_gui"
+
+		visible = {
+			tag = NRR
+			has_country_flag = NRR_inner_circle_unlocked
+		}
+
+		properties = {
+			NRR_ic_leader_portrait = {
+				image = "[Root.GetNRRLeaderPortrait]"
+			}
+			NRR_ic_slot1_portrait = {
+				image = "[Root.GetNRRICSlot1Portrait]"
+			}
+			NRR_ic_slot2_portrait = {
+				image = "[Root.GetNRRICSlot2Portrait]"
+			}
+			NRR_ic_slot3_portrait = {
+				image = "[Root.GetNRRICSlot3Portrait]"
+			}
+		}
+	}
 }

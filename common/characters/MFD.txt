@@ -39,6 +39,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -90,6 +91,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -132,6 +134,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -174,6 +177,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -216,6 +220,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -257,6 +262,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -298,6 +304,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -340,6 +347,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -382,6 +390,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -425,6 +434,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -468,6 +478,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -510,6 +521,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -552,6 +564,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {
@@ -593,6 +606,7 @@ characters = {
 				OR = {
 					original_tag = MFD
 					original_tag = NRR
+					original_tag = LOS
 				}
 			}
 			traits = {

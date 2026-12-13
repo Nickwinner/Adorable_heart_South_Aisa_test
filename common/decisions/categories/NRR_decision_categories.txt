@@ -14,6 +14,7 @@ NRR_BLUE_Fun_Mode = {
 }
 NRR_rebuild_category = {
 	priority = 100
+	scripted_gui = NRR_rebuild_inner_circle_ui
 	allowed = {
 		tag = NRR
 	}

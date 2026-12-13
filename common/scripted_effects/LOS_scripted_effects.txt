@@ -490,3 +490,142 @@ LOS_cul_clear_selections_and_active = {
 	clear_variable = LOS_cul_active_cook
 	clear_variable = LOS_cul_active_chef
 }
+
+
+# ========================================================
+#  黄金国 · 四幕成长、莱欧斯王庭与卡布尔忧虑值脚本效果
+# ========================================================
+
+LOS_add_food_point_1 = {
+	add_to_variable = { LOS_food_point = 1 }
+	custom_effect_tooltip = LOS_ADD_FOOD_POINT_1_TT
+}
+
+LOS_add_food_point_2 = {
+	add_to_variable = { LOS_food_point = 2 }
+	custom_effect_tooltip = LOS_ADD_FOOD_POINT_2_TT
+}
+
+LOS_sync_kabru_worry_ideas = {
+	remove_ideas = LOS_kabru_worry_2_idea
+	remove_ideas = LOS_kabru_worry_3_idea
+	remove_ideas = LOS_kabru_worry_4_idea
+	if = {
+		limit = { check_variable = { LOS_kabru_worry = 2 } }
+		add_ideas = LOS_kabru_worry_2_idea
+	}
+	else_if = {
+		limit = { check_variable = { LOS_kabru_worry = 3 } }
+		add_ideas = LOS_kabru_worry_3_idea
+	}
+	else_if = {
+		limit = { check_variable = { LOS_kabru_worry > 3 } }
+		add_ideas = LOS_kabru_worry_4_idea
+	}
+}
+
+LOS_increase_kabru_worry_1 = {
+	if = {
+		limit = { check_variable = { LOS_kabru_worry < 4 } }
+		add_to_variable = { LOS_kabru_worry = 1 }
+	}
+	LOS_sync_kabru_worry_ideas = yes
+	custom_effect_tooltip = LOS_KABRU_WORRY_UP_TT
+	if = {
+		limit = {
+			check_variable = { LOS_kabru_worry > 3 }
+			NOT = { has_country_flag = LOS_kabru_couped }
+			NOT = { has_active_mission = LOS_kabru_patience_mission }
+		}
+		activate_mission = LOS_kabru_patience_mission
+		custom_effect_tooltip = LOS_KABRU_WORRY_MAX_WARN_TT
+	}
+}
+
+LOS_decrease_kabru_worry_1 = {
+	if = {
+		limit = { check_variable = { LOS_kabru_worry > 0 } }
+		subtract_from_variable = { LOS_kabru_worry = 1 }
+	}
+	LOS_sync_kabru_worry_ideas = yes
+	custom_effect_tooltip = LOS_KABRU_WORRY_DOWN_TT
+}
+
+LOS_upgrade_cookbook_effect = {
+	if = {
+		limit = { has_idea = LOS_cookbook }
+		swap_ideas = {
+			remove_idea = LOS_cookbook
+			add_idea = LOS_cookbook_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = LOS_cookbook_2 }
+		swap_ideas = {
+			remove_idea = LOS_cookbook_2
+			add_idea = LOS_cookbook_3
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = LOS_cookbook_3 } }
+		add_ideas = LOS_cookbook
+	}
+}
+
+LOS_upgrade_autoconstruction_effect = {
+	if = {
+		limit = { has_idea = LOS_autoconstruction }
+		swap_ideas = {
+			remove_idea = LOS_autoconstruction
+			add_idea = LOS_autoconstruction_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = LOS_autoconstruction_2 }
+		swap_ideas = {
+			remove_idea = LOS_autoconstruction_2
+			add_idea = LOS_autoconstruction_3
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = LOS_autoconstruction_3 } }
+		add_ideas = LOS_autoconstruction
+	}
+}
+
+LOS_upgrade_mana_effect = {
+	if = {
+		limit = { has_idea = LOS_southern_mana }
+		swap_ideas = {
+			remove_idea = LOS_southern_mana
+			add_idea = LOS_southern_mana_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = LOS_southern_mana_2 }
+		swap_ideas = {
+			remove_idea = LOS_southern_mana_2
+			add_idea = LOS_southern_mana_3
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = LOS_southern_mana_3 } }
+		add_ideas = LOS_southern_mana
+	}
+}
+
+LOS_transfer_nrr_characters_effect = {
+	# 无论 NRR 是否仍存在（包括已被 MOE 吞并后流亡），均可将 NRR 将领与顾问转入 LOS
+	NRR = {
+		every_character = {
+			limit = {
+				OR = {
+					is_unit_leader = yes
+					is_advisor = yes
+				}
+			}
+			set_nationality = LOS
+		}
+	}
+	custom_effect_tooltip = LOS_TRANSFER_NRR_CHARS_TT
+}

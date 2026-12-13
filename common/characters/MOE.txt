@@ -3,7 +3,7 @@ characters = {
 		name = "皇帝"
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/MOE/HD.png"
+				large = "gfx/leaders/MOE/HD.dds"
 			}
 		}
 		country_leader = {
@@ -21,7 +21,7 @@ characters = {
 		name = "奥内斯特大臣"
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/MOE/DC.png"
+				large = "gfx/leaders/MOE/DC.dds"
 			}
 		}
 	}

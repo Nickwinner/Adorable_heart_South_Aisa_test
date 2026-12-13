@@ -1,6 +1,7 @@
 add_namespace = LOS.event
 add_namespace = LOS_culinary
 add_namespace = LOS_news
+add_namespace = LOS_asia_tour
 
 
 
@@ -24,7 +25,7 @@ country_event = {
 
 news_event = {
 	id = LOS_news.001
-	picture = GFX_ENG_news_301
+	picture = GFX_LOS_news_001
 	title = LOS_news.1.t
 	desc = LOS_news.1.d
 
@@ -250,5 +251,158 @@ country_event = {
 		}
 		LOS_cul_clear_selections_and_active = yes
 		custom_effect_tooltip = LOS_CUL_DARK_NO_CD_TT
+	}
+}
+
+
+# ========================================================
+#  卡布尔“我受够了！”政变中断结局（可继续游玩，清空国策树）
+# ========================================================
+country_event = {
+	id = LOS.event.900
+	title = LOS.event.900.t
+	desc = LOS.event.900.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = LOS.event.900.a
+		set_country_flag = LOS_kabru_couped
+		remove_ideas = LOS_kabru_worry_2_idea
+		remove_ideas = LOS_kabru_worry_3_idea
+		remove_ideas = LOS_kabru_worry_4_idea
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = no
+		}
+		promote_character = LOS_kabul
+		load_focus_tree = LOS_kabru_takeover_tree
+		set_variable = { end_ui_var = 1 }
+	}
+}
+
+# ========================================================
+#  特殊玩法 2：莱欧斯的亚洲之旅！（西南 -> 东北 8 城品尝事件，正文留空待填）
+# ========================================================
+country_event = {
+	id = LOS_asia_tour.1
+	title = LOS_asia_tour.1.t
+	desc = LOS_asia_tour.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.1.a }
+}
+country_event = {
+	id = LOS_asia_tour.2
+	title = LOS_asia_tour.2.t
+	desc = LOS_asia_tour.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.2.a }
+}
+country_event = {
+	id = LOS_asia_tour.3
+	title = LOS_asia_tour.3.t
+	desc = LOS_asia_tour.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.3.a }
+}
+country_event = {
+	id = LOS_asia_tour.4
+	title = LOS_asia_tour.4.t
+	desc = LOS_asia_tour.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.4.a }
+}
+country_event = {
+	id = LOS_asia_tour.5
+	title = LOS_asia_tour.5.t
+	desc = LOS_asia_tour.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.5.a }
+}
+country_event = {
+	id = LOS_asia_tour.6
+	title = LOS_asia_tour.6.t
+	desc = LOS_asia_tour.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.6.a }
+}
+country_event = {
+	id = LOS_asia_tour.7
+	title = LOS_asia_tour.7.t
+	desc = LOS_asia_tour.7.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.7.a }
+}
+country_event = {
+	id = LOS_asia_tour.8
+	title = LOS_asia_tour.8.t
+	desc = LOS_asia_tour.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = LOS_asia_tour.8.a }
+}
+
+
+# ========================================================
+#  24. 魔防队战后角色处置（双选项：温和进步 8 人 vs 全部 14 人 + 卡布尔忧虑 +1）
+# ========================================================
+country_event = {
+	id = LOS.event.24
+	title = LOS.event.24.t
+	desc = LOS.event.24.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# 选项 A：仅收编进步、开朗、温和的 8 名成员，无负面影响
+	option = {
+		name = LOS.event.24.a
+		MFD = {
+			MFD_Yuuki_Wakura = { set_nationality = LOS }
+			MFD_Shushu_Suruga = { set_nationality = LOS }
+			MFD_Nei_Ookawamura = { set_nationality = LOS }
+			MFD_Azuma_Himari = { set_nationality = LOS }
+			MFD_Tenka_Izumo = { set_nationality = LOS }
+			MFD_Bell_Tsukiyono = { set_nationality = LOS }
+			MFD_Varvara_Pilipenko = { set_nationality = LOS }
+			MFD_Konomi_Tatara = { set_nationality = LOS }
+		}
+		custom_effect_tooltip = LOS_RECRUIT_MFD_MODERATE_TT
+		ai_will_do = { factor = 10 }
+	}
+
+	# 选项 B：全部收编（14 人全员加入，含山城恋、羽前京香等强硬派 -> 卡布尔忧虑值 +1）
+	option = {
+		name = LOS.event.24.b
+		MFD = {
+			every_character = {
+				limit = {
+					OR = {
+						is_unit_leader = yes
+						is_advisor = yes
+					}
+				}
+				set_nationality = LOS
+			}
+		}
+		custom_effect_tooltip = LOS_RECRUIT_MFD_ALL_TT
+		LOS_increase_kabru_worry_1 = yes
+		ai_will_do = { factor = 3 }
 	}
 }

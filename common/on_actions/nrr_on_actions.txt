@@ -105,6 +105,21 @@ on_actions = {
 					add_ideas = NRR_ic_buff_chitong
 				}
 			}
+			# 南亚加入伟大战争：伟大战争已爆发 且 NRR 与 DVL 处于战争状态 -> 按超事件联机同步规范派发世界新闻 NRR_news.1（触发超事件 203）
+			if = {
+				limit = {
+					NOT = { has_global_flag = NRR_joined_great_war_news_fired }
+					has_global_flag = second_weltkrieg_has_started
+					has_war_with = DVL
+				}
+				set_global_flag = NRR_joined_great_war_news_fired
+				hidden_effect = {
+					every_country = {
+						limit = { is_ai = no }
+						news_event = { id = NRR_news.1 days = 1 }
+					}
+				}
+			}
 			if = {
 				limit = {
 					has_global_flag = NRR_indian_ocean_pact_formed

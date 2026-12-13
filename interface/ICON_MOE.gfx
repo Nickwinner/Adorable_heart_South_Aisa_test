@@ -6,7 +6,7 @@ spriteTypes = {
 	# --- MOE Deputy Leaders ---
 	spriteType = {
 		name = "GFX_MOE_DC"
-		texturefile = "gfx/leaders/MOE/DC.png"
+		texturefile = "gfx/leaders/MOE/DC.dds"
 	}
 
 	# --- MOE Focus Goals ---

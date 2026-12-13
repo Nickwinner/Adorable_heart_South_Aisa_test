@@ -95,14 +95,16 @@ recruit_character = LOS_namiri
 set_variable = { deputy_country_leader_var = token:LOS_MLXE }
 
 set_country_flag = LOS_culinary_unlocked
+set_variable = { LOS_food_point = 0 }
+set_variable = { LOS_kabru_worry = 0 }
+set_variable = { LOS_asia_tour_step = 0 }
 
 add_ideas = {
 	volunteer_only
 	low_economic_mobilisation
-	LOS_autoconstruction
+	LOS_stranded_in_south_asia
 	LOS_cookbook
 	LOS_dongeon_ace
-
 }
 
 add_manpower = 50000

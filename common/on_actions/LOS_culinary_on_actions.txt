@@ -2,6 +2,48 @@ on_actions = {
 	on_daily_LOS = {
 		effect = {
 			LOS_cul_daily_tick = yes
+
+			# 第三阶段（科尼斯堡加急信）：大战爆发或 DVL 进攻 PRE 时在二阶段右侧展开，不隐藏二阶段
+			if = {
+				limit = {
+					has_country_flag = LOS_phase2_started
+					NOT = { has_country_flag = LOS_phase3_urgent_letter }
+					OR = {
+						has_global_flag = second_weltkrieg_has_started
+						DVL = { has_war_with = PRE }
+					}
+				}
+				set_country_flag = LOS_phase3_urgent_letter
+				mark_focus_tree_layout_dirty = yes
+			}
+
+			# 抗樱战争贡献达标永久留档（防止停火太快导致巡礼卡死）
+			if = {
+				limit = {
+					has_country_flag = LOS_joined_sakura_war
+					NOT = { has_country_flag = LOS_asia_tour_qualified }
+					has_war_with = JAP
+					any_war_participation > 0.05
+					JAP = {
+						casualties_inflicted_by = {
+							opponent = ROOT
+							thousands > 15
+						}
+					}
+				}
+				set_country_flag = LOS_asia_tour_qualified
+			}
+
+			# 卡布尔忧虑等级 5 级倒计时兜底（含存档兼容）
+			if = {
+				limit = {
+					has_country_flag = LOS_royal_court_unlocked
+					NOT = { has_country_flag = LOS_kabru_couped }
+					check_variable = { LOS_kabru_worry > 3 }
+					NOT = { has_active_mission = LOS_kabru_patience_mission }
+				}
+				activate_mission = LOS_kabru_patience_mission
+			}
 		}
 	}
 }

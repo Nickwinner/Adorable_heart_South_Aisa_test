@@ -670,3 +670,49 @@ defined_text = {
 		localization_key = Indian_Ocean_Pact_dynamic_modifier_tt
 	}
 }
+
+
+# === 国家重建计划决议组：重建委员会内嵌面板动态头像 & 尾段点数兜底 ===
+defined_text = {
+	name = GetNRRICSlot1Portrait
+	text = {
+		trigger = { has_country_flag = NRR_ic_MY }
+		localization_key = GFX_NRR_parl_leader_MY
+	}
+	text = {
+		localization_key = GFX_NRR_ic_empty_portrait
+	}
+}
+
+defined_text = {
+	name = GetNRRICSlot2Portrait
+	text = {
+		trigger = { has_country_flag = NRR_ic_LBK }
+		localization_key = GFX_NRR_parl_leader_LBK
+	}
+	text = {
+		localization_key = GFX_NRR_ic_empty_portrait
+	}
+}
+
+defined_text = {
+	name = GetNRRICSlot3Portrait
+	text = {
+		trigger = { has_country_flag = NRR_ic_chitong }
+		localization_key = GFX_NRR_parl_leader_chitong
+	}
+	text = {
+		localization_key = GFX_NRR_ic_empty_portrait
+	}
+}
+
+defined_text = {
+	name = GetNRRRebuildPointsTail
+	text = {
+		trigger = { NOT = { has_country_flag = NRR_inner_circle_unlocked } }
+		localization_key = NRR_REBUILD_POINTS_TAIL_FALLBACK
+	}
+	text = {
+		localization_key = NRR_EMPTY_STR
+	}
+}

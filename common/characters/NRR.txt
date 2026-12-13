@@ -55,7 +55,10 @@ characters = {
 			slot = army_chief
 			idea_token = NRR_chitong
 			allowed = {
-				original_tag = NRR
+				OR = {
+					original_tag = NRR
+					original_tag = LOS
+				}
 			}
 			available = {
 			}
@@ -303,7 +306,10 @@ characters = {
 			slot = political_advisor
 			idea_token = NRR_YaniNeko
 			allowed = {
-				original_tag = NRR
+				OR = {
+					original_tag = NRR
+					original_tag = LOS
+				}
 			}
 			traits = { 
 				master_of_smoking

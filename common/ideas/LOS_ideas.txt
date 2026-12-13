@@ -1,59 +1,300 @@
 ideas = {
 	hidden_ideas = {
-		
+		# 卡布尔忧虑值阶段隐藏惩罚（由 LOS_sync_kabru_worry_ideas 自动维护）
+		LOS_kabru_worry_2_idea = {
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = -0.05
+			}
+		}
+		LOS_kabru_worry_3_idea = {
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = -0.10
+				stability_factor = -0.05
+			}
+		}
+		LOS_kabru_worry_4_idea = {
+			allowed = { always = no }
+			modifier = {
+				political_power_gain = -0.15
+				stability_factor = -0.10
+			}
+		}
 	}
 	country = {
-		
-		LOS_autoconstruction ={ #魔物自动化畜牧业
-			picture = ARG_argentine_beef_trade
+		# ========================================================
+		#  黄金国 · 四幕成长型核心民族精神（前精后厚曲线）
+		# ========================================================
 
+		# 初期短板：流落异乡的迷宫远征队（I -> II -> 第二幕建国后彻底移除）
+		LOS_stranded_in_south_asia = {
+			picture = LOS_stranded_in_south_asia
+			allowed = { always = no }
 			modifier = {
-				industrial_capacity_factory = 0.25
-				production_speed_buildings_factor = 0.2
-				local_resources_factor = 0.25
-				local_building_slots_factor = 0.25
-				consumer_goods_factor = -0.2
-				
-				monthly_population = 0.25
+				conscription_factor = -0.35
+				production_speed_buildings_factor = -0.15
+				stability_factor = -0.10
+			}
+		}
+		LOS_stranded_in_south_asia_2 = {
+			picture = LOS_stranded_in_south_asia_2
+			allowed = { always = no }
+			modifier = {
+				conscription_factor = -0.15
+				production_speed_buildings_factor = -0.05
+				stability_factor = -0.05
 			}
 		}
 
-		LOS_cookbook ={ #魔物烹饪食谱
-			picture = RAJ_specialized_dietery_requirements
-
+		# 1. 魔物自动化畜牧业（第一幕新牧场解锁 I -> II -> III）
+		LOS_autoconstruction = {
+			picture = LOS_autoconstruction
+			allowed = { always = no }
 			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.05
+				monthly_population = 0.10
+			}
+		}
+		LOS_autoconstruction_2 = {
+			picture = LOS_autoconstruction_2
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.08
+				local_resources_factor = 0.10
+				local_building_slots_factor = 0.10
+				consumer_goods_factor = -0.08
+				monthly_population = 0.15
+			}
+		}
+		LOS_autoconstruction_3 = {
+			picture = LOS_autoconstruction_3
+			allowed = { always = no }
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.12
+				local_resources_factor = 0.20
+				local_building_slots_factor = 0.15
+				consumer_goods_factor = -0.12
+				monthly_population = 0.20
+			}
+		}
 
+		# 2. 魔物烹饪食谱（开局 I -> 第二幕战地灶台 II -> 第四幕远征 III）
+		LOS_cookbook = {
+			picture = LOS_cookbook
+			allowed = { always = no }
+			modifier = {
+				hcp_exincome_monthly = 5
+				attrition = -0.20
+				supply_consumption_factor = -0.15
+				no_supply_grace = 24
+				terrain_penalty_reduction = 0.10
+			}
+		}
+		LOS_cookbook_2 = {
+			picture = LOS_cookbook_2
+			allowed = { always = no }
+			modifier = {
+				hcp_exincome_monthly = 7
+				attrition = -0.30
+				supply_consumption_factor = -0.22
+				no_supply_grace = 36
+				out_of_supply_factor = -0.15
+				terrain_penalty_reduction = 0.15
+			}
+		}
+		LOS_cookbook_3 = {
+			picture = LOS_cookbook_3
+			allowed = { always = no }
+			modifier = {
 				hcp_exincome_monthly = 10
-
-				attrition = -0.5
-				supply_consumption_factor = -0.4
-		        no_supply_grace = 48
+				attrition = -0.40
+				supply_consumption_factor = -0.30
+				no_supply_grace = 48
 				out_of_supply_factor = -0.25
-		        terrain_penalty_reduction = 0.25
+				terrain_penalty_reduction = 0.20
 			}
-			
 		}
 
-		LOS_dongeon_ace ={#经验丰富的地下城冒险者军团
-			picture = SWE_neither_death_nor_dishonor
-
+		# 3. 经验丰富的地下城冒险者军团（开局精锐 I -> 正规化 II_reg 或 疯狂猎团 II_wild）
+		LOS_dongeon_ace = {
+			picture = LOS_dongeon_ace
+			allowed = { always = no }
 			modifier = {
-				land_night_attack = 0.3
-				army_infantry_attack_factor = 0.25
-		        army_infantry_defence_factor = 0.25
-				org_loss_when_moving = -0.25
-				experience_loss_factor = -0.25
-
-
+				land_night_attack = 0.20
+				army_infantry_attack_factor = 0.15
+				army_infantry_defence_factor = 0.15
+				org_loss_when_moving = -0.15
+				experience_loss_factor = -0.15
 			}
-		
+		}
+		LOS_dongeon_ace_regular = {
+			picture = LOS_dongeon_ace_regular
+			allowed = { always = no }
+			modifier = {
+				land_night_attack = 0.20
+				army_infantry_attack_factor = 0.15
+				army_infantry_defence_factor = 0.15
+				army_org_factor = 0.10
+				planning_speed = 0.15
+				max_planning_factor = 0.10
+				org_loss_when_moving = -0.15
+				experience_loss_factor = -0.20
+			}
+		}
+		LOS_dongeon_ace_wild = {
+			picture = LOS_dongeon_ace_wild
+			allowed = { always = no }
+			modifier = {
+				land_night_attack = 0.25
+				army_infantry_attack_factor = 0.20
+				army_infantry_defence_factor = 0.15
+				special_forces_attack_factor = 0.12
+				breakthrough_factor = 0.08
+				org_loss_when_moving = -0.25
+				experience_loss_factor = -0.20
+			}
+		}
+
+		# 4. 南亚高浓度魔灵（玛露希尔与法琳研究线：I -> II -> III）
+		LOS_southern_mana = {
+			picture = LOS_southern_mana
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+		LOS_southern_mana_2 = {
+			picture = LOS_southern_mana_2
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.08
+				industrial_capacity_factory = 0.05
+			}
+		}
+		LOS_southern_mana_3 = {
+			picture = LOS_southern_mana_3
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.10
+				industrial_capacity_factory = 0.08
+			}
+			targeted_modifier = {
+				tag = DVL
+				attack_bonus_against = 0.08
+				defense_bonus_against = 0.08
+			}
+		}
+
+		# 5. 阶段剧情与机制专属精神
+		LOS_aoba_scouts_idea = {
+			picture = LOS_aoba_scouts_idea
+			allowed = { always = no }
+			modifier = {
+				recon_factor = 0.15
+				army_infantry_defence_factor = 0.05
+				weekly_manpower = 150
+			}
+		}
+		LOS_mfd_intel_buff = {
+			picture = LOS_mfd_intel_buff
+			allowed = { always = no }
+			targeted_modifier = {
+				tag = MFD
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+		}
+		LOS_mfd_breakthrough_buff = {
+			picture = LOS_mfd_breakthrough_buff
+			allowed = { always = no }
+			modifier = {
+				breakthrough_factor = 0.10
+			}
+			targeted_modifier = {
+				tag = MFD
+				attack_bonus_against = 0.08
+			}
+		}
+		LOS_banquet_court_idea = {
+			picture = LOS_banquet_court_idea
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				army_morale_factor = 0.08
+			}
+		}
+		LOS_food_voucher_boom_idea = {
+			picture = LOS_food_voucher_boom_idea
+			allowed = { always = no }
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				consumer_goods_factor = 0.03
+			}
+		}
+		LOS_raj_trade_idea = {
+			picture = LOS_raj_trade_idea
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_dockyard_factor = 0.15
+			}
+		}
+		LOS_central_asia_march_idea = {
+			picture = LOS_central_asia_march_idea
+			allowed = { always = no }
+			modifier = {
+				acclimatization_cold_climate_gain_factor = 0.30
+				acclimatization_hot_climate_gain_factor = 0.30
+				winter_attrition_factor = -0.25
+				heat_attrition_factor = -0.25
+			}
+		}
+		LOS_suez_expedition_idea = {
+			picture = LOS_suez_expedition_idea
+			allowed = { always = no }
+			modifier = {
+				naval_invasion_capacity = 10
+				amphibious_invasion = 0.15
+				convoy_escort_efficiency = 0.15
+			}
+		}
+		LOS_undead_feast_idea = {
+			picture = LOS_undead_feast_idea
+			allowed = { always = no }
+			modifier = {
+				army_armor_attack_factor = 0.08
+			}
+			targeted_modifier = {
+				tag = DVL
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+		}
+		LOS_kabru_tea_cost = {
+			picture = LOS_kabru_tea_cost
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+		LOS_prologue_feast_buff = {
+			picture = LOS_prologue_feast_buff
+			allowed = { always = no }
+			modifier = {
+				army_infantry_attack_factor = 0.08
+			}
 		}
 	
 
 		# --- Merged from LOS_culinary_ideas.txt ---
 		# 1. 炭火炙烤（军事攻防）
 		LOS_cul_buff_roast_great = {
-			picture = generic_morale_bonus
+			picture = LOS_cul_buff_roast_great
 			allowed = { always = no }
 			modifier = {
 				army_attack_factor = 0.15
@@ -62,7 +303,7 @@ ideas = {
 			}
 		}
 		LOS_cul_buff_roast_normal = {
-			picture = generic_morale_bonus
+			picture = LOS_cul_buff_roast_normal
 			allowed = { always = no }
 			modifier = {
 				army_attack_factor = 0.05
@@ -73,7 +314,7 @@ ideas = {
 
 		# 2. 铁锅慢炖（工业与补给）
 		LOS_cul_buff_stew_great = {
-			picture = generic_production_bonus
+			picture = LOS_cul_buff_stew_great
 			allowed = { always = no }
 			modifier = {
 				production_factory_max_efficiency_factor = 0.15
@@ -82,7 +323,7 @@ ideas = {
 			}
 		}
 		LOS_cul_buff_stew_normal = {
-			picture = generic_production_bonus
+			picture = LOS_cul_buff_stew_normal
 			allowed = { always = no }
 			modifier = {
 				production_factory_max_efficiency_factor = 0.10
@@ -92,7 +333,7 @@ ideas = {
 
 		# 3. 秘制油炸（士气与动员）
 		LOS_cul_buff_fry_great = {
-			picture = generic_manpower_bonus
+			picture = LOS_cul_buff_fry_great
 			allowed = { always = no }
 			modifier = {
 				war_support_weekly = 0.01
@@ -101,7 +342,7 @@ ideas = {
 			}
 		}
 		LOS_cul_buff_fry_normal = {
-			picture = generic_manpower_bonus
+			picture = LOS_cul_buff_fry_normal
 			allowed = { always = no }
 			modifier = {
 				war_support_weekly = 0.005
@@ -111,7 +352,7 @@ ideas = {
 
 		# 4. 鲜汤煮制（稳定与建设）
 		LOS_cul_buff_soup_great = {
-			picture = generic_goods_red_bonus
+			picture = LOS_cul_buff_soup_great
 			allowed = { always = no }
 			modifier = {
 				stability_weekly = 0.01
@@ -120,7 +361,7 @@ ideas = {
 			}
 		}
 		LOS_cul_buff_soup_normal = {
-			picture = generic_goods_red_bonus
+			picture = LOS_cul_buff_soup_normal
 			allowed = { always = no }
 			modifier = {
 				stability_weekly = 0.005
@@ -130,7 +371,7 @@ ideas = {
 
 		# 5. 创意生食（科研与政治）
 		LOS_cul_buff_raw_great = {
-			picture = generic_research_bonus
+			picture = LOS_cul_buff_raw_great
 			allowed = { always = no }
 			modifier = {
 				research_speed_factor = 0.15
@@ -138,7 +379,7 @@ ideas = {
 			}
 		}
 		LOS_cul_buff_raw_normal = {
-			picture = generic_research_bonus
+			picture = LOS_cul_buff_raw_normal
 			allowed = { always = no }
 			modifier = {
 				research_speed_factor = 0.05
@@ -148,11 +389,175 @@ ideas = {
 
 		# 黑暗料理（趣味小惩罚 30天）
 		LOS_cul_debuff_dark_cuisine = {
-			picture = generic_disjointed_gov
+			picture = LOS_cul_debuff_dark_cuisine
 			allowed = { always = no }
 			modifier = {
 				stability_factor = -0.05
 				army_org_regain = -0.05
+			}
+		}
+
+		# ========================================================
+		#  二、三阶段国策树专属风味民族精神（已核对 1.20.1.0 合法修正名）
+		# ========================================================
+		LOS_emergency_snack_buff = {
+			picture = RAJ_specialized_dietery_requirements
+			allowed = { always = no }
+			modifier = {
+				army_org_regain = 0.15
+				supply_consumption_factor = -0.10
+			}
+		}
+		LOS_magic_ancient_idea = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.06
+				industrial_capacity_factory = 0.05
+			}
+		}
+		LOS_magic_peach_mad_idea = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			modifier = {
+				research_speed_factor = 0.05
+				breakthrough_factor = 0.05
+			}
+		}
+		LOS_magic_heal_corps_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			modifier = {
+				experience_loss_factor = -0.15
+				monthly_population = 0.10
+			}
+		}
+		LOS_magic_chimera_idea = {
+			picture = SWE_neither_death_nor_dishonor
+			allowed = { always = no }
+			modifier = {
+				army_infantry_attack_factor = 0.06
+				land_night_attack = 0.10
+			}
+		}
+		LOS_food_edible_idea = {
+			picture = RAJ_specialized_dietery_requirements
+			allowed = { always = no }
+			modifier = {
+				supply_consumption_factor = -0.10
+				attrition = -0.10
+			}
+		}
+		LOS_food_tasting_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			modifier = {
+				army_morale_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+		LOS_iron_golem_mine_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			modifier = {
+				local_resources_factor = 0.15
+			}
+		}
+		LOS_iron_dungeon_bunker_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			modifier = {
+				local_building_slots_factor = 0.15
+				industry_air_damage_factor = -0.25
+			}
+		}
+		LOS_trade_spice_idea = {
+			picture = generic_trade
+			allowed = { always = no }
+			modifier = {
+				hcp_exincome_monthly = 15
+				consumer_goods_factor = -0.05
+			}
+		}
+		LOS_trade_visa_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			modifier = {
+				monthly_population = 0.15
+				intel_network_gain_factor = 0.15
+			}
+		}
+		LOS_golden_kingdom_idea = {
+			picture = ARG_argentine_beef_trade
+			allowed = { always = no }
+			modifier = {
+				stability_factor = 0.08
+				war_support_factor = 0.08
+				army_core_attack_factor = 0.08
+				army_core_defence_factor = 0.08
+			}
+		}
+		LOS_race_tallman_art_idea = {
+			picture = generic_army_support
+			allowed = { always = no }
+			modifier = {
+				army_artillery_attack_factor = 0.10
+			}
+		}
+		LOS_race_gnome_armor_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			modifier = {
+				army_armor_attack_factor = 0.08
+				breakthrough_factor = 0.06
+			}
+		}
+		LOS_race_elf_air_idea = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			modifier = {
+				air_agility_factor = 0.08
+				air_superiority_efficiency = 0.08
+			}
+		}
+		LOS_race_halfling_motor_idea = {
+			picture = generic_supply_line
+			allowed = { always = no }
+			modifier = {
+				motorized_attack_factor = 0.08
+				recon_factor = 0.15
+			}
+		}
+		LOS_race_aoba_specops_idea = {
+			picture = SWE_neither_death_nor_dishonor
+			allowed = { always = no }
+			modifier = {
+				special_forces_cap = 0.08
+				special_forces_attack_factor = 0.10
+			}
+		}
+		LOS_race_projection_idea = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			modifier = {
+				naval_invasion_capacity = 10
+				air_range_factor = 0.10
+			}
+		}
+		LOS_race_army_joint_idea = {
+			picture = SWE_neither_death_nor_dishonor
+			allowed = { always = no }
+			modifier = {
+				army_org_factor = 0.08
+				experience_loss_factor = -0.15
+				planning_speed = 0.10
+			}
+		}
+		LOS_buthow_logistics_idea = {
+			picture = generic_supply_line
+			allowed = { always = no }
+			modifier = {
+				supply_consumption_factor = -0.15
 			}
 		}
 	

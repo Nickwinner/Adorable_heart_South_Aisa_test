@@ -12,10 +12,6 @@ focus_tree={
 		x = 700
 		y = 2200
 	}
-	inlay_window = {
-		id = NRR_inner_circle_inlay_window
-		position = { x = 3030 y = 820 }
-	}
 	focus={
 		id=NRR_revolution_day
 		allow_branch = {

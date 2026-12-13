@@ -112,3 +112,29 @@ defined_text = {
 		localization_key = LOS_CUL_STATUS_IDLE
 	}
 }
+
+
+# ========================================================
+#  莱欧斯王庭：卡布尔忧虑等级动态显示（5 级）
+# ========================================================
+defined_text = {
+	name = GetLOSKabruWorryLevel
+	text = { trigger = { check_variable = { LOS_kabru_worry = 0 } } localization_key = LOS_KABRU_WORRY_LV_0 }
+	text = { trigger = { check_variable = { LOS_kabru_worry = 1 } } localization_key = LOS_KABRU_WORRY_LV_1 }
+	text = { trigger = { check_variable = { LOS_kabru_worry = 2 } } localization_key = LOS_KABRU_WORRY_LV_2 }
+	text = { trigger = { check_variable = { LOS_kabru_worry = 3 } } localization_key = LOS_KABRU_WORRY_LV_3 }
+	text = { localization_key = LOS_KABRU_WORRY_LV_4 }
+}
+
+defined_text = {
+	name = GetLOSAsiaTourNextCity
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 0 } } localization_key = LOS_ASIA_CITY_1_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 1 } } localization_key = LOS_ASIA_CITY_2_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 2 } } localization_key = LOS_ASIA_CITY_3_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 3 } } localization_key = LOS_ASIA_CITY_4_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 4 } } localization_key = LOS_ASIA_CITY_5_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 5 } } localization_key = LOS_ASIA_CITY_6_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 6 } } localization_key = LOS_ASIA_CITY_7_NAME }
+	text = { trigger = { check_variable = { LOS_asia_tour_step = 7 } } localization_key = LOS_ASIA_CITY_8_NAME }
+	text = { localization_key = LOS_ASIA_CITY_DONE_NAME }
+}

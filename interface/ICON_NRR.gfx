@@ -6960,4 +6960,14 @@ spriteTypes = {
 	}
 	# === END NRR_PARLIAMENT_BILLS ===
 
+
+	SpriteType = {
+		name = "GFX_NRR_news_001"
+		texturefile = "gfx/event_pictures/NRR/NRR_news_001.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_news_002"
+		texturefile = "gfx/event_pictures/NRR/NRR_news_002.dds"
+	}
 }

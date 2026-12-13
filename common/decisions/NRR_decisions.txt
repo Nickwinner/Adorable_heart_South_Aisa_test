@@ -909,13 +909,6 @@ NRR_reunite_and_librate_world_category = {
 				target = DVL
 				type = annex_everything
 			}
-			hidden_effect = {
-				every_country = {
-					limit = { is_ai = no }
-					news_event = { id = NRR_news.1 }
-				}
-			}
-
 		}
 	}
 

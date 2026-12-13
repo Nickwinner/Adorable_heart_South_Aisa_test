@@ -3547,7 +3547,7 @@ news_event = {
 	id = NRR_news.1
 	title = NRR_news.1.t
 	desc = NRR_news.1.d
-	picture = GFX_news_event_001
+	picture = GFX_NRR_news_001
 	is_triggered_only = yes
 	major = no
 
@@ -3577,7 +3577,7 @@ news_event = {
 	id = NRR_news.2
 	title = NRR_news.2.t
 	desc = NRR_news.2.d
-	picture = GFX_news_event_001
+	picture = GFX_NRR_news_002
 	is_triggered_only = yes
 	major = no
 

@@ -74,4 +74,724 @@ spriteTypes = {
 		name = "GFX_LOS_event007"
 		texturefile = "gfx/event_pictures/LOS/LOS_event007.png"
 	}
+
+	# --- LOS MIO Icons（暂用原版通用军工图标占位；美术出图后放入 gfx/interface/ideas/LOS/ 并替换路径即可） ---
+	SpriteType = {
+		name = "GFX_LOS_Dwarf_Forge_Arsenal"
+		# 目标路径：gfx/interface/ideas/LOS/LOS_Dwarf_Forge_Arsenal.dds
+		texturefile = "gfx/interface/ideas/LOS/LOS_Dwarf_Forge_Arsenal.dds"
+	}
+	SpriteType = {
+		name = "GFX_LOS_Mithril_Foundry_Tank_Works"
+		# 目标路径：gfx/interface/ideas/LOS/LOS_Mithril_Foundry_Tank_Works.dds
+		texturefile = "gfx/interface/ideas/LOS/LOS_Mithril_Foundry_Tank_Works.dds"
+	}
+	SpriteType = {
+		name = "GFX_LOS_Golden_Harbor_Shipyard"
+		# 目标路径：gfx/interface/ideas/LOS/LOS_Golden_Harbor_Shipyard.dds
+		texturefile = "gfx/interface/ideas/LOS/LOS_Golden_Harbor_Shipyard.dds"
+	}
+	SpriteType = {
+		name = "GFX_LOS_Golden_Wing_Aircraft_Bureau"
+		# 目标路径：gfx/interface/ideas/LOS/LOS_Golden_Wing_Aircraft_Bureau.dds
+		texturefile = "gfx/interface/ideas/LOS/LOS_Golden_Wing_Aircraft_Bureau.dds"
+	}
+	SpriteType = {
+		name = "GFX_LOS_Alchemical_Ordnance_Foundry"
+		# 目标路径：gfx/interface/ideas/LOS/LOS_Alchemical_Ordnance_Foundry.dds
+		texturefile = "gfx/interface/ideas/LOS/LOS_Alchemical_Ordnance_Foundry.dds"
+	}
+	SpriteType = {
+		name = "GFX_LOS_Dwarf_Expedition_Motor_Works"
+		# 目标路径：gfx/interface/ideas/LOS/LOS_Dwarf_Expedition_Motor_Works.dds
+		texturefile = "gfx/interface/ideas/LOS/LOS_Dwarf_Expedition_Motor_Works.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_LOS_news_001"
+		texturefile = "gfx/event_pictures/LOS/LOS_news_001.dds"
+	}
+
+	# --- LOS 结局弹窗图占位（美术出图后放入 gfx/interface/gui/end_ui/ 并替换路径即可） ---
+	SpriteType = {
+		name = "GFX_LOS_End_Icon_1"
+		texturefile = "gfx/event_pictures/LOS/LOS_news_001.dds"
+	}
+	SpriteType = {
+		name = "GFX_LOS_End_Icon_2"
+		texturefile = "gfx/event_pictures/LOS/LOS_news_001.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_focus_LOS_one_day"
+		texturefile = "gfx/interface/goals/LOS/LOS_one_day.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_one_day_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_one_day.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_one_day.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_the_king_is_thinking"
+		texturefile = "gfx/interface/goals/LOS/LOS_the_king_is_thinking.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_the_king_is_thinking_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_the_king_is_thinking.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_the_king_is_thinking.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_new_food"
+		texturefile = "gfx/interface/goals/LOS/LOS_new_food.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_new_food_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_new_food.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_new_food.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_he_ask_the_witch"
+		texturefile = "gfx/interface/goals/LOS/LOS_he_ask_the_witch.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_he_ask_the_witch_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_he_ask_the_witch.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_he_ask_the_witch.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_sure_We_can"
+		texturefile = "gfx/interface/goals/LOS/LOS_sure_We_can.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_sure_We_can_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_sure_We_can.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_sure_We_can.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_nonono"
+		texturefile = "gfx/interface/goals/LOS/LOS_nonono.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_nonono_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_nonono.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_nonono.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_start"
+		texturefile = "gfx/interface/goals/LOS/LOS_start.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_start_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_start.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_start.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_training"
+		texturefile = "gfx/interface/goals/LOS/LOS_training.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_training_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_training.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_training.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_pacify"
+		texturefile = "gfx/interface/goals/LOS/LOS_pacify.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_pacify_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_pacify.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_pacify.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_share_food"
+		texturefile = "gfx/interface/goals/LOS/LOS_share_food.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_share_food_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_share_food.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_share_food.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_protect_people"
+		texturefile = "gfx/interface/goals/LOS/LOS_protect_people.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_protect_people_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_protect_people.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_protect_people.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_a_large_land"
+		texturefile = "gfx/interface/goals/LOS/LOS_a_large_land.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_a_large_land_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_a_large_land.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_a_large_land.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_industry"
+		texturefile = "gfx/interface/goals/LOS/LOS_industry.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_industry_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_industry.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_industry.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_agriculture"
+		texturefile = "gfx/interface/goals/LOS/LOS_agriculture.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_agriculture_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_agriculture.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_agriculture.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_ask_association"
+		texturefile = "gfx/interface/goals/LOS/LOS_ask_association.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_ask_association_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_ask_association.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_ask_association.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_our_man"
+		texturefile = "gfx/interface/goals/LOS/LOS_our_man.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_our_man_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_our_man.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_our_man.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_promote_monsteranimal"
+		texturefile = "gfx/interface/goals/LOS/LOS_promote_monsteranimal.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_promote_monsteranimal_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_promote_monsteranimal.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_promote_monsteranimal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_excessive_issuance_of_currency"
+		texturefile = "gfx/interface/goals/LOS/LOS_excessive_issuance_of_currency.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_excessive_issuance_of_currency_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_excessive_issuance_of_currency.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_excessive_issuance_of_currency.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_strong_army"
+		texturefile = "gfx/interface/goals/LOS/LOS_strong_army.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_strong_army_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_strong_army.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_strong_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_tame_the_new_monster"
+		texturefile = "gfx/interface/goals/LOS/LOS_tame_the_new_monster.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_tame_the_new_monster_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_tame_the_new_monster.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_tame_the_new_monster.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_broaden_the_road"
+		texturefile = "gfx/interface/goals/LOS/LOS_broaden_the_road.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_broaden_the_road_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_broaden_the_road.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_broaden_the_road.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_fill_the_belly"
+		texturefile = "gfx/interface/goals/LOS/LOS_fill_the_belly.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_fill_the_belly_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_fill_the_belly.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_fill_the_belly.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_have_a_rest"
+		texturefile = "gfx/interface/goals/LOS/LOS_have_a_rest.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_have_a_rest_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_have_a_rest.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_have_a_rest.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_thereiswill_thereisaway"
+		texturefile = "gfx/interface/goals/LOS/LOS_thereiswill_thereisaway.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_LOS_thereiswill_thereisaway_shine"
+		texturefile = "gfx/interface/goals/LOS/LOS_thereiswill_thereisaway.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LOS/LOS_thereiswill_thereisaway.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_stranded_in_south_asia"
+		texturefile = "gfx/interface/ideas/LOS/LOS_stranded_in_south_asia.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_stranded_in_south_asia_2"
+		texturefile = "gfx/interface/ideas/LOS/LOS_stranded_in_south_asia_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_autoconstruction"
+		texturefile = "gfx/interface/ideas/LOS/LOS_autoconstruction.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_autoconstruction_2"
+		texturefile = "gfx/interface/ideas/LOS/LOS_autoconstruction_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_autoconstruction_3"
+		texturefile = "gfx/interface/ideas/LOS/LOS_autoconstruction_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cookbook"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cookbook.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cookbook_2"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cookbook_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cookbook_3"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cookbook_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_dongeon_ace"
+		texturefile = "gfx/interface/ideas/LOS/LOS_dongeon_ace.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_dongeon_ace_regular"
+		texturefile = "gfx/interface/ideas/LOS/LOS_dongeon_ace_regular.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_dongeon_ace_wild"
+		texturefile = "gfx/interface/ideas/LOS/LOS_dongeon_ace_wild.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_southern_mana"
+		texturefile = "gfx/interface/ideas/LOS/LOS_southern_mana.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_southern_mana_2"
+		texturefile = "gfx/interface/ideas/LOS/LOS_southern_mana_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_southern_mana_3"
+		texturefile = "gfx/interface/ideas/LOS/LOS_southern_mana_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_aoba_scouts_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_aoba_scouts_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_mfd_intel_buff"
+		texturefile = "gfx/interface/ideas/LOS/LOS_mfd_intel_buff.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_mfd_breakthrough_buff"
+		texturefile = "gfx/interface/ideas/LOS/LOS_mfd_breakthrough_buff.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_banquet_court_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_banquet_court_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_food_voucher_boom_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_food_voucher_boom_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_raj_trade_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_raj_trade_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_central_asia_march_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_central_asia_march_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_suez_expedition_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_suez_expedition_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_undead_feast_idea"
+		texturefile = "gfx/interface/ideas/LOS/LOS_undead_feast_idea.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_kabru_tea_cost"
+		texturefile = "gfx/interface/ideas/LOS/LOS_kabru_tea_cost.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_prologue_feast_buff"
+		texturefile = "gfx/interface/ideas/LOS/LOS_prologue_feast_buff.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_roast_great"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_roast_great.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_roast_normal"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_roast_normal.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_stew_great"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_stew_great.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_stew_normal"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_stew_normal.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_fry_great"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_fry_great.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_fry_normal"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_fry_normal.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_soup_great"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_soup_great.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_soup_normal"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_soup_normal.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_raw_great"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_raw_great.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_buff_raw_normal"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_buff_raw_normal.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_LOS_cul_debuff_dark_cuisine"
+		texturefile = "gfx/interface/ideas/LOS/LOS_cul_debuff_dark_cuisine.dds"
+	}
 }
