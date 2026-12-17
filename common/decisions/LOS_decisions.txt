@@ -46,6 +46,41 @@ LOS_decision_category = {
 		}
 		ai_will_do = { factor = 25 }
 	}
+
+	# 向特雷森递交结盟邀请（完成放眼南亚之外 + 特雷森和平且完成统一 -> 开启大胃王三局两胜事件链）
+	LOS_invite_tam_alliance = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 15
+		fire_only_once = yes
+		allowed = { tag = LOS }
+		visible = {
+			has_completed_focus = LOS_out_of_southasia
+			country_exists = TAM
+			NOT = { is_in_faction_with = TAM }
+			NOT = { has_country_flag = LOS_eating_contest_active }
+			NOT = { has_country_flag = LOS_eating_contest_finished }
+		}
+		available = {
+			NOT = { has_war_with = TAM }
+			TAM = {
+				has_war = no
+				is_subject = no
+				is_in_faction = no
+				OR = {
+					has_country_flag = Reunit_Tresen_country
+					has_global_flag = Tresen_civil_war_has_end
+				}
+			}
+		}
+		complete_effect = {
+			# 后续写完「特雷森下战书 -> 第一局 -> 第二局」三个剧情事件后，
+			# 可把此处替换为触发第一个剧情事件，并在第二局事件末尾插入 set_country_flag = LOS_eating_contest_active
+			set_country_flag = LOS_eating_contest_active
+			LOS_eat_ensure_init = yes
+			custom_effect_tooltip = LOS_EAT_START_CONTEST_TT
+		}
+		ai_will_do = { factor = 20 }
+	}
 }
 
 # =========================================================================
@@ -738,5 +773,159 @@ LOS_asia_tour_category = {
 			country_event = { id = LOS_asia_tour.8 }
 		}
 		ai_will_do = { factor = 0 }
+	}
+}
+
+# =========================================================================
+#  特殊玩法 3：大胃王决胜局！（莱欧斯 vs 小栗帽 · 率先达到 100 胜出）
+# =========================================================================
+LOS_eating_contest_category = {
+	# 小栗帽干饭倒计时任务（每 7 天自动推进，落后时发动芦毛灰姑娘加速！）
+	LOS_oguri_eating_mission = {
+		icon = generic_political_discourse
+		allowed = { tag = LOS }
+		activation = {
+			has_country_flag = LOS_eating_contest_active
+			NOT = { has_country_flag = LOS_eat_result_fired }
+		}
+		available = {
+			always = no
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { has_country_flag = LOS_eating_contest_active }
+				has_country_flag = LOS_eat_result_fired
+			}
+		}
+		is_good = no
+		days_mission_timeout = 7
+		fire_only_once = no
+
+		timeout_effect = {
+			if = {
+				limit = { has_country_flag = LOS_eating_contest_active }
+				if = {
+					limit = { check_variable = { LOS_eat_laios > LOS_eat_oguri } }
+					random_list = {
+						60 = { add_to_variable = { LOS_eat_oguri = 15 } }
+						40 = { add_to_variable = { LOS_eat_oguri = 20 } }
+					}
+					custom_effect_tooltip = LOS_EAT_OGURI_SPURT_TT
+				}
+				else = {
+					random_list = {
+						50 = { add_to_variable = { LOS_eat_oguri = 10 } }
+						50 = { add_to_variable = { LOS_eat_oguri = 15 } }
+					}
+					custom_effect_tooltip = LOS_EAT_OGURI_NORMAL_TT
+				}
+				LOS_eat_check_resolution = yes
+			}
+		}
+	}
+
+	# 1. 稳健跟跑（无副作用）
+	LOS_eat_cheer_steady = {
+		icon = generic_decision
+		cost = 10
+		days_re_enable = 6
+		allowed = { tag = LOS }
+		visible = { has_country_flag = LOS_eating_contest_active }
+		available = { has_country_flag = LOS_eating_contest_active }
+		complete_effect = {
+			add_to_variable = { LOS_eat_laios = 10 }
+			custom_effect_tooltip = LOS_EAT_LAIOS_ADD_10_TT
+			LOS_eat_check_resolution = yes
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	# 2. 加速猛吃（大幅推进，但获得 30 天「胃好疼……」负面特质）
+	LOS_eat_push_faster = {
+		icon = generic_prepare_civil_war
+		cost = 20
+		days_re_enable = 8
+		allowed = { tag = LOS }
+		visible = { has_country_flag = LOS_eating_contest_active }
+		available = { has_country_flag = LOS_eating_contest_active }
+		complete_effect = {
+			add_to_variable = { LOS_eat_laios = 20 }
+			custom_effect_tooltip = LOS_EAT_LAIOS_ADD_20_TT
+			LOS_eat_apply_stomachache = yes
+			LOS_eat_check_resolution = yes
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	# 3. 极限冲线！（大幅爆发 +30，小幅掉稳 + 30 天「胃好疼……」负面特质）
+	LOS_eat_final_spurt = {
+		icon = generic_prepare_civil_war
+		cost = 30
+		days_re_enable = 12
+		allowed = { tag = LOS }
+		visible = { has_country_flag = LOS_eating_contest_active }
+		available = {
+			has_country_flag = LOS_eating_contest_active
+			custom_trigger_tooltip = {
+				tooltip = LOS_EAT_FINAL_SPURT_REQ_TT
+				OR = {
+					check_variable = { LOS_eat_oguri > 49 }
+					check_variable = { LOS_eat_oguri > LOS_eat_laios }
+				}
+			}
+		}
+		complete_effect = {
+			add_stability = -0.05
+			add_to_variable = { LOS_eat_laios = 30 }
+			custom_effect_tooltip = LOS_EAT_LAIOS_ADD_30_TT
+			LOS_eat_apply_stomachache = yes
+			LOS_eat_check_resolution = yes
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	# 4. 森西秘制解腻浓汤（小幅推进 + 立刻消除「胃好疼……」！）
+	LOS_eat_senshi_soup = {
+		icon = generic_political_discourse
+		cost = 15
+		days_re_enable = 12
+		allowed = { tag = LOS }
+		visible = { has_country_flag = LOS_eating_contest_active }
+		available = { has_country_flag = LOS_eating_contest_active }
+		complete_effect = {
+			add_to_variable = { LOS_eat_laios = 10 }
+			custom_effect_tooltip = LOS_EAT_LAIOS_ADD_10_TT
+			if = {
+				limit = { has_country_flag = LOS_laios_stomachache_active }
+				LOS_eat_cure_stomachache = yes
+				custom_effect_tooltip = LOS_EAT_CURE_STOMACHACHE_TT
+			}
+			LOS_eat_check_resolution = yes
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	# 5. 联动美食点：撒上迷宫秘制魔物香料！（消耗 1 美食点，+20 且不伤胃）
+	LOS_eat_food_point_boost = {
+		icon = generic_decision
+		cost = 10
+		days_re_enable = 10
+		allowed = { tag = LOS }
+		visible = { has_country_flag = LOS_eating_contest_active }
+		available = {
+			has_country_flag = LOS_eating_contest_active
+			custom_trigger_tooltip = {
+				tooltip = LOS_FOOD_POINT_GE_1_TT
+				check_variable = { LOS_food_point > 0 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { LOS_food_point = 1 }
+			custom_effect_tooltip = LOS_SPEND_FOOD_POINT_1_TT
+			add_to_variable = { LOS_eat_laios = 20 }
+			custom_effect_tooltip = LOS_EAT_LAIOS_ADD_20_TT
+			LOS_eat_check_resolution = yes
+		}
+		ai_will_do = { factor = 25 }
 	}
 }

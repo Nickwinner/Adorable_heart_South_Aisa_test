@@ -138,3 +138,20 @@ defined_text = {
 	text = { trigger = { check_variable = { LOS_asia_tour_step = 7 } } localization_key = LOS_ASIA_CITY_8_NAME }
 	text = { localization_key = LOS_ASIA_CITY_DONE_NAME }
 }
+
+# ========================================================
+#  美食联合协议 · 经济阵营修正展示（新版 Token 架构）
+# ========================================================
+defined_text = {
+	name = GET_Culinary_Union_Pact_modifier
+	text = {
+		localization_key = idea_desc|AH_Culinary_Union_Pact_idea
+	}
+}
+
+defined_text = {
+	name = GET_Culinary_Union_Pact_dynamic_modifier
+	text = {
+		localization_key = Culinary_Union_Pact_dynamic_modifier_tt
+	}
+}

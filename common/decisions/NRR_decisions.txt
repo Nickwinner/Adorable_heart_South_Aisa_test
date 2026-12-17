@@ -770,6 +770,7 @@ NRR_reunite_and_librate_world_category = {
 
 		}
 		remove_effect = {
+			custom_effect_tooltip = NRR_take_the_island_back_from_ENG_limited_war_tt
 			declare_war_on = { 
 				target = RAJ
 				type = annex_everything
@@ -806,7 +807,7 @@ NRR_reunite_and_librate_world_category = {
 		}
 	}
 
-	# 圣杯落日倒计时：当英属印度投降倾向高于 80%（或已投降）并持续 90 天，触发圣杯王国寻求有条件停火事件
+	# 圣杯落日倒计时：当英属印度投降倾向高于 60%（或已投降）并持续 90 天，触发圣杯王国寻求有条件停火事件
 	NRR_force_ENG_chooes_peace = {
 		icon = GFX_decision_eng_trade_unions_demand
 		allowed = {
@@ -828,7 +829,7 @@ NRR_reunite_and_librate_world_category = {
 					is_subject_of = ENG
 				}
 				OR = {
-					surrender_progress > 0.8
+					surrender_progress > 0.6
 					has_capitulated = yes
 				}
 			}
@@ -849,7 +850,7 @@ NRR_reunite_and_librate_world_category = {
 				}
 				RAJ = {
 					has_capitulated = no
-					NOT = { surrender_progress > 0.8 }
+					NOT = { surrender_progress > 0.6 }
 				}
 			}
 		}
@@ -869,7 +870,7 @@ NRR_reunite_and_librate_world_category = {
 							is_subject_of = ENG
 						}
 						OR = {
-							surrender_progress > 0.8
+							surrender_progress > 0.6
 							has_capitulated = yes
 						}
 					}
@@ -1770,6 +1771,12 @@ NRR_MOE_tiger_category = {
 			modifier = {
 				factor = 0
 				tag = MOE
+				NRR = { is_ai = yes }
+				check_variable = { tiger_score > 19 }
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
 				OR = {
 					check_variable = { tiger_score > 64 }
 					check_variable = { global.MOE_tiger_lead > 14 }
@@ -1810,6 +1817,12 @@ NRR_MOE_tiger_category = {
 				factor = 0
 				tag = NRR
 				check_variable = { tiger_score > 29 }
+			}
+			modifier = {
+				factor = 0
+				tag = MOE
+				NRR = { is_ai = yes }
+				check_variable = { tiger_score > 19 }
 			}
 			modifier = {
 				factor = 0
@@ -1862,6 +1875,7 @@ NRR_MOE_tiger_category = {
 				factor = 0
 				tag = MOE
 				OR = {
+					NRR = { is_ai = yes }
 					check_variable = { tiger_score > 59 }
 					check_variable = { global.MOE_tiger_lead > 14 }
 				}
@@ -1905,6 +1919,7 @@ NRR_MOE_tiger_category = {
 				factor = 0
 				tag = MOE
 				OR = {
+					NRR = { is_ai = yes }
 					check_variable = { tiger_score > 59 }
 					check_variable = { global.MOE_tiger_lead > 14 }
 				}
@@ -1956,6 +1971,7 @@ NRR_MOE_tiger_category = {
 				factor = 0
 				tag = MOE
 				OR = {
+					NRR = { is_ai = yes }
 					check_variable = { tiger_score > 59 }
 					check_variable = { global.MOE_tiger_lead > 9 }
 				}
@@ -2004,6 +2020,7 @@ NRR_MOE_tiger_category = {
 				factor = 0
 				tag = MOE
 				OR = {
+					NRR = { is_ai = yes }
 					check_variable = { tiger_score > 59 }
 					check_variable = { global.MOE_tiger_lead > 9 }
 				}
@@ -2049,6 +2066,7 @@ NRR_MOE_tiger_category = {
 				factor = 0
 				tag = MOE
 				OR = {
+					NRR = { is_ai = yes }
 					check_variable = { tiger_score > 59 }
 					check_variable = { global.MOE_tiger_lead > 9 }
 				}
@@ -2109,6 +2127,7 @@ NRR_MOE_tiger_category = {
 			modifier = {
 				add = 2
 				tag = MOE
+				NRR = { is_ai = no }
 				NOT = { has_country_flag = tiger_ai_recent_bid }
 				check_variable = { global.MOE_tiger_lead < -19 }
 				check_variable = { tiger_score < 45 }
@@ -2152,6 +2171,7 @@ NRR_MOE_tiger_category = {
 			modifier = {
 				add = 1
 				tag = MOE
+				NRR = { is_ai = no }
 				NOT = { has_country_flag = tiger_ai_recent_bid }
 				check_variable = { global.MOE_tiger_lead < -24 }
 				check_variable = { tiger_score < 40 }

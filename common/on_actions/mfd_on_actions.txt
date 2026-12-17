@@ -1,11 +1,33 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# 开局 900 天后触发检测：若 MFD、LOS、NRR 均为 AI，则 MFD 获得 LOS 控制省份核心并宣战
+			# 开局 450 天后（1937年3月底）触发检测：若 MFD、LOS、NRR 均为 AI，则 MFD 获得 LOS 控制省份核心并宣战，确保 1939 前解决战斗
 			MFD = {
 				country_event = {
 					id = MFD.event.301
-					days = 900
+					days = 450
+				}
+			}
+		}
+	}
+
+	# 全 AI 节奏保底：MFD 与 LOS 交战且三方均为 AI 时，赋予 MFD 隐藏战时优势（战后自动移除，绝不影响玩家）
+	on_daily_MFD = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					has_war_with = LOS
+					LOS = { is_ai = yes }
+					NRR = { is_ai = yes }
+				}
+				if = {
+					limit = { NOT = { has_idea = MFD_ai_vs_los_edge } }
+					add_ideas = MFD_ai_vs_los_edge
+				}
+				if = {
+					limit = { LOS = { NOT = { has_idea = LOS_ai_vs_mfd_handicap } } }
+					LOS = { add_ideas = LOS_ai_vs_mfd_handicap }
 				}
 			}
 		}

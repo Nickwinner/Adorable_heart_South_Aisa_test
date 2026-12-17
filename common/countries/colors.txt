@@ -28,6 +28,14 @@ FRA = {
     color = rgb { 220 20 60 }
     color_ui = rgb { 255 106 106 }
 }
+BEL = {
+    color = rgb { 193 171 8 }
+    color_ui = rgb { 251 222 10 }
+}
+HOL = {
+    color = rgb { 203 138 74 }
+    color_ui = rgb { 255 179 96 }
+}
 CZE = {	color = rgb { 54 167 156 }
 color_ui = rgb { 70 217 203 }
 }
@@ -643,7 +651,7 @@ GJS = {#大德黑
     color_ui = rgb { 85 85 85 }
 }
 
-GLO = {#斯洛伐克
+GBK = {#巴尔干
     color = rgb { 75 75 75 }
     color_ui = rgb { 85 85 85 }
 }
@@ -1064,6 +1072,14 @@ WUH = {
     color = rgb { 30 102 113 }
     color_ui = rgb { 30 102 113 }
 }
+GDC = {
+    color = rgb { 45 134 89 }
+    color_ui = rgb { 25 77 51 }
+}
+RNG = {
+    color = rgb { 162 92 132 }
+    color_ui = rgb { 132 68 104 }
+}
 LSA = {
     color = rgb { 1 68 121 }
     color_ui = rgb { 1 68 121 }
@@ -1368,7 +1384,7 @@ MA0 = {
 	color = rgb { 245 245 245 }
 	color_ui = rgb { 245 245 245 }
 }
-PA1 = {
+ROP = {
 	color = rgb { 103 155 151 }
 	color_ui = rgb { 103 155 151 }
 }
@@ -1389,7 +1405,7 @@ PAU = {
 	color_ui = rgb { 90 120 167 }
 }
 LHS = {
-	color = rgb { 255 0 0 }
+	color = rgb { 213 45 45 }
 	color_ui = rgb { 255 61 61 }
 }
 QYJ = {
@@ -1411,6 +1427,34 @@ WL1 = {
 EAS = {
 	color = rgb { 111 81 195 }
 	color_ui = rgb { 111 81 195 }
+}
+YSE = {
+	color = rgb { 35 71 113 }
+	color_ui = rgb { 35 71 113 }
+}
+YAJ = {
+	color = rgb { 165 42 42 }
+	color_ui = rgb { 165 42 42 }
+}
+YJB = {
+	color = rgb { 172 52 44 }
+	color_ui = rgb { 172 52 44 }
+}
+YNF = {
+	color = rgb { 148 38 52 }
+	color_ui = rgb { 148 38 52 }
+}
+YLB = {
+	color = rgb { 160 56 38 }
+	color_ui = rgb { 160 56 38 }
+}
+YXF = {
+	color = rgb { 152 44 62 }
+	color_ui = rgb { 152 44 62 }
+}
+FOR = {
+	color = rgb { 14 102 184 }
+	color_ui = rgb { 14 102 184 }
 }
 
 # === South Asia Submod ===

@@ -327,4 +327,32 @@ spriteTypes = {
 		name = "GFX_idea_NRR_nightraid_lead_idea"
 		texturefile = "gfx/interface/ideas/NRR/NRR_nightraid_lead_idea.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_republic_foundation"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_republic_foundation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_rule_of_law"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_rule_of_law.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_economic_vitality"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_economic_vitality.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_prosperous_ganges"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_prosperous_ganges.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_prudent_defense"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_prudent_defense.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_democratic_diplomacy"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_democratic_diplomacy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRR_blue_unified_army"
+		texturefile = "gfx/interface/ideas/NRR/NRR_blue_unified_army.dds"
+	}
 }

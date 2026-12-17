@@ -101,6 +101,44 @@ leader_traits = {
 		}
 	}
 
+	master_of_drinking = { # 酒精达人 酒精喵喵
+		random = no
+		sprite = 10
+		stability_factor = 0.05
+		war_support_factor = 0.05
+		consumer_goods_factor = -0.05
+		political_power_gain = 0.10
+		research_speed_factor = -0.03
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	master_of_dad_jokes = { # 冷笑话高手 关西喵喵
+		random = no
+		sprite = 10
+		political_power_factor = 0.05
+		stability_factor = 0.05
+		winter_attrition_factor = -0.10
+		acclimatization_cold_climate_gain_factor = 0.15
+		opinion_gain_monthly_factor = -0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	the_only_normal_cat = { # 唯一正常猫 佐藤妹子
+		random = no
+		sprite = 10
+		stability_factor = 0.05
+		research_speed_factor = 0.05
+		political_power_factor = 0.05
+		production_speed_buildings_factor = 0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
 	Cakravartin = { # 轮转圣王 阿育王
 		random = no
 		sprite = 13

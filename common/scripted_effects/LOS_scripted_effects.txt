@@ -629,3 +629,176 @@ LOS_transfer_nrr_characters_effect = {
 	}
 	custom_effect_tooltip = LOS_TRANSFER_NRR_CHARS_TT
 }
+
+# ========================================================
+#  特殊玩法 3：LOS vs TAM 大胃王决胜局 辅助脚本效果
+#  仅需 set_country_flag = LOS_eating_contest_active 即可开启整套决议与 GUI
+# ========================================================
+LOS_eat_sync_frames = {
+	clamp_variable = { var = LOS_eat_laios min = 0 max = 100 }
+	clamp_variable = { var = LOS_eat_oguri min = 0 max = 100 }
+	set_variable = { LOS_eat_laios_frame = LOS_eat_laios }
+	add_to_variable = { LOS_eat_laios_frame = 1 }
+	clamp_variable = { var = LOS_eat_laios_frame min = 1 max = 101 }
+	set_variable = { LOS_eat_oguri_frame = LOS_eat_oguri }
+	add_to_variable = { LOS_eat_oguri_frame = 1 }
+	clamp_variable = { var = LOS_eat_oguri_frame min = 1 max = 101 }
+}
+
+LOS_eat_ensure_init = {
+	if = {
+		limit = {
+			has_country_flag = LOS_eating_contest_active
+			NOT = { has_country_flag = LOS_eating_contest_initialized }
+		}
+		set_country_flag = LOS_eating_contest_initialized
+		clr_country_flag = LOS_eat_result_fired
+		set_variable = { LOS_eat_laios = 0 }
+		set_variable = { LOS_eat_oguri = 0 }
+		LOS_eat_sync_frames = yes
+	}
+}
+
+LOS_eat_apply_stomachache = {
+	set_variable = { LOS_stomachache_days_left = 30 }
+	set_country_flag = LOS_laios_stomachache_active
+	if = {
+		limit = {
+			has_country_leader = { character = LOS_LOS ruling_only = yes }
+			NOT = { has_country_leader_with_trait = LOS_trait_stomachache }
+		}
+		add_country_leader_trait = LOS_trait_stomachache
+	}
+	custom_effect_tooltip = LOS_EAT_STOMACHACHE_TT
+}
+
+LOS_eat_cure_stomachache = {
+	clr_country_flag = LOS_laios_stomachache_active
+	set_variable = { LOS_stomachache_days_left = 0 }
+	if = {
+		limit = { has_country_leader_with_trait = LOS_trait_stomachache }
+		remove_country_leader_trait = LOS_trait_stomachache
+	}
+}
+
+LOS_eat_check_resolution = {
+	LOS_eat_sync_frames = yes
+	if = {
+		limit = {
+			has_country_flag = LOS_eating_contest_active
+			NOT = { has_country_flag = LOS_eat_result_fired }
+			check_variable = { LOS_eat_laios > 99 }
+		}
+		set_country_flag = LOS_eat_result_fired
+		country_event = { id = LOS_eat.2 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = LOS_eating_contest_active
+			NOT = { has_country_flag = LOS_eat_result_fired }
+			check_variable = { LOS_eat_oguri > 99 }
+		}
+		set_country_flag = LOS_eat_result_fired
+		country_event = { id = LOS_eat.3 }
+	}
+}
+
+LOS_eat_daily_tick = {
+	# 0. 若通过任意事件或控制台直接 set_country_flag = LOS_eating_contest_active，自动完成首次初始化
+	LOS_eat_ensure_init = yes
+
+	# 1. 莱欧斯「胃好疼……」30 天自动计时与移除
+	if = {
+		limit = {
+			has_country_flag = LOS_laios_stomachache_active
+			check_variable = { LOS_stomachache_days_left > 0 }
+		}
+		subtract_from_variable = { LOS_stomachache_days_left = 1 }
+		if = {
+			limit = { check_variable = { LOS_stomachache_days_left < 1 } }
+			LOS_eat_cure_stomachache = yes
+		}
+	}
+
+	# 2. 比赛期间若特雷森灭亡或与黄金国开战，自动收场并隐藏决议组
+	if = {
+		limit = {
+			has_country_flag = LOS_eating_contest_active
+			OR = {
+				NOT = { country_exists = TAM }
+				has_war_with = TAM
+			}
+		}
+		clr_country_flag = LOS_eating_contest_active
+		clr_country_flag = LOS_eating_contest_initialized
+		set_country_flag = LOS_eating_contest_finished
+	}
+}
+
+# ========================================================
+#  美食联合协议（经济阵营：与美食研究所大成功 0~10 次联动）
+# ========================================================
+Culinary_Union_Pact_effect = {
+	clear_array = global.Culinary_Union_Pact_member
+	set_variable = { global.num_of_Culinary_Union_Pact = 0 }
+	every_country = {
+		limit = {
+			exists = yes
+			check_variable = { THIS.economy_faction_var = token:eco_Culinary_Union_Pact }
+		}
+		add_to_array = { global.Culinary_Union_Pact_member = THIS }
+		add_to_variable = { global.num_of_Culinary_Union_Pact = 1 }
+	}
+	Culinary_Union_Pact_modifier_effect = yes
+}
+
+Culinary_Union_Pact_modifier_effect = {
+	clamp_variable = { var = global.LOS_cul_great_success_count min = 0 max = 10 }
+
+	# 每次大成功：工厂产出 +1%（10次封顶 +10%）
+	set_variable = { global.Culinary_Union_Pact_factory_output = global.LOS_cul_great_success_count }
+	divide_variable = { global.Culinary_Union_Pact_factory_output = 100 }
+	clamp_variable = { var = global.Culinary_Union_Pact_factory_output min = 0 max = 0.10 }
+
+	# 每次大成功：建造速度 +1%（10次封顶 +10%）
+	set_variable = { global.Culinary_Union_Pact_build_speed = global.LOS_cul_great_success_count }
+	divide_variable = { global.Culinary_Union_Pact_build_speed = 100 }
+	clamp_variable = { var = global.Culinary_Union_Pact_build_speed min = 0 max = 0.10 }
+
+	# 每次大成功：科研速度 +0.5%（10次封顶 +5%）
+	set_variable = { global.Culinary_Union_Pact_research_speed = global.LOS_cul_great_success_count }
+	divide_variable = { global.Culinary_Union_Pact_research_speed = 200 }
+	clamp_variable = { var = global.Culinary_Union_Pact_research_speed min = 0 max = 0.05 }
+
+	# 每次大成功：消费品系数 -0.5%（10次封顶 -5%）
+	set_variable = { global.Culinary_Union_Pact_consumer_goods = global.LOS_cul_great_success_count }
+	multiply_variable = { global.Culinary_Union_Pact_consumer_goods = -0.005 }
+	clamp_variable = { var = global.Culinary_Union_Pact_consumer_goods min = -0.05 max = 0 }
+
+	# 每次大成功：每月人口 +1.5%（10次封顶 +15%）
+	set_variable = { global.Culinary_Union_Pact_monthly_pop = global.LOS_cul_great_success_count }
+	multiply_variable = { global.Culinary_Union_Pact_monthly_pop = 0.015 }
+	clamp_variable = { var = global.Culinary_Union_Pact_monthly_pop min = 0 max = 0.15 }
+}
+
+LOS_join_Culinary_Union_Pact = {
+	if = {
+		limit = {
+			NOT = { has_idea = AH_Culinary_Union_Pact_idea }
+		}
+		set_variable = { economy_faction_var = token:eco_Culinary_Union_Pact }
+		add_ideas = AH_Culinary_Union_Pact_idea
+	}
+}
+
+# 每次在美食研究所达成「大成功」时调用（即便尚未建立协议也会预先记录，上限 10 次）
+LOS_cul_record_great_success = {
+	if = {
+		limit = {
+			check_variable = { global.LOS_cul_great_success_count < 10 }
+		}
+		add_to_variable = { global.LOS_cul_great_success_count = 1 }
+		custom_effect_tooltip = LOS_CUL_PACT_GREAT_SUCCESS_UP_TT
+	}
+	Culinary_Union_Pact_modifier_effect = yes
+}

@@ -16,7 +16,7 @@ country_event = {
 	}
 }
 
-# 开局 900 天后：若 MFD、LOS、NRR 均为 AI，MFD 获得 LOS 控制省份核心并向 LOS 宣战
+# 开局 450 天后（1937年3月底）：若 MFD、LOS、NRR 均为 AI，MFD 获得 LOS 控制省份核心并向 LOS 宣战
 country_event = {
 	id = MFD.event.301
 	hidden = yes

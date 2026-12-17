@@ -150,10 +150,7 @@ LOS_Golden_Harbor_Shipyard = {
 	}
 	available = {
 		FROM = {
-			OR = {
-				owns_state = 431 # 加尔各答
-				has_country_flag = LOS_raj_peace_port_access # 或对 RAJ 走和平租港线
-			}
+			owns_state = 431 # 加尔各答
 			num_of_naval_factories > 9
 		}
 	}

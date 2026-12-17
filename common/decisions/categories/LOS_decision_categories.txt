@@ -35,3 +35,17 @@ LOS_asia_tour_category = {
 	}
 	priority = 90
 }
+
+# 特殊玩法 3：大胃王决胜局！（对特雷森结盟事件链，仅比赛期间显示，不常驻）
+LOS_eating_contest_category = {
+	icon = GFX_decision_category_generic_political_actions
+	scripted_gui = LOS_eating_contest_ui
+	allowed = {
+		tag = LOS
+	}
+	visible = {
+		tag = LOS
+		has_country_flag = LOS_eating_contest_active
+	}
+	priority = 98
+}

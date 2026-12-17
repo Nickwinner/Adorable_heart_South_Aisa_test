@@ -20,11 +20,11 @@ NRR_rebuild_category = {
 	}
 	available = {
 		tag = NRR
-		has_country_flag = NRR_thecurtainrises
+		has_completed_focus = NRR_wait_calls
 	}
 	visible = {
 		tag = NRR
-		has_country_flag = NRR_thecurtainrises
+		has_completed_focus = NRR_wait_calls
 	}
 	
 }

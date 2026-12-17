@@ -47,6 +47,47 @@ on_actions = {
 				}
 				NRR_MOE_tiger_collect_debts = yes
 			}
+			# 4. 全 AI 节奏保底：NRR 与 MOE 交战且双方均为 AI 时，赋予 NRR 隐藏战时优势确保 1937 底前速通 MOE（绝不影响玩家）
+			if = {
+				limit = {
+					is_ai = yes
+					has_war_with = MOE
+					MOE = { is_ai = yes }
+				}
+				if = {
+					limit = { NOT = { has_idea = NRR_ai_vs_moe_edge } }
+					add_ideas = NRR_ai_vs_moe_edge
+				}
+				if = {
+					limit = { MOE = { NOT = { has_idea = MOE_ai_vs_nrr_handicap } } }
+					MOE = { add_ideas = MOE_ai_vs_nrr_handicap }
+				}
+			}
+			# 5. 全 AI 蓝线统合南亚：AI NRR 走完命运十字路进入蓝线（且 MFD 已解决 LOS 或临近 1939 兜底）后，向 ENG 提交南亚协约
+			if = {
+				limit = {
+					is_ai = yes
+					has_country_flag = NRR_democracy_republic_survived
+					NOT = { has_country_flag = NRR_ai_eng_pact_sent }
+					has_war = no
+					country_exists = ENG
+					ENG = {
+						is_subject = no
+						NOT = { has_war_with = NRR }
+					}
+					OR = {
+						NOT = { country_exists = LOS }
+						date > 1938.11.1
+					}
+				}
+				set_country_flag = NRR_ai_eng_pact_sent
+				ENG = {
+					country_event = {
+						id = NRR.event.125
+						days = 3
+					}
+				}
+			}
 		}
 	}
 

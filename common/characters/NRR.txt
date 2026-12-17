@@ -321,6 +321,87 @@ characters = {
 		}	
 	}
 
+	NRR_AruNeko = {
+		name = "酒精喵喵"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NRR/AruNeko.dds"
+				small = "gfx/interface/ideas/NRR/idea_AruNeko.dds"
+			}
+		}
+		
+		advisor = {
+			slot = political_advisor
+			idea_token = NRR_AruNeko
+			allowed = {
+				OR = {
+					original_tag = NRR
+					original_tag = LOS
+				}
+			}
+			traits = {
+				master_of_drinking
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NRR_KansaiNeko = {
+		name = "关西喵喵"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NRR/KansaiNeko.dds"
+				small = "gfx/interface/ideas/NRR/idea_KansaiNeko.dds"
+			}
+		}
+		
+		advisor = {
+			slot = political_advisor
+			idea_token = NRR_KansaiNeko
+			allowed = {
+				OR = {
+					original_tag = NRR
+					original_tag = LOS
+				}
+			}
+			traits = {
+				master_of_dad_jokes
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	NRR_SatoImoko = {
+		name = "佐藤妹子"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NRR/SatoImoko.dds"
+				small = "gfx/interface/ideas/NRR/idea_SatoImoko.dds"
+			}
+		}
+		
+		advisor = {
+			slot = political_advisor
+			idea_token = NRR_SatoImoko
+			allowed = {
+				OR = {
+					original_tag = NRR
+					original_tag = LOS
+				}
+			}
+			traits = {
+				the_only_normal_cat
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
 	NRR_Arjuna = {
 		name = "阿周那"
 		portraits = {

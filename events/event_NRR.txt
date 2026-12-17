@@ -20,12 +20,12 @@ country_event = {
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment_0
-			amount = -3000
+			amount = -750
 			producer = ROOT
 		}
 		add_equipment_to_stockpile = {
 			type = support_equipment
-			amount = -750
+			amount = -150
 			producer = ROOT
 		}
 		FROM = {
@@ -64,7 +64,7 @@ country_event = {
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment_0
-			amount = -1000
+			amount = -500
 			producer = ROOT
 		}
 		FROM = {
@@ -103,7 +103,7 @@ country_event = {
 		}
 		add_equipment_to_stockpile = {
 			type = infantry_equipment_0
-			amount = -2000
+			amount = -1000
 			producer = ROOT
 		}
 		FROM = {
@@ -139,12 +139,12 @@ country_event = {
 		name = NRR.event.askforhelp.10.a
 		add_equipment_to_stockpile = {
 			type = infantry_equipment_0
-			amount = 3000
+			amount = 750
 			producer = FROM
 		}
 		add_equipment_to_stockpile = {
 			type = support_equipment
-			amount = 750
+			amount = 150
 			producer = FROM
 		}
 		add_popularity = {
@@ -166,7 +166,7 @@ country_event = {
 		name = NRR.event.askforhelp.10.a
 		add_equipment_to_stockpile = {
 			type = infantry_equipment_0
-			amount = 1000
+			amount = 500
 			producer = FROM
 		}
 		add_popularity = {
@@ -188,7 +188,7 @@ country_event = {
 		name = NRR.event.askforhelp.10.a
 		add_equipment_to_stockpile = {
 			type = infantry_equipment_0
-			amount = 2000
+			amount = 1000
 			producer = FROM
 		}
 		add_popularity = {
@@ -628,10 +628,7 @@ country_event = {
 		}
 		set_power_balance = {
 			id = NRR_crossroad_balance
-		}
-		add_power_balance_value = {
-			id = NRR_crossroad_balance
-			value = 0.2
+			set_value = 0.2
 		}
 
 		ANR = {
@@ -653,6 +650,9 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
 		}
+		ai_chance = {
+			base = 100
+		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = 0.1
@@ -660,10 +660,12 @@ country_event = {
 	}
 	option = {
 	    name = NRR.event.11.b
-		set_country_flag = NRR_has_senate
+		ai_chance = {
+			base = 0
+		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
-			value = -0.1
+			value = -0.05
 		}
 	}
 }
@@ -681,6 +683,9 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
 		}
+		ai_chance = {
+			base = 100
+		}
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = 0.05
@@ -688,6 +693,10 @@ country_event = {
 	}
 	option = {
 	    name = NRR.event.12.b
+		ai_chance = {
+			base = 0
+		}
+		set_country_flag = NRR_has_senate
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
 			value = -0.05
@@ -721,18 +730,15 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
 		}
-		add_power_balance_value = {
-			id = NRR_crossroad_balance
-			value = 0.05
+		ai_chance = {
+			base = 100
 		}
-		
 		NRR_submit_bill_1 = yes
 	}
 	option = {
 	    name = NRR.event.14.b
-		add_power_balance_value = {
-			id = NRR_crossroad_balance
-			value = -0.05
+		ai_chance = {
+			base = 0
 		}
 		NRR_submit_bill_2 = yes
 	}
@@ -751,20 +757,16 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
 		}
-		add_power_balance_value = {
-			id = NRR_crossroad_balance
-			value = 0.05
+		ai_chance = {
+			base = 100
 		}
-		
 		NRR_submit_bill_3 = yes
 	}
 	option = {
 	    name = NRR.event.15.b
-		add_power_balance_value = {
-			id = NRR_crossroad_balance
-			value = -0.05
-		}		
-		
+		ai_chance = {
+			base = 0
+		}
 		NRR_submit_bill_4 = yes
 	}
 }
@@ -782,6 +784,9 @@ country_event = { #清白先生
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
 		}
+		ai_chance = {
+			base = 100
+		}
 		NRR_submit_bill_5 = yes
         hidden_effect ={
 		
@@ -789,6 +794,9 @@ country_event = { #清白先生
 	}
 	option = {
 	    name = NRR.event.16.b
+		ai_chance = {
+			base = 0
+		}
 		NRR_submit_bill_6 = yes
 		hidden_effect ={
 		
@@ -825,7 +833,7 @@ country_event = {
 	    name = NRR.event.18.a
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
-			value = -0.15
+			value = -0.25
 		}
 	}
 }
@@ -843,6 +851,9 @@ country_event = { #除鼠计划
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
 		}
+		ai_chance = {
+			base = 100
+		}
 		NRR_submit_bill_7 = yes
         hidden_effect ={
 		
@@ -850,6 +861,9 @@ country_event = { #除鼠计划
 	}
 	option = {
 	    name = NRR.event.19.b
+		ai_chance = {
+			base = 0
+		}
 		NRR_submit_bill_8 = yes
 		hidden_effect ={
 		
@@ -895,7 +909,7 @@ country_event = {
 		    }
 		add_power_balance_value = {
 			id = NRR_crossroad_balance
-			value = -0.15
+			value = -0.25
 		}
 	}
 	
@@ -960,7 +974,6 @@ country_event = {
 	id =  NRR.event.26
 	title = NRR.event.26.t
 	desc = NRR.event.26.d
-	picture = GFX_NRR_event042
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -973,6 +986,7 @@ country_event = {
 	id =  NRR.event.27
 	title = NRR.event.27.t
 	desc = NRR.event.27.d
+	picture = GFX_NRR_event049
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -985,6 +999,7 @@ country_event = {
 	id =  NRR.event.28
 	title = NRR.event.28.t
 	desc = NRR.event.28.d
+	picture = GFX_NRR_event050
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1009,6 +1024,7 @@ country_event = {
 	id =  NRR.event.30
 	title = NRR.event.30.t
 	desc = NRR.event.30.d
+	picture = GFX_NRR_event051
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1195,6 +1211,18 @@ country_event = {
 	option = {
 	    name = NRR.event.40.a
 		add_manpower = -1
+		add_political_power = 50
+		add_stability = 0.05
+		if = {
+			limit = { has_idea = NRR_blue_republic_foundation }
+			swap_ideas = {
+				remove_idea = NRR_blue_republic_foundation
+				add_idea = NRR_blue_rule_of_law
+			}
+		}
+		else = {
+			add_ideas = NRR_blue_rule_of_law
+		}
 	}
 }
 
@@ -1203,18 +1231,42 @@ country_event = {
 	id =  NRR.event.41
 	title = NRR.event.41.t
 	desc = NRR.event.41.d
+	picture = GFX_NRR_event052
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 	    name = NRR.event.41.a
+		add_political_power = 50
+		add_stability = 0.05
+		if = {
+			limit = {
+				1237 = { is_owned_and_controlled_by = ROOT }
+			}
+			1237 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_coastal = yes
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
 		set_variable = { end_ui_var = 1 }
 		set_country_flag = NRR_democratic_end
 		country_event = { id = NRR.event.36  days = 3}
 	}
 }
 
-country_event = { 
+country_event = { #天气预报（转线路分流接口）
     
 	id =  NRR.event.42
 	title = NRR.event.42.t
@@ -1222,19 +1274,52 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
+	# 蓝线-娜洁希坦线：无 coop 且命运十字路权力平衡 >= 0
 	option = {
 	    name = NRR.event.42.a
 		trigger = {
 			NOT = { has_country_flag = NRR_choose_coop }
+			NOT = {
+				power_balance_value = {
+					id = NRR_crossroad_balance
+					value < 0
+				}
+			}
 		}
 	}
+
+	# 红线-塔兹米线：有 coop 且命运十字路权力平衡 < 0
 	option = {
 	    name = NRR.event.42.b
-		hidden_effect ={
-		country_event = {
-			    id = NRR.event.31
+		trigger = {
+			has_country_flag = NRR_choose_coop
+			power_balance_value = {
+				id = NRR_crossroad_balance
+				value < 0
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = NRR.event.31
 				days = 5
-		    }
+			}
+		}
+	}
+
+	# 蓝线拓展-拉伯克线预留接口：无 coop 且命运十字路权力平衡 < 0
+	option = {
+	    name = NRR.event.42.c
+		trigger = {
+			NOT = { has_country_flag = NRR_choose_coop }
+			power_balance_value = {
+				id = NRR_crossroad_balance
+				value < 0
+			}
+		}
+		hidden_effect = {
+			set_country_flag = NRR_lubbock_route_hook
+			# TODO: 未来制作拉伯克线时，在此处触发拉伯克线起始事件链（如 country_event = { id = ... days = 5 }）
+			# 并在接权事件中仿照 NRR.event.35 更换国家领导人（自动取消 NRR_the_fate_come）、清除 NRR_fate_crossroad 与 NRR_crossroad_balance
 		}
 	}
 }
@@ -1260,6 +1345,12 @@ country_event = { #尼古喵喵
 		ZIM = {
 			NRR_YaniNeko = {
 				set_nationality = NRR
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = NRR.event.128
+				days = 30
 			}
 		}
 	}
@@ -1347,6 +1438,7 @@ country_event = {
 	id =  NRR.event.47
 	title = NRR.event.47.t
 	desc = NRR.event.47.d
+	picture = GFX_NRR_event053
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1378,7 +1470,7 @@ country_event = {
 country_event = { #渡河而死
     
 	id =  NRR.event.49
-	picture = GFX_NRR_event014
+	picture = GFX_NRR_event054
 	title = NRR.event.49.t
 	desc = NRR.event.49.d
 	is_triggered_only = yes
@@ -1404,7 +1496,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.51
-	picture = GFX_NRR_event021
+	picture = GFX_NRR_event055
 	title = NRR.event.51.t
 	desc = NRR.event.51.d
 	is_triggered_only = yes
@@ -1424,6 +1516,7 @@ country_event = {
 	id =  NRR.event.52
 	title = NRR.event.52.t
 	desc = NRR.event.52.d
+	picture = GFX_NRR_event056
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1455,7 +1548,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.54
-	picture = GFX_NRR_event007
+	picture = GFX_NRR_event057
 	title = NRR.event.54.t
 	desc = NRR.event.54.d
 	is_triggered_only = yes
@@ -1508,7 +1601,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.57
-	picture = GFX_NRR_event007
+	picture = GFX_NRR_event058
 	title = NRR.event.57.t
 	desc = NRR.event.57.d
 	is_triggered_only = yes
@@ -1530,6 +1623,7 @@ country_event = {
 	id =  NRR.event.58
 	title = NRR.event.58.t
 	desc = NRR.event.58.d
+	picture = GFX_NRR_event059
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1541,7 +1635,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.59
-	picture = GFX_NRR_event017
+	picture = GFX_NRR_event060
 	title = NRR.event.59.t
 	desc = NRR.event.59.d
 	is_triggered_only = yes
@@ -1650,7 +1744,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.61
-	picture = GFX_NRR_event019
+	picture = GFX_NRR_event061
 	title = NRR.event.61.t
 	desc = NRR.event.61.d
 	is_triggered_only = yes
@@ -1677,7 +1771,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.62
-	picture = GFX_NRR_event020
+	picture = GFX_NRR_event062
 	title = NRR.event.62.t
 	desc = NRR.event.62.d
 	is_triggered_only = yes
@@ -1754,24 +1848,64 @@ country_event = {
 
 	option = {
 	    name = NRR.event.65.a
+		hidden_effect = {
+				# every_country = {
+				# 	limit = { is_ai = no }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { adorable_heart_super_event_var = 202 }
+						adorable_heart_fire_super_event = yes
+					}
+				# }
+		}
 	}
 	option = {
 	    name = NRR.event.65.b
 		set_cosmetic_tag = NRR_NADC
+		hidden_effect = {
+				# every_country = {
+				# 	limit = { is_ai = no }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { adorable_heart_super_event_var = 202 }
+						adorable_heart_fire_super_event = yes
+					}
+				# }
+		}
 	}
 	option = {
 	    name = NRR.event.65.c
 		set_cosmetic_tag = NRR_NAU
+		hidden_effect = {
+				# every_country = {
+				# 	limit = { is_ai = no }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { adorable_heart_super_event_var = 202 }
+						adorable_heart_fire_super_event = yes
+					}
+				# }
+		}
 	}
 	option = {
 	    name = NRR.event.65.d
 		set_cosmetic_tag = NRR_NARU
+		hidden_effect = {
+				# every_country = {
+				# 	limit = { is_ai = no }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { adorable_heart_super_event_var = 202 }
+						adorable_heart_fire_super_event = yes
+					}
+				# }
+		}
 	}
 }
 country_event = { 
     
 	id =  NRR.event.66
-	picture = GFX_NRR_event022
+	picture = GFX_NRR_event063
 	title = NRR.event.66.t
 	desc = NRR.event.66.d
 	is_triggered_only = yes
@@ -1801,7 +1935,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.68
-	picture = GFX_NRR_event026
+	picture = GFX_NRR_event064
 	title = NRR.event.68.t
 	desc = NRR.event.68.d
 	is_triggered_only = yes
@@ -1821,6 +1955,7 @@ country_event = {
 	id =  NRR.event.69
 	title = NRR.event.69.t
 	desc = NRR.event.69.d
+	picture = GFX_NRR_event065
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1831,7 +1966,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.70
-	picture = GFX_NRR_event007
+	picture = GFX_NRR_event066
 	title = NRR.event.70.t
 	desc = NRR.event.70.d
 	is_triggered_only = yes
@@ -1844,7 +1979,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.71
-	picture = GFX_NRR_event009
+	picture = GFX_NRR_event067
 	title = NRR.event.71.t
 	desc = NRR.event.71.d
 	is_triggered_only = yes
@@ -1862,7 +1997,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.72
-	picture = GFX_NRR_event027
+	picture = GFX_NRR_event068
 	title = NRR.event.72.t
 	desc = NRR.event.72.d
 	is_triggered_only = yes
@@ -1880,7 +2015,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.73
-	picture = GFX_NRR_event009
+	picture = GFX_NRR_event069
 	title = NRR.event.73.t
 	desc = NRR.event.73.d
 	is_triggered_only = yes
@@ -1900,6 +2035,7 @@ country_event = {
 	id =  NRR.event.74
 	title = NRR.event.74.t
 	desc = NRR.event.74.d
+	picture = GFX_NRR_event070
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1910,7 +2046,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.75
-	picture = GFX_NRR_event020
+	picture = GFX_NRR_event071
 	title = NRR.event.75.t
 	desc = NRR.event.75.d
 	is_triggered_only = yes
@@ -1928,7 +2064,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.76
-	picture = GFX_NRR_event007
+	picture = GFX_NRR_event072
 	title = NRR.event.76.t
 	desc = NRR.event.76.d
 	is_triggered_only = yes
@@ -2033,7 +2169,7 @@ country_event = {
 country_event = {  #使命完成
     
 	id =  NRR.event.80
-	picture = GFX_NRR_event017
+	picture = GFX_NRR_event073
 	title = NRR.event.80.t
 	desc = NRR.event.80.d
 	is_triggered_only = yes
@@ -2067,6 +2203,7 @@ country_event = {
 	id =  NRR.event.81
 	title = NRR.event.81.t
 	desc = NRR.event.81.d
+	picture = GFX_NRR_event074
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -2077,7 +2214,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.82
-	picture = GFX_NRR_event017
+	picture = GFX_NRR_event075
 	title = NRR.event.82.t
 	desc = NRR.event.82.d
 	is_triggered_only = yes
@@ -2099,7 +2236,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.83
-	picture = GFX_NRR_event007
+	picture = GFX_NRR_event076
 	title = NRR.event.83.t
 	desc = NRR.event.83.d
 	is_triggered_only = yes
@@ -2174,7 +2311,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.85
-	picture = GFX_NRR_event017
+	picture = GFX_NRR_event077
 	title = NRR.event.85.t
 	desc = NRR.event.85.d
 	is_triggered_only = yes
@@ -2191,7 +2328,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.86
-	picture = GFX_NRR_event009
+	picture = GFX_NRR_event078
 	title = NRR.event.86.t
 	desc = NRR.event.86.d
 	is_triggered_only = yes
@@ -2204,10 +2341,10 @@ country_event = {
 		}
 	}
 }
-country_event = {  #第一天 加尔各答
+country_event = {  #第一天 卡拉奇
     
 	id =  NRR.event.87
-	picture = GFX_NRR_event010
+	picture = GFX_NRR_event079
 	title = NRR.event.87.t
 	desc = NRR.event.87.d
 	is_triggered_only = yes
@@ -2216,15 +2353,9 @@ country_event = {  #第一天 加尔各答
 	option = {
 	    name = NRR.event.87.a
 		clr_country_flag = NRR_TZM_revolution
-		clr_country_flag = NRR_inner_circle_unlocked
+		clr_country_flag = NRR_order_is_normal
 		set_country_flag = NRR_kolkata_crisis
 		mark_focus_tree_layout_dirty = yes
-		hidden_effect = {
-			if = { limit = { has_idea = NRR_ic_buff_leader } remove_ideas = NRR_ic_buff_leader }
-			if = { limit = { has_idea = NRR_ic_buff_MY } remove_ideas = NRR_ic_buff_MY }
-			if = { limit = { has_idea = NRR_ic_buff_LBK } remove_ideas = NRR_ic_buff_LBK }
-			if = { limit = { has_idea = NRR_ic_buff_chitong } remove_ideas = NRR_ic_buff_chitong }
-		}
 
 
 		NRR = {
@@ -2261,6 +2392,7 @@ country_event = {
 	id =  NRR.event.88
 	title = NRR.event.88.t
 	desc = NRR.event.88.d
+	picture = GFX_NRR_event080
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -2273,6 +2405,7 @@ country_event = {
 	id =  NRR.event.89
 	title = NRR.event.89.t
 	desc = NRR.event.89.d
+	picture = GFX_NRR_event081
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -2283,7 +2416,6 @@ country_event = {
 country_event = {   #下达命令 转折点
     
 	id =  NRR.event.90
-	picture = GFX_NRR_event008
 	title = NRR.event.90.t
 	desc = NRR.event.90.d
 	is_triggered_only = yes
@@ -2308,7 +2440,7 @@ country_event = {   #下达命令 转折点
 country_event = { #好结局
     
 	id =  NRR.event.91
-	picture = GFX_NRR_event014
+	picture = GFX_NRR_event083
 	title = NRR.event.91.t
 	desc = NRR.event.91.d
 	is_triggered_only = yes
@@ -2373,6 +2505,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.96
+	picture = GFX_NRR_event084
 	title = NRR.event.96.t
 	desc = NRR.event.96.d
 	is_triggered_only = yes
@@ -2385,6 +2518,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.97
+	picture = GFX_NRR_event085
 	title = NRR.event.97.t
 	desc = NRR.event.97.d
 	is_triggered_only = yes
@@ -2397,7 +2531,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.98
-	picture = GFX_NRR_event004
+	picture = GFX_NRR_event086
 	title = NRR.event.98.t
 	desc = NRR.event.98.d
 	is_triggered_only = yes
@@ -2410,7 +2544,7 @@ country_event = {
 country_event = { 
     
 	id =  NRR.event.99
-	picture = GFX_NRR_event001
+	picture = GFX_NRR_event087
 	title = NRR.event.99.t
 	desc = NRR.event.99.d
 	is_triggered_only = yes
@@ -2423,7 +2557,7 @@ country_event = {
 country_event = { #只是平凡的一天 好结局end
     
 	id =  NRR.event.100
-	picture = GFX_NRR_event014
+	picture = GFX_NRR_event088
 	title = NRR.event.100.t
 	desc = NRR.event.100.d
 	is_triggered_only = yes
@@ -2946,6 +3080,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = 0.1
+		}
 		add_ideas = NRR_education_act
 	}
 }
@@ -2958,6 +3096,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_fail_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = -0.15
+		}
 	}
 }
 
@@ -2970,6 +3112,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = 0.05
+		}
 		add_ideas = NRR_education_act
 	}
 }
@@ -2982,6 +3128,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_fail_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = -0.25
+		}
 	}
 }
 
@@ -2994,6 +3144,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = 0.1
+		}
 		add_ideas = NRR_investigation_act_amendment
 	}
 }
@@ -3006,6 +3160,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_fail_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = -0.15
+		}
 	}
 }
 
@@ -3018,6 +3176,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_pass_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = -0.1
+		}
 		add_ideas = NRR_investigation_act
 	}
 }
@@ -3030,6 +3192,10 @@ country_event = {
 
 	option = {
 		name = NRR_bill_event_fail_opt
+		add_power_balance_value = {
+			id = NRR_crossroad_balance
+			value = -0.15
+		}
 	}
 }
 
@@ -3537,6 +3703,204 @@ country_event = {
 	option = {
 		name = NRR.event.124.a
 		custom_effect_tooltip = NRR_TAM_refused_unlock_librate_tt
+	}
+}
+
+# ========================================================
+#  全 AI 南亚布局：蓝线恒河共和国向圣杯王国（ENG）提交南亚统合与入盟协议
+#  - 选择权在 ENG；当 ENG 与 NRR 均为 AI 时必定同意
+#  - 同意后：NRR 吞并 MFD（含其已征服之原 LOS 领土）并获全部核心+继承部队；
+#            移交 RAJ 所有含 NRR 核心的省份；NRR 加入 ENG 阵营
+# ========================================================
+country_event = {
+	id = NRR.event.125
+	title = NRR.event.125.t
+	desc = NRR.event.125.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# 同意协议（ENG 与 NRR 均为 AI 时必定同意）
+	option = {
+		name = NRR.event.125.a
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				NRR = { is_ai = yes }
+			}
+		}
+		custom_effect_tooltip = NRR_eng_pact_accept_tt
+		hidden_effect = {
+			# 1. NRR 吞并 MFD（将 MFD 当前拥有的全部省份含原 LOS 领土设为 NRR 核心，并继承部队）
+			if = {
+				limit = {
+					country_exists = MFD
+					MFD = { is_ai = yes }
+				}
+				MFD = {
+					every_owned_state = {
+						add_core_of = NRR
+					}
+				}
+				NRR = {
+					annex_country = {
+						target = MFD
+						transfer_troops = yes
+					}
+				}
+			}
+			# 2. 移交艾恩格朗特王冠领（RAJ）中所有拥有 NRR 核心的省份
+			if = {
+				limit = {
+					country_exists = RAJ
+				}
+				RAJ = {
+					every_owned_state = {
+						limit = {
+							is_core_of = NRR
+						}
+						transfer_state_to = NRR
+					}
+				}
+			}
+			# 3. 清理蓝线中立精神与自建阵营，加入 ENG 阵营
+			NRR = {
+				if = {
+					limit = { has_idea = neutrality_idea }
+					remove_ideas = neutrality_idea
+				}
+				if = {
+					limit = {
+						is_in_faction = yes
+						NOT = { is_in_faction_with = ENG }
+					}
+					if = {
+						limit = { is_faction_leader = yes }
+						dismantle_faction = yes
+					}
+					else = {
+						leave_faction = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					ENG = { is_faction_leader = yes }
+				}
+				ENG = { add_to_faction = NRR }
+			}
+			else_if = {
+				limit = {
+					ENG = { is_in_faction = yes }
+				}
+				ENG = {
+					faction_leader = {
+						add_to_faction = NRR
+					}
+				}
+			}
+			# 4. 统合南亚成为地方强权：补足科研槽至 5 槽；若 NRR 为 AI，同时确保顺利启动中坦与小型战机/CAS 科研和编制升级
+			NRR = {
+				if = {
+					limit = { amount_research_slots < 5 }
+					add_research_slot = 1
+				}
+				if = {
+					limit = { is_ai = yes }
+					army_experience = 50
+					if = {
+						limit = {
+							has_dlc = "No Step Back"
+							NOT = { has_tech = gwtank_chassis }
+						}
+						set_technology = { gwtank_chassis = 1 }
+					}
+					if = {
+						limit = {
+							has_dlc = "By Blood Alone"
+							NOT = { has_tech = basic_small_airframe }
+						}
+						set_technology = { basic_small_airframe = 1 }
+					}
+				}
+			}
+		}
+		NRR = {
+			country_event = {
+				id = NRR.event.126
+				days = 1
+			}
+		}
+	}
+
+	# 拒绝协议（仅玩家操控 ENG 时可选）
+	option = {
+		name = NRR.event.125.b
+		ai_chance = {
+			base = 0
+		}
+		NRR = {
+			country_event = {
+				id = NRR.event.127
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = NRR.event.126
+	title = NRR.event.126.t
+	desc = NRR.event.126.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = NRR.event.126.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = NRR.event.127
+	title = NRR.event.127.t
+	desc = NRR.event.127.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = NRR.event.127.a
+	}
+}
+
+# 彩蛋续篇：尼古喵喵的朋友们（由 NRR.event.43.b 30 天后触发）
+country_event = {
+	id = NRR.event.128
+	picture = GFX_NRR_event089
+	title = NRR.event.128.t
+	desc = NRR.event.128.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = NRR.event.128.a
+		ZIM = {
+			NRR_AruNeko = {
+				set_nationality = NRR
+			}
+			NRR_KansaiNeko = {
+				set_nationality = NRR
+			}
+			NRR_SatoImoko = {
+				set_nationality = NRR
+			}
+		}
+	}
+
+	option = {
+		name = NRR.event.128.b
 	}
 }
 

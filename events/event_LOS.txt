@@ -2,6 +2,7 @@ add_namespace = LOS.event
 add_namespace = LOS_culinary
 add_namespace = LOS_news
 add_namespace = LOS_asia_tour
+add_namespace = LOS_eat
 
 
 
@@ -202,6 +203,7 @@ country_event = {
 	option = {
 		name = LOS_culinary.1.a
 		LOS_cul_apply_great_success_effect = yes
+		LOS_cul_record_great_success = yes
 		LOS_cul_clear_selections_and_active = yes
 		custom_effect_tooltip = LOS_CUL_SUCCESS_CD_TT
 	}
@@ -384,7 +386,7 @@ country_event = {
 			MFD_Konomi_Tatara = { set_nationality = LOS }
 		}
 		custom_effect_tooltip = LOS_RECRUIT_MFD_MODERATE_TT
-		ai_will_do = { factor = 10 }
+		ai_chance = { base = 10 }
 	}
 
 	# 选项 B：全部收编（14 人全员加入，含山城恋、羽前京香等强硬派 -> 卡布尔忧虑值 +1）
@@ -403,6 +405,67 @@ country_event = {
 		}
 		custom_effect_tooltip = LOS_RECRUIT_MFD_ALL_TT
 		LOS_increase_kabru_worry_1 = yes
-		ai_will_do = { factor = 3 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# ========================================================
+#  特殊玩法 3：LOS vs TAM 大胃王决胜局胜负事件（独立命名空间 LOS_eat，不占用主线序号）
+#  开启方式：在作者自写的第二局事件中写入 set_country_flag = LOS_eating_contest_active
+#  关闭方式：下方胜负事件点击选项时自动 clr_country_flag = LOS_eating_contest_active
+# ========================================================
+
+# 2. 莱欧斯率先冲过 100 胜利线 -> 移除 flag 关闭决议组，特雷森正式加入黄金国阵营！
+country_event = {
+	id = LOS_eat.2
+	title = LOS_eat.2.t
+	desc = LOS_eat.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = LOS_eat.2.a
+		clr_country_flag = LOS_eating_contest_active
+		clr_country_flag = LOS_eating_contest_initialized
+		set_country_flag = LOS_eating_contest_finished
+		set_country_flag = LOS_eating_contest_won
+		add_stability = 0.05
+		add_political_power = 50
+		if = {
+			limit = {
+				country_exists = TAM
+				NOT = { has_war_with = TAM }
+				TAM = {
+					is_subject = no
+					is_in_faction = no
+				}
+			}
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = LOS_food_alliance_faction
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				add_to_faction = TAM
+			}
+		}
+		custom_effect_tooltip = LOS_EAT_WIN_ALLIANCE_TT
+	}
+}
+
+# 3. 小栗帽率先冲过 100 胜利线 -> 移除 flag 关闭决议组，结盟告吹
+country_event = {
+	id = LOS_eat.3
+	title = LOS_eat.3.t
+	desc = LOS_eat.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = LOS_eat.3.a
+		clr_country_flag = LOS_eating_contest_active
+		clr_country_flag = LOS_eating_contest_initialized
+		set_country_flag = LOS_eating_contest_finished
+		add_political_power = 25
 	}
 }

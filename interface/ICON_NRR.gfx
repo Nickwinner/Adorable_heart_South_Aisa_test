@@ -6970,4 +6970,209 @@ spriteTypes = {
 		name = "GFX_NRR_news_002"
 		texturefile = "gfx/event_pictures/NRR/NRR_news_002.dds"
 	}
+
+	SpriteType = {
+		name = "GFX_NRR_event049"
+		texturefile = "gfx/event_pictures/NRR/NRR_event049.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event050"
+		texturefile = "gfx/event_pictures/NRR/NRR_event050.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event051"
+		texturefile = "gfx/event_pictures/NRR/NRR_event051.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event052"
+		texturefile = "gfx/event_pictures/NRR/NRR_event052.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event053"
+		texturefile = "gfx/event_pictures/NRR/NRR_event053.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event054"
+		texturefile = "gfx/event_pictures/NRR/NRR_event054.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event055"
+		texturefile = "gfx/event_pictures/NRR/NRR_event055.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event056"
+		texturefile = "gfx/event_pictures/NRR/NRR_event056.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event057"
+		texturefile = "gfx/event_pictures/NRR/NRR_event057.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event058"
+		texturefile = "gfx/event_pictures/NRR/NRR_event058.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event059"
+		texturefile = "gfx/event_pictures/NRR/NRR_event059.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event060"
+		texturefile = "gfx/event_pictures/NRR/NRR_event060.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event061"
+		texturefile = "gfx/event_pictures/NRR/NRR_event061.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event062"
+		texturefile = "gfx/event_pictures/NRR/NRR_event062.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event063"
+		texturefile = "gfx/event_pictures/NRR/NRR_event063.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event064"
+		texturefile = "gfx/event_pictures/NRR/NRR_event064.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event065"
+		texturefile = "gfx/event_pictures/NRR/NRR_event065.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event066"
+		texturefile = "gfx/event_pictures/NRR/NRR_event066.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event067"
+		texturefile = "gfx/event_pictures/NRR/NRR_event067.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event068"
+		texturefile = "gfx/event_pictures/NRR/NRR_event068.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event069"
+		texturefile = "gfx/event_pictures/NRR/NRR_event069.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event070"
+		texturefile = "gfx/event_pictures/NRR/NRR_event070.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event071"
+		texturefile = "gfx/event_pictures/NRR/NRR_event071.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event072"
+		texturefile = "gfx/event_pictures/NRR/NRR_event072.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event073"
+		texturefile = "gfx/event_pictures/NRR/NRR_event073.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event074"
+		texturefile = "gfx/event_pictures/NRR/NRR_event074.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event075"
+		texturefile = "gfx/event_pictures/NRR/NRR_event075.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event076"
+		texturefile = "gfx/event_pictures/NRR/NRR_event076.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event077"
+		texturefile = "gfx/event_pictures/NRR/NRR_event077.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event078"
+		texturefile = "gfx/event_pictures/NRR/NRR_event078.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event079"
+		texturefile = "gfx/event_pictures/NRR/NRR_event079.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event080"
+		texturefile = "gfx/event_pictures/NRR/NRR_event080.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event081"
+		texturefile = "gfx/event_pictures/NRR/NRR_event081.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event082"
+		texturefile = "gfx/event_pictures/NRR/NRR_event082.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_NRR_event083"
+		texturefile = "gfx/event_pictures/NRR/NRR_event083.dds"
+	}
+
+	spriteType = {
+		name = "GFX_NRR_event084"
+		texturefile = "gfx/event_pictures/NRR/NRR_event084.dds"
+	}
+
+	spriteType = {
+		name = "GFX_NRR_event085"
+		texturefile = "gfx/event_pictures/NRR/NRR_event085.dds"
+	}
+
+	spriteType = {
+		name = "GFX_NRR_event086"
+		texturefile = "gfx/event_pictures/NRR/NRR_event086.dds"
+	}
+
+	spriteType = {
+		name = "GFX_NRR_event087"
+		texturefile = "gfx/event_pictures/NRR/NRR_event087.dds"
+	}
+
+	spriteType = {
+		name = "GFX_NRR_event088"
+		texturefile = "gfx/event_pictures/NRR/NRR_event088.dds"
+	}
+
+	spriteType = {
+		name = "GFX_NRR_event089"
+		texturefile = "gfx/event_pictures/NRR/NRR_event089.dds"
+	}
 }

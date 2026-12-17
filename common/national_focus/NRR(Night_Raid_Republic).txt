@@ -22,7 +22,7 @@ focus_tree={
 		y=0
 		cost=1
 		ai_will_do={
-			factor=1
+			factor=50
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -43,7 +43,7 @@ focus_tree={
 		prerequisite={focus=NRR_revolution_day}
 		cost=2
 		ai_will_do={
-			factor=1
+			factor=50
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -65,7 +65,7 @@ focus_tree={
 		prerequisite={focus=NRR_meeting}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=50
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -93,7 +93,7 @@ focus_tree={
 		mutually_exclusive={focus=NRR_cooperation }
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=50
 		}
 		available_if_capitulated=yes
 		available = {
@@ -155,7 +155,7 @@ focus_tree={
 		prerequisite={focus=NRR_not_a_chance}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=50
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -247,7 +247,7 @@ focus_tree={
 		prerequisite={focus=NRR_mobilization}
 		cost=2
 		ai_will_do={
-			factor=1
+			factor=50
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -311,7 +311,14 @@ focus_tree={
 		prerequisite={focus=NRR_battle_ANR}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=2
+			modifier = {
+				factor = 100
+				OR = {
+					date > 1937.3.1
+					has_country_flag = NRR_tiger_settled_flag
+				}
+			}
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -341,7 +348,7 @@ focus_tree={
 		prerequisite={focus=NRR_onslaught focus=NRR_unite }
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=500
 		}
 		available = {
 			custom_trigger_tooltip = {
@@ -406,12 +413,8 @@ focus_tree={
 		search_filters={
 		}
 		completion_reward={
-			add_manpower = 60000
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 1000
-				producer = NRR
-			}
+			add_manpower = 50000
+			
 		}
 	}
 	focus={
@@ -433,7 +436,7 @@ focus_tree={
 		completion_reward={
 			add_equipment_to_stockpile = {
 				type = infantry_equipment
-				amount = 3000
+				amount = 1000
 				producer = NRR
 			}
 			add_equipment_to_stockpile = {
@@ -1088,23 +1091,23 @@ focus_tree={
 			effect_tooltip = {
 				add_equipment_to_stockpile = { 
 					type = infantry_equipment_0
-					amount = 3000
+					amount = 750
 					producer = ENG
 				}
 				add_equipment_to_stockpile = { 
 					type = support_equipment
-					amount = 750
+					amount = 150
 					producer = ENG
 				}
 				ENG = {
 					add_equipment_to_stockpile = { 
 						type = infantry_equipment_0
-						amount = -3000
+						amount = -750
 						producer = ENG
 					}
 					add_equipment_to_stockpile = { 
 						type = support_equipment
-						amount = -750
+						amount = -150
 						producer = ENG
 					}
 				}
@@ -1126,23 +1129,23 @@ focus_tree={
 			effect_tooltip = {
 				add_equipment_to_stockpile = { 
 					type = infantry_equipment_0
-					amount = 3000
+					amount = 750
 					producer = FRA
 				}
 				add_equipment_to_stockpile = { 
 					type = support_equipment
-					amount = 750
+					amount = 150
 					producer = FRA
 				}
 				FRA = {
 					add_equipment_to_stockpile = { 
 						type = infantry_equipment_0
-						amount = -3000
+						amount = -750
 						producer = FRA
 					}
 					add_equipment_to_stockpile = { 
 						type = support_equipment
-						amount = -750
+						amount = -150
 						producer = FRA
 					}
 				}
@@ -1306,13 +1309,13 @@ focus_tree={
 			effect_tooltip = {
 				add_equipment_to_stockpile = { 
 					type = infantry_equipment_0
-					amount = 1000
+					amount = 500
 					producer = ROC
 				}
 				ROC = {
 					add_equipment_to_stockpile = { 
 						type = infantry_equipment_0
-						amount = -1000
+						amount = -500
 						producer = ROC
 					}
 				}
@@ -1429,13 +1432,13 @@ focus_tree={
 			effect_tooltip = {
 				add_equipment_to_stockpile = { 
 					type = infantry_equipment_0
-					amount = 2000
+					amount = 1000
 					producer = SOV
 				}
 				SOV = {
 					add_equipment_to_stockpile = { 
 						type = infantry_equipment_0
-						amount = -2000
+						amount = -1000
 						producer = SOV
 					}
 				}
@@ -1479,7 +1482,7 @@ focus_tree={
 		prerequisite={focus=NRR_end_empire}
 		cost=2
 		ai_will_do={
-			factor=1
+			factor=1000
 		}
 		available = {
 			MOE ={
@@ -1580,7 +1583,7 @@ focus_tree={
 		prerequisite={focus=NRR_great_hope_down}
 		cost=7
 		ai_will_do={
-			factor=1
+			factor=100
 		}
 		available = {
 			NRR_all_bills_settled = yes
@@ -1688,7 +1691,7 @@ focus_tree={
 		}
 		available_if_capitulated=yes
 		available = {
-			has_completed_focus = NRR_we_need_to_choose
+			has_completed_focus = NRR_great_hope_down
 		}
 		search_filters={
 		}
@@ -1756,13 +1759,13 @@ focus_tree={
 		icon=GFX_NRR_our_new_man
 		x=6
 		y=6
-		cost=2
+		cost=1
 		ai_will_do={
 			factor=1
 		}
 		available_if_capitulated=yes
 		available = {
-			has_completed_focus = NRR_of_the_people
+			has_completed_focus = NRR_we_need_to_choose
 		}
 		search_filters={
 		}
@@ -1783,7 +1786,7 @@ focus_tree={
 		x=6
 		y=5
 		prerequisite={focus=NRR_our_new_man}
-		cost=2
+		cost=1
 		ai_will_do={
 			factor=1
 		}
@@ -1805,7 +1808,7 @@ focus_tree={
 		x=6
 		y=4
 		prerequisite={focus=NRR_little_train}
-		cost=2
+		cost=1
 		ai_will_do={
 			factor=1
 		}
@@ -1830,13 +1833,19 @@ focus_tree={
 		y=0
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=25
 		}
 		available_if_capitulated=yes
 		search_filters={
 		}
 		completion_reward={
-			add_political_power = 50
+			add_political_power = 75
+			add_stability = 0.05
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+			add_ideas = NRR_blue_republic_foundation
 		}
 	}
 	focus={
@@ -1850,7 +1859,7 @@ focus_tree={
 		prerequisite={focus=NRR_preliminary_victory}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=20
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -1860,6 +1869,31 @@ focus_tree={
 				add_to_variable = { ubs_save = 100 }
 			}
 			custom_effect_tooltip = SOV_get_100_add_to_reserve
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = NRR_blue_economic_vitality
 		}
 	}
 	focus={
@@ -1873,15 +1907,15 @@ focus_tree={
 		prerequisite={focus=NRR_preliminary_victory}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=20
 		}
 		available_if_capitulated=yes
 		search_filters={
 		}
 		completion_reward={
-			add_ideas = deterrence
-			add_ideas = neutrality_idea
-			add_political_power = 100
+			add_political_power = 50
+			add_war_support = 0.05
+			add_ideas = NRR_blue_prudent_defense
 		}
 	}
 	focus={
@@ -1895,7 +1929,7 @@ focus_tree={
 		prerequisite={focus=NRR_preliminary_victory}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=20
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -1915,21 +1949,53 @@ focus_tree={
 		prerequisite={focus=NRR_huge_economic_potential}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=20
 		}
 		available_if_capitulated=yes
 		search_filters={
 		}
 		completion_reward={
-			every_state = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
 				limit = {
-					is_core_of = NRR
-					}
+					is_core_of = ROOT
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-			    type = infrastructure
-			    level = 1
-			    instant_build = yes 
-		        }
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { has_idea = NRR_blue_economic_vitality }
+				swap_ideas = {
+					remove_idea = NRR_blue_economic_vitality
+					add_idea = NRR_blue_prosperous_ganges
+				}
+			}
+			else = {
+				add_ideas = NRR_blue_prosperous_ganges
 			}
 		}
 	}
@@ -1944,15 +2010,31 @@ focus_tree={
 		prerequisite={focus=NRR_adhere_to_neutrality}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=20
 		}
 		available_if_capitulated=yes
 		search_filters={
 		}
 		completion_reward={
-			create_faction_from_template = faction_template_federation_of_Ganges
-			add_faction_initiative = 1
-			add_ideas = why_we_fight_focus
+			if = {
+				limit = { is_in_faction = no }
+				create_faction_from_template = faction_template_federation_of_Ganges
+				add_faction_initiative = 1
+			}
+			if = {
+				limit = { has_idea = NRR_blue_prudent_defense }
+				swap_ideas = {
+					remove_idea = NRR_blue_prudent_defense
+					add_idea = NRR_blue_democratic_diplomacy
+				}
+			}
+			else = {
+				add_ideas = NRR_blue_democratic_diplomacy
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
 		}
 	}
 	focus={
@@ -1966,13 +2048,16 @@ focus_tree={
 		prerequisite={focus=NRR_uphold_the_constitution}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=20
 		}
 		available_if_capitulated=yes
 		search_filters={
 		}
 		completion_reward={
 			remove_ideas = NRR_mhsddgmjgc
+			army_experience = 35
+			air_experience = 15
+			add_ideas = NRR_blue_unified_army
 		}
 	}
 	focus={
@@ -1988,7 +2073,7 @@ focus_tree={
 		prerequisite={focus=NRR_one_country_one_army}
 		cost=3
 		ai_will_do={
-			factor=1
+			factor=25
 		}
 		available_if_capitulated=yes
 		search_filters={
@@ -2192,6 +2277,7 @@ focus_tree={
 		}
 		completion_reward={
 			set_country_flag = NRR_thecurtainrises
+			set_country_flag = NRR_order_is_normal
 			set_variable = {
 	            NRR_rebuild_unity_point = 1
             }
@@ -3347,7 +3433,9 @@ focus_tree={
 		}
 		available_if_capitulated=yes
 		available = {
-			
+			not = {
+				country_exists = RAJ
+			}
 			or = {
 				MFD = {
 					is_in_faction_with = NRR
@@ -3363,16 +3451,7 @@ focus_tree={
 			country_event={
 				id = NRR.event.65
 			}
-			hidden_effect = {
-				# every_country = {
-				# 	limit = { is_ai = no }
-					if = {
-						limit = { is_ai = no }
-						set_variable = { adorable_heart_super_event_var = 202 }
-						adorable_heart_fire_super_event = yes
-					}
-				# }
-			}
+			
 			add_to_variable = {
 			    NRR_rebuild_unity_point = 2
 		    }
@@ -3727,6 +3806,9 @@ focus_tree={
 			factor=1
 		}
 		available_if_capitulated=yes
+		cancel = {
+			NOT = { has_country_flag = NRR_order_is_normal }
+		}
 		search_filters={
 		}
 		select_effect = {
