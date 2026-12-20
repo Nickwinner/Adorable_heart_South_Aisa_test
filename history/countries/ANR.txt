@@ -1,6 +1,6 @@
 capital = 1237
 oob = "ANR_1936"
-set_naval_oob = "ANR_1936_Naval"
+# set_naval_oob = "ANR_1936_Naval"
 set_stability = 0.2
 set_war_support = 0.6
 # Starting tech

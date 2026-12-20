@@ -38,13 +38,33 @@ guiTypes = {
 			spriteType = "GFX_NRR_parliament_bg"
 		}
 
+		# Top-Left Tab Switcher (Tab 0: Parliament / Tab 1: Constituencies)
+		buttonType = {
+			name = "NRR_tab_parliament_btn"
+			position = { x = 24 y = 10 }
+			quadTextureSprite = "GFX_NRR_parliament_tab_btn"
+			buttonText = "NRR_TAB_PARLIAMENT_BTN_TEXT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "NRR_TAB_PARLIAMENT_BTN_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "NRR_tab_constituency_btn"
+			position = { x = 150 y = 10 }
+			quadTextureSprite = "GFX_NRR_parliament_tab_btn"
+			buttonText = "NRR_TAB_CONSTITUENCY_BTN_TEXT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "NRR_TAB_CONSTITUENCY_BTN_TT"
+			clicksound = click_default
+		}
+
 		# Window Title
 		instantTextBoxType = {
 			name = "NRR_parliament_title"
-			position = { x = 30 y = 12 }
+			position = { x = 285 y = 12 }
 			font = "hoi_24header"
 			text = "NRR_PARLIAMENT_MAIN_TITLE"
-			maxWidth = 500
+			maxWidth = 330
 			maxHeight = 30
 			format = left
 		}
@@ -52,10 +72,10 @@ guiTypes = {
 		# System Type Badge (Unicameral vs Bicameral)
 		instantTextBoxType = {
 			name = "NRR_parliament_system_type"
-			position = { x = 550 y = 14 }
+			position = { x = 615 y = 14 }
 			font = "hoi_18mbs"
 			text = "[Root.GetNRRParliamentSystemType]"
-			maxWidth = 400
+			maxWidth = 335
 			maxHeight = 25
 			format = right
 		}
@@ -79,12 +99,23 @@ guiTypes = {
 			pdx_tooltip = "CLOSE"
 		}
 
+	}
+
+	# ========================================================
+	#  SEPARATE TOP-LEVEL WINDOW: Parliament Chamber Tab (Tab 0)
+	#  Attached to NRR_parliament_main_window via parent_window_name
+	# ========================================================
+	containerWindowType = {
+		name = "NRR_parliament_chamber_window"
+		position = { x = 0 y = 52 }
+		size = { width = 1040 height = 688 }
+
 		# --------------------------------------------------------
 		#  RIGHT PANEL: National Assembly / House (350 Seats)
 		# --------------------------------------------------------
 		containerWindowType = {
 			name = "NRR_house_subwindow"
-			position = { x = 350 y = 60 }
+			position = { x = 350 y = 8 }
 			size = { width = 665 height = 380 }
 
 			instantTextBoxType = {
@@ -462,27 +493,27 @@ guiTypes = {
 			# House Party Legend / Stats (Horizontal layout below dots)
 			instantTextBoxType = {
 				name = "NRR_house_dem_seats"
-				position = { x = 20 y = 295 }
+				position = { x = 14 y = 293 }
 				font = "hoi_16mbs"
 				text = "NRR_HOUSE_DEM_SEATS_LABEL"
-				maxWidth = 200
-				maxHeight = 18
+				maxWidth = 220
+				maxHeight = 24
 			}
 			instantTextBoxType = {
 				name = "NRR_house_soc_seats"
-				position = { x = 230 y = 295 }
+				position = { x = 236 y = 293 }
 				font = "hoi_16mbs"
 				text = "NRR_HOUSE_SOC_SEATS_LABEL"
-				maxWidth = 200
-				maxHeight = 18
+				maxWidth = 210
+				maxHeight = 24
 			}
 			instantTextBoxType = {
 				name = "NRR_house_peo_seats"
-				position = { x = 440 y = 295 }
+				position = { x = 448 y = 293 }
 				font = "hoi_16mbs"
 				text = "NRR_HOUSE_PEO_SEATS_LABEL"
-				maxWidth = 200
-				maxHeight = 18
+				maxWidth = 210
+				maxHeight = 24
 			}
 			# Committee line in House (leaf widget so _visible works)
 			instantTextBoxType = {
@@ -523,7 +554,7 @@ guiTypes = {
 		# ========================================================
 		containerWindowType = {
 			name = "NRR_legislation_console"
-			position = { x = 25 y = 470 }
+			position = { x = 25 y = 418 }
 			size = { width = 990 height = 245 }
 
 			# Active Bill Icon (Focus GFX)
@@ -531,6 +562,7 @@ guiTypes = {
 				name = "NRR_active_bill_icon"
 				spriteType = "GFX_goal_generic_positive_trade_relations"
 				position = { x = 20 y = 15 }
+				pdx_tooltip = "NRR_ACTIVE_BILL_EFFECT_TT"
 			}
 
 			# Active Bill Title & Desc
@@ -538,9 +570,10 @@ guiTypes = {
 				name = "NRR_active_bill_title"
 				position = { x = 120 y = 10 }
 				font = "hoi_20b"
-				text = "[Root.GetNRRActiveBillTitle]"
+				text = "[Root.GetNRRActiveBillTitle][Root.GetNRRActiveBillHint]"
 				maxWidth = 500
 				maxHeight = 25
+				pdx_tooltip = "NRR_ACTIVE_BILL_EFFECT_TT"
 			}
 			instantTextBoxType = {
 				name = "NRR_active_bill_desc"
@@ -549,6 +582,7 @@ guiTypes = {
 				text = "[Root.GetNRRActiveBillDesc]"
 				maxWidth = 500
 				maxHeight = 60
+				pdx_tooltip = "NRR_ACTIVE_BILL_EFFECT_TT"
 			}
 
 			# Vote Projections & Bar (Right side of bill header)
@@ -818,6 +852,264 @@ guiTypes = {
 			maxWidth = 280
 			maxHeight = 20
 			format = center
+		}
+	}
+
+	# ========================================================
+	#  SEPARATE TOP-LEVEL WINDOW: South Asia 18-Constituency Map Tab (Tab 1)
+	#  Attached to NRR_parliament_main_window via parent_window_name
+	# ========================================================
+	containerWindowType = {
+		name = "NRR_constituency_subwindow"
+		position = { x = 0 y = 52 }
+		size = { width = 1040 height = 688 }
+
+		# Left: South Asia Constituency Map Container (580 x 600)
+		containerWindowType = {
+			name = "NRR_constituency_map_container"
+			position = { x = 24 y = 18 }
+			size = { width = 580 height = 600 }
+
+			iconType = {
+				name = "NRR_constituency_map_bg"
+				spriteType = "GFX_NRR_constituency_map_bg"
+				position = { x = 0 y = 0 }
+			}
+
+			# 1. 德里首都区
+			buttonType = {
+				name = "NRR_reg_1_btn"
+				quadTextureSprite = "GFX_NRR_reg_1"
+				position = { x = 245 y = 96 }
+				pdx_tooltip = "NRR_REG_1_TT"
+			}
+			# 2. 克什米尔
+			buttonType = {
+				name = "NRR_reg_2_btn"
+				quadTextureSprite = "GFX_NRR_reg_2"
+				position = { x = 196 y = 17 }
+				pdx_tooltip = "NRR_REG_2_TT"
+			}
+			# 3. 西北边境
+			buttonType = {
+				name = "NRR_reg_3_btn"
+				quadTextureSprite = "GFX_NRR_reg_3"
+				position = { x = 148 y = 19 }
+				pdx_tooltip = "NRR_REG_3_TT"
+			}
+			# 4. 俾路支
+			buttonType = {
+				name = "NRR_reg_4_btn"
+				quadTextureSprite = "GFX_NRR_reg_4"
+				position = { x = 29 y = 98 }
+				pdx_tooltip = "NRR_REG_4_TT"
+			}
+			# 5. 信德（卡拉奇）
+			buttonType = {
+				name = "NRR_reg_5_btn"
+				quadTextureSprite = "GFX_NRR_reg_5"
+				position = { x = 112 y = 175 }
+				pdx_tooltip = "NRR_REG_5_TT"
+			}
+			# 6. 旁遮普
+			buttonType = {
+				name = "NRR_reg_6_btn"
+				quadTextureSprite = "GFX_NRR_reg_6"
+				position = { x = 157 y = 86 }
+				pdx_tooltip = "NRR_REG_6_TT"
+			}
+			# 7. 拉贾斯坦
+			buttonType = {
+				name = "NRR_reg_7_btn"
+				quadTextureSprite = "GFX_NRR_reg_7"
+				position = { x = 152 y = 122 }
+				pdx_tooltip = "NRR_REG_7_TT"
+			}
+			# 8. 古吉拉特
+			buttonType = {
+				name = "NRR_reg_8_btn"
+				quadTextureSprite = "GFX_NRR_reg_8"
+				position = { x = 124 y = 206 }
+				pdx_tooltip = "NRR_REG_8_TT"
+			}
+			# 9. 恒河中游（联合省）
+			buttonType = {
+				name = "NRR_reg_9_btn"
+				quadTextureSprite = "GFX_NRR_reg_9"
+				position = { x = 271 y = 141 }
+				pdx_tooltip = "NRR_REG_9_TT"
+			}
+			# 10. 比哈尔-尼泊尔
+			buttonType = {
+				name = "NRR_reg_10_btn"
+				quadTextureSprite = "GFX_NRR_reg_10"
+				position = { x = 306 y = 122 }
+				pdx_tooltip = "NRR_REG_10_TT"
+			}
+			# 11. 孟加拉
+			buttonType = {
+				name = "NRR_reg_11_btn"
+				quadTextureSprite = "GFX_NRR_reg_11"
+				position = { x = 385 y = 173 }
+				pdx_tooltip = "NRR_REG_11_TT"
+			}
+			# 12. 阿萨姆-东北
+			buttonType = {
+				name = "NRR_reg_12_btn"
+				quadTextureSprite = "GFX_NRR_reg_12"
+				position = { x = 427 y = 154 }
+				pdx_tooltip = "NRR_REG_12_TT"
+			}
+			# 13. 中央高原（老根据地）
+			buttonType = {
+				name = "NRR_reg_13_btn"
+				quadTextureSprite = "GFX_NRR_reg_13"
+				position = { x = 214 y = 178 }
+				pdx_tooltip = "NRR_REG_13_TT"
+			}
+			# 14. 马哈拉施特拉
+			buttonType = {
+				name = "NRR_reg_14_btn"
+				quadTextureSprite = "GFX_NRR_reg_14"
+				position = { x = 198 y = 257 }
+				pdx_tooltip = "NRR_REG_14_TT"
+			}
+			# 15. 奥里萨
+			buttonType = {
+				name = "NRR_reg_15_btn"
+				quadTextureSprite = "GFX_NRR_reg_15"
+				position = { x = 317 y = 232 }
+				pdx_tooltip = "NRR_REG_15_TT"
+			}
+			# 16. 德干-安德拉
+			buttonType = {
+				name = "NRR_reg_16_btn"
+				quadTextureSprite = "GFX_NRR_reg_16"
+				position = { x = 241 y = 285 }
+				pdx_tooltip = "NRR_REG_16_TT"
+			}
+			# 17. 迈索尔-马拉巴尔
+			buttonType = {
+				name = "NRR_reg_17_btn"
+				quadTextureSprite = "GFX_NRR_reg_17"
+				position = { x = 226 y = 352 }
+				pdx_tooltip = "NRR_REG_17_TT"
+			}
+			# 18. 泰米尔-锡兰
+			buttonType = {
+				name = "NRR_reg_18_btn"
+				quadTextureSprite = "GFX_NRR_reg_18"
+				position = { x = 188 y = 372 }
+				pdx_tooltip = "NRR_REG_18_TT"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "NRR_constituency_map_hint"
+			position = { x = 24 y = 626 }
+			font = "hoi_16mbs"
+			text = "NRR_CONSTITUENCY_MAP_HINT"
+			maxWidth = 580
+			maxHeight = 24
+			format = center
+		}
+
+		# Right: Summary & Legend Panel (390 x 600)
+		containerWindowType = {
+			name = "NRR_constituency_info_panel"
+			position = { x = 625 y = 18 }
+			size = { width = 390 height = 600 }
+
+			iconType = {
+				name = "NRR_constituency_info_bg"
+				spriteType = "GFX_NRR_constituency_info_bg"
+				position = { x = 0 y = 0 }
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_panel_title"
+				position = { x = 15 y = 18 }
+				font = "hoi_20b"
+				text = "NRR_CONSTITUENCY_PANEL_TITLE"
+				maxWidth = 360
+				maxHeight = 28
+				format = center
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_ctrl_summary"
+				position = { x = 15 y = 52 }
+				font = "hoi_18mbs"
+				text = "NRR_CONSTITUENCY_CTRL_SUMMARY"
+				maxWidth = 360
+				maxHeight = 24
+				format = center
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_legend_header"
+				position = { x = 15 y = 98 }
+				font = "hoi_16mbs"
+				text = "NRR_CONSTITUENCY_LEGEND_HEADER"
+				maxWidth = 360
+				maxHeight = 22
+				format = center
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_lead_dem"
+				position = { x = 26 y = 130 }
+				font = "hoi_16mbs"
+				text = "NRR_CONSTITUENCY_LEAD_DEM"
+				maxWidth = 340
+				maxHeight = 26
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_lead_soc"
+				position = { x = 26 y = 162 }
+				font = "hoi_16mbs"
+				text = "NRR_CONSTITUENCY_LEAD_SOC"
+				maxWidth = 340
+				maxHeight = 26
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_lead_peo"
+				position = { x = 26 y = 194 }
+				font = "hoi_16mbs"
+				text = "NRR_CONSTITUENCY_LEAD_PEO"
+				maxWidth = 340
+				maxHeight = 26
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_lead_you"
+				position = { x = 26 y = 226 }
+				font = "hoi_16mbs"
+				text = "[Root.GetNRRConstituencyYouLegend]"
+				maxWidth = 340
+				maxHeight = 46
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_color_guide"
+				position = { x = 24 y = 290 }
+				font = "hoi_16mbs"
+				text = "NRR_CONSTITUENCY_COLOR_GUIDE"
+				maxWidth = 344
+				maxHeight = 160
+			}
+			instantTextBoxType = {
+				name = "NRR_constituency_footer_note"
+				position = { x = 24 y = 454 }
+				font = "hoi_16mbs"
+				text = "NRR_CONSTITUENCY_FOOTER_NOTE"
+				maxWidth = 344
+				maxHeight = 86
+			}
+			instantTextBoxType = {
+				name = "NRR_election_countdown_text"
+				position = { x = 18 y = 558 }
+				font = "hoi_18mbs"
+				text = "[Root.GetNRRElectionCountdownText]"
+				maxWidth = 354
+				maxHeight = 28
+				format = center
+				pdx_tooltip = "NRR_ELECTION_COUNTDOWN_TT"
+			}
 		}
 	}
 }

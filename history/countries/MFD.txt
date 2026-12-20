@@ -1,6 +1,6 @@
 capital = 427
 oob = "MFD_1936"
-set_naval_oob = "MFD_1936_Naval"
+# set_naval_oob = "MFD_1936_Naval"
 set_research_slots = 3
 set_stability = 0.5
 set_war_support = 0.4

@@ -621,7 +621,10 @@ LOS_transfer_nrr_characters_effect = {
 			limit = {
 				OR = {
 					is_unit_leader = yes
-					is_advisor = yes
+					is_character = NRR_YaniNeko
+					is_character = NRR_AruNeko
+					is_character = NRR_KansaiNeko
+					is_character = NRR_SatoImoko
 				}
 			}
 			set_nationality = LOS

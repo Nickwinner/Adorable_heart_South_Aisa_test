@@ -4,6 +4,7 @@ state={
 	manpower=4690000
 	state_category = five
 	history = {
+		set_state_flag = is_RAJ_state_area
 		owner = BLS
 		add_core_of = BLS
 		buildings = {

@@ -700,11 +700,11 @@ ideas = {
 
 			modifier = {
 				convoy_raiding_efficiency_factor = 0.15
-				sub_visibility = -0.10
 			}
 			equipment_bonus = {
 				ship_hull_submarine = {
 					build_cost_ic = -0.10
+					sub_visibility = -0.10
 					instant = yes
 				}
 			}
@@ -850,10 +850,10 @@ ideas = {
 			picture = NRR_enlight_the_people
 
 			modifier = {
-				communism_drift = 0.05
-				democratic_drift = 0.05
-				stability_weekly = -0.005
-				war_support_weekly = -0.005
+				surrender_limit = -0.10
+				war_support_factor = -0.15
+				army_org_regain = -0.10
+				resistance_growth = 0.25
 			}
 		}
 
@@ -1231,8 +1231,27 @@ ideas = {
 			equipment_bonus = {
 				ship_hull_submarine = {
 					build_cost_ic = -0.10
+					sub_visibility = -0.10
 					instant = yes
 				}
+			}
+		}
+
+		# 夜袭部队总部规模扩建：第 2 / 3 级各额外提供 +1 特工槽位
+		NRR_nr_hq_operative_1_idea = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				operative_slot = 1
+			}
+		}
+		NRR_nr_hq_operative_2_idea = {
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				operative_slot = 2
 			}
 		}
 

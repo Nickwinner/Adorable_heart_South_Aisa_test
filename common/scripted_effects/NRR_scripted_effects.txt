@@ -38,6 +38,10 @@ NRR_init_parliament_if_needed = {
 		set_variable = { NRR_sen_bill_yes_soc = 0 }
 		set_variable = { NRR_sen_bill_yes_peo = 0 }
 		set_variable = { NRR_sen_bill_yes_rec = 0 }
+		set_variable = { NRR_lobby_used_dem = 0 }
+		set_variable = { NRR_lobby_used_soc = 0 }
+		set_variable = { NRR_lobby_used_peo = 0 }
+		set_variable = { NRR_lobby_used_rec = 0 }
 	}
 }
 
@@ -166,31 +170,35 @@ NRR_calculate_bill_votes = {
 	set_variable = { NRR_senate_yes_votes = temp_sen_yes }
 }
 
-# Lobbying Effects (+5 House members per click; Senate support is strictly script-controlled)
+# Lobbying Effects (+10 House members per click, max 3 clicks per party per bill; Senate support is strictly script-controlled)
 NRR_lobby_dem_effect = {
 	add_political_power = -20
-	add_to_variable = { NRR_bill_yes_dem = 5 }
+	add_to_variable = { NRR_lobby_used_dem = 1 }
+	add_to_variable = { NRR_bill_yes_dem = 10 }
 	clamp_variable = { var = NRR_bill_yes_dem min = 0 max = NRR_seats_dem }
 	NRR_calculate_bill_votes = yes
 }
 
 NRR_lobby_soc_effect = {
 	add_political_power = -25
-	add_to_variable = { NRR_bill_yes_soc = 5 }
+	add_to_variable = { NRR_lobby_used_soc = 1 }
+	add_to_variable = { NRR_bill_yes_soc = 10 }
 	clamp_variable = { var = NRR_bill_yes_soc min = 0 max = NRR_seats_soc }
 	NRR_calculate_bill_votes = yes
 }
 
 NRR_lobby_peo_effect = {
 	add_political_power = -30
-	add_to_variable = { NRR_bill_yes_peo = 5 }
+	add_to_variable = { NRR_lobby_used_peo = 1 }
+	add_to_variable = { NRR_bill_yes_peo = 10 }
 	clamp_variable = { var = NRR_bill_yes_peo min = 0 max = NRR_seats_peo }
 	NRR_calculate_bill_votes = yes
 }
 
 NRR_lobby_rec_effect = {
 	add_political_power = -25
-	add_to_variable = { NRR_bill_yes_rec = 5 }
+	add_to_variable = { NRR_lobby_used_rec = 1 }
+	add_to_variable = { NRR_bill_yes_rec = 10 }
 	clamp_variable = { var = NRR_bill_yes_rec min = 0 max = NRR_seats_rec }
 	NRR_calculate_bill_votes = yes
 }
@@ -198,6 +206,10 @@ NRR_lobby_rec_effect = {
 # Helper: Start bill countdown (if NRR_bill_days_left wasn't set by the bill, default to 42 days)
 NRR_start_bill_vote = {
 	set_country_flag = NRR_has_active_bill
+	set_variable = { NRR_lobby_used_dem = 0 }
+	set_variable = { NRR_lobby_used_soc = 0 }
+	set_variable = { NRR_lobby_used_peo = 0 }
+	set_variable = { NRR_lobby_used_rec = 0 }
 	if = {
 		limit = {
 			NOT = { check_variable = { NRR_bill_days_left > 0 } }
@@ -220,7 +232,52 @@ NRR_clear_active_bill = {
 	set_variable = { NRR_sen_bill_yes_soc = 0 }
 	set_variable = { NRR_sen_bill_yes_peo = 0 }
 	set_variable = { NRR_sen_bill_yes_rec = 0 }
+	set_variable = { NRR_lobby_used_dem = 0 }
+	set_variable = { NRR_lobby_used_soc = 0 }
+	set_variable = { NRR_lobby_used_peo = 0 }
+	set_variable = { NRR_lobby_used_rec = 0 }
 	NRR_calculate_bill_votes = yes
+}
+
+# ========================================================
+#  【新法案可选工具】按两院各党当前实时席位的「百分比」自动折算初始赞成票
+#  用法：设置 t_dem_pct / t_soc_pct / t_peo_pct / t_rec_pct（0~1，如 0.75 = 75%）后调用
+#  与旧版 1~17 号直接填具体数字完全兼容、互不冲突！
+# ========================================================
+NRR_set_bill_yes_by_pct = {
+	# 众议院：按各党当前实时席位 × 立场百分比自动取整
+	set_variable = { NRR_bill_yes_dem = NRR_seats_dem }
+	multiply_variable = { NRR_bill_yes_dem = t_dem_pct }
+	round_variable = NRR_bill_yes_dem
+
+	set_variable = { NRR_bill_yes_soc = NRR_seats_soc }
+	multiply_variable = { NRR_bill_yes_soc = t_soc_pct }
+	round_variable = NRR_bill_yes_soc
+
+	set_variable = { NRR_bill_yes_peo = NRR_seats_peo }
+	multiply_variable = { NRR_bill_yes_peo = t_peo_pct }
+	round_variable = NRR_bill_yes_peo
+
+	set_variable = { NRR_bill_yes_rec = NRR_seats_rec }
+	multiply_variable = { NRR_bill_yes_rec = t_rec_pct }
+	round_variable = NRR_bill_yes_rec
+
+	# 参议院：同步按同一比例折算（若参议院态度不同，调用后再单独改对应变量即可）
+	set_variable = { NRR_sen_bill_yes_dem = NRR_sen_seats_dem }
+	multiply_variable = { NRR_sen_bill_yes_dem = t_dem_pct }
+	round_variable = NRR_sen_bill_yes_dem
+
+	set_variable = { NRR_sen_bill_yes_soc = NRR_sen_seats_soc }
+	multiply_variable = { NRR_sen_bill_yes_soc = t_soc_pct }
+	round_variable = NRR_sen_bill_yes_soc
+
+	set_variable = { NRR_sen_bill_yes_peo = NRR_sen_seats_peo }
+	multiply_variable = { NRR_sen_bill_yes_peo = t_peo_pct }
+	round_variable = NRR_sen_bill_yes_peo
+
+	set_variable = { NRR_sen_bill_yes_rec = NRR_sen_seats_rec }
+	multiply_variable = { NRR_sen_bill_yes_rec = t_rec_pct }
+	round_variable = NRR_sen_bill_yes_rec
 }
 
 # Voting Resolution Effect (Triggered automatically when 42-day countdown reaches 0)
@@ -837,7 +894,7 @@ NRR_launch_bill_9 = {
 	set_variable = { NRR_bill_yes_dem = 110 }
 	set_variable = { NRR_bill_yes_soc = 72 }
 	set_variable = { NRR_bill_yes_peo = 2 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 12 }
 	set_variable = { NRR_sen_bill_yes_soc = 8 }
@@ -855,7 +912,7 @@ NRR_launch_bill_10 = {
 	set_variable = { NRR_bill_yes_dem = 57 }
 	set_variable = { NRR_bill_yes_soc = 51 }
 	set_variable = { NRR_bill_yes_peo = 0 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 6 }
 	set_variable = { NRR_sen_bill_yes_soc = 5 }
@@ -873,7 +930,7 @@ NRR_launch_bill_11 = {
 	set_variable = { NRR_bill_yes_dem = 134 }
 	set_variable = { NRR_bill_yes_soc = 61 }
 	set_variable = { NRR_bill_yes_peo = 12 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 15 }
 	set_variable = { NRR_sen_bill_yes_soc = 10 }
@@ -891,7 +948,7 @@ NRR_launch_bill_12 = {
 	set_variable = { NRR_bill_yes_dem = 42 }
 	set_variable = { NRR_bill_yes_soc = 61 }
 	set_variable = { NRR_bill_yes_peo = 0 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 2 }
 	set_variable = { NRR_sen_bill_yes_soc = 8 }
@@ -909,7 +966,7 @@ NRR_launch_bill_13 = {
 	set_variable = { NRR_bill_yes_dem = 112 }
 	set_variable = { NRR_bill_yes_soc = 31 }
 	set_variable = { NRR_bill_yes_peo = 0 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 14 }
 	set_variable = { NRR_sen_bill_yes_soc = 2 }
@@ -927,7 +984,7 @@ NRR_launch_bill_14 = {
 	set_variable = { NRR_bill_yes_dem = 32 }
 	set_variable = { NRR_bill_yes_soc = 64 }
 	set_variable = { NRR_bill_yes_peo = 0 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 1 }
 	set_variable = { NRR_sen_bill_yes_soc = 9 }
@@ -945,7 +1002,7 @@ NRR_launch_bill_15 = {
 	set_variable = { NRR_bill_yes_dem = 95 }
 	set_variable = { NRR_bill_yes_soc = 67 }
 	set_variable = { NRR_bill_yes_peo = 0 }
-	set_variable = { NRR_bill_yes_rec = 68 }
+	set_variable = { NRR_bill_yes_rec = 60 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 12 }
 	set_variable = { NRR_sen_bill_yes_soc = 9 }
@@ -963,7 +1020,7 @@ NRR_launch_bill_16 = {
 	set_variable = { NRR_bill_yes_dem = 35 }
 	set_variable = { NRR_bill_yes_soc = 47 }
 	set_variable = { NRR_bill_yes_peo = 0 }
-	set_variable = { NRR_bill_yes_rec = 63 }
+	set_variable = { NRR_bill_yes_rec = 56 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 3 }
 	set_variable = { NRR_sen_bill_yes_soc = 6 }
@@ -981,7 +1038,7 @@ NRR_launch_bill_17 = {
 	set_variable = { NRR_bill_yes_dem = 135 }
 	set_variable = { NRR_bill_yes_soc = 87 }
 	set_variable = { NRR_bill_yes_peo = 11 }
-	set_variable = { NRR_bill_yes_rec = 63 }
+	set_variable = { NRR_bill_yes_rec = 56 }
 
 	set_variable = { NRR_sen_bill_yes_dem = 15 }
 	set_variable = { NRR_sen_bill_yes_soc = 11 }
@@ -1713,7 +1770,6 @@ NRR_consolidate_ganges_revolutionary_army_spirit = {
 		limit = { has_idea = NRR_Focus_on_submarine_idea }
 		remove_ideas = NRR_Focus_on_submarine_idea
 		add_to_variable = { NRR_gras_convoy_raid = 0.15 }
-		add_to_variable = { NRR_gras_sub_vis = -0.10 }
 		add_ideas = NRR_gras_eq_submarine
 	}
 	if = {
@@ -1733,4 +1789,2436 @@ NRR_consolidate_ganges_revolutionary_army_spirit = {
 		limit = { has_idea = NRR_our_Army_world_army_idea }
 		remove_ideas = NRR_our_Army_world_army_idea
 	}
+}
+
+# ========================================================
+#  【南亚十八大选区地图引擎】NRR Constituency Map System
+#  - 实时按 controls_state 判定选区实控状态（实控过半邦数即解锁显示）
+#  - 平时三党：民主共和党(dem) / 恒河社会党(soc) / 恒河人民党(peo)
+#  - 预留拉伯克线分裂钩子：set_country_flag = NRR_lubbock_party_split 后启用青年派(you)
+# ========================================================
+
+NRR_init_constituencies_if_needed = {
+	if = {
+		limit = { NOT = { has_country_flag = NRR_constituencies_v2 } }
+		set_country_flag = NRR_constituencies_initialized
+		set_country_flag = NRR_constituencies_v2
+		set_variable = { NRR_parliament_tab = 0 }
+		set_variable = { NRR_tab_parliament_frame = 2 }
+		set_variable = { NRR_tab_constituency_frame = 1 }
+		# 1. 德里首都区
+		set_variable = { NRR_reg_1_dem = 54.68 }
+		set_variable = { NRR_reg_1_soc = 26.44 }
+		set_variable = { NRR_reg_1_peo = 18.88 }
+		set_variable = { NRR_reg_1_you = 0 }
+		set_variable = { NRR_reg_1_ctrl = 0 }
+		set_variable = { NRR_reg_1_cnt = 0 }
+		set_variable = { NRR_reg_1_frame = 1 }
+		# 2. 克什米尔
+		set_variable = { NRR_reg_2_dem = 41.75 }
+		set_variable = { NRR_reg_2_soc = 22.77 }
+		set_variable = { NRR_reg_2_peo = 35.48 }
+		set_variable = { NRR_reg_2_you = 0 }
+		set_variable = { NRR_reg_2_ctrl = 0 }
+		set_variable = { NRR_reg_2_cnt = 0 }
+		set_variable = { NRR_reg_2_frame = 1 }
+		# 3. 西北边境
+		set_variable = { NRR_reg_3_dem = 29.82 }
+		set_variable = { NRR_reg_3_soc = 18.84 }
+		set_variable = { NRR_reg_3_peo = 51.34 }
+		set_variable = { NRR_reg_3_you = 0 }
+		set_variable = { NRR_reg_3_ctrl = 0 }
+		set_variable = { NRR_reg_3_cnt = 0 }
+		set_variable = { NRR_reg_3_frame = 1 }
+		# 4. 俾路支
+		set_variable = { NRR_reg_4_dem = 37.24 }
+		set_variable = { NRR_reg_4_soc = 17.00 }
+		set_variable = { NRR_reg_4_peo = 45.76 }
+		set_variable = { NRR_reg_4_you = 0 }
+		set_variable = { NRR_reg_4_ctrl = 0 }
+		set_variable = { NRR_reg_4_cnt = 0 }
+		set_variable = { NRR_reg_4_frame = 1 }
+		# 5. 信德（卡拉奇）
+		set_variable = { NRR_reg_5_dem = 48.64 }
+		set_variable = { NRR_reg_5_soc = 21.18 }
+		set_variable = { NRR_reg_5_peo = 30.18 }
+		set_variable = { NRR_reg_5_you = 0 }
+		set_variable = { NRR_reg_5_ctrl = 0 }
+		set_variable = { NRR_reg_5_cnt = 0 }
+		set_variable = { NRR_reg_5_frame = 1 }
+		# 6. 旁遮普
+		set_variable = { NRR_reg_6_dem = 43.62 }
+		set_variable = { NRR_reg_6_soc = 20.20 }
+		set_variable = { NRR_reg_6_peo = 36.18 }
+		set_variable = { NRR_reg_6_you = 0 }
+		set_variable = { NRR_reg_6_ctrl = 0 }
+		set_variable = { NRR_reg_6_cnt = 0 }
+		set_variable = { NRR_reg_6_frame = 1 }
+		# 7. 拉贾斯坦
+		set_variable = { NRR_reg_7_dem = 31.46 }
+		set_variable = { NRR_reg_7_soc = 15.86 }
+		set_variable = { NRR_reg_7_peo = 52.68 }
+		set_variable = { NRR_reg_7_you = 0 }
+		set_variable = { NRR_reg_7_ctrl = 0 }
+		set_variable = { NRR_reg_7_cnt = 0 }
+		set_variable = { NRR_reg_7_frame = 1 }
+		# 8. 古吉拉特
+		set_variable = { NRR_reg_8_dem = 56.42 }
+		set_variable = { NRR_reg_8_soc = 18.93 }
+		set_variable = { NRR_reg_8_peo = 24.65 }
+		set_variable = { NRR_reg_8_you = 0 }
+		set_variable = { NRR_reg_8_ctrl = 0 }
+		set_variable = { NRR_reg_8_cnt = 0 }
+		set_variable = { NRR_reg_8_frame = 1 }
+		# 9. 恒河中游（联合省）
+		set_variable = { NRR_reg_9_dem = 49.72 }
+		set_variable = { NRR_reg_9_soc = 27.84 }
+		set_variable = { NRR_reg_9_peo = 22.44 }
+		set_variable = { NRR_reg_9_you = 0 }
+		set_variable = { NRR_reg_9_ctrl = 0 }
+		set_variable = { NRR_reg_9_cnt = 0 }
+		set_variable = { NRR_reg_9_frame = 1 }
+		# 10. 比哈尔-尼泊尔
+		set_variable = { NRR_reg_10_dem = 37.84 }
+		set_variable = { NRR_reg_10_soc = 45.27 }
+		set_variable = { NRR_reg_10_peo = 16.89 }
+		set_variable = { NRR_reg_10_you = 0 }
+		set_variable = { NRR_reg_10_ctrl = 0 }
+		set_variable = { NRR_reg_10_cnt = 0 }
+		set_variable = { NRR_reg_10_frame = 1 }
+		# 11. 孟加拉
+		set_variable = { NRR_reg_11_dem = 35.62 }
+		set_variable = { NRR_reg_11_soc = 49.84 }
+		set_variable = { NRR_reg_11_peo = 14.54 }
+		set_variable = { NRR_reg_11_you = 0 }
+		set_variable = { NRR_reg_11_ctrl = 0 }
+		set_variable = { NRR_reg_11_cnt = 0 }
+		set_variable = { NRR_reg_11_frame = 1 }
+		# 12. 阿萨姆-东北
+		set_variable = { NRR_reg_12_dem = 47.58 }
+		set_variable = { NRR_reg_12_soc = 31.26 }
+		set_variable = { NRR_reg_12_peo = 21.16 }
+		set_variable = { NRR_reg_12_you = 0 }
+		set_variable = { NRR_reg_12_ctrl = 0 }
+		set_variable = { NRR_reg_12_cnt = 0 }
+		set_variable = { NRR_reg_12_frame = 1 }
+		# 13. 中央高原（老根据地）
+		set_variable = { NRR_reg_13_dem = 35.28 }
+		set_variable = { NRR_reg_13_soc = 51.46 }
+		set_variable = { NRR_reg_13_peo = 13.26 }
+		set_variable = { NRR_reg_13_you = 0 }
+		set_variable = { NRR_reg_13_ctrl = 0 }
+		set_variable = { NRR_reg_13_cnt = 0 }
+		set_variable = { NRR_reg_13_frame = 1 }
+		# 14. 马哈拉施特拉
+		set_variable = { NRR_reg_14_dem = 51.84 }
+		set_variable = { NRR_reg_14_soc = 29.62 }
+		set_variable = { NRR_reg_14_peo = 18.54 }
+		set_variable = { NRR_reg_14_you = 0 }
+		set_variable = { NRR_reg_14_ctrl = 0 }
+		set_variable = { NRR_reg_14_cnt = 0 }
+		set_variable = { NRR_reg_14_frame = 1 }
+		# 15. 奥里萨
+		set_variable = { NRR_reg_15_dem = 37.65 }
+		set_variable = { NRR_reg_15_soc = 43.92 }
+		set_variable = { NRR_reg_15_peo = 18.43 }
+		set_variable = { NRR_reg_15_you = 0 }
+		set_variable = { NRR_reg_15_ctrl = 0 }
+		set_variable = { NRR_reg_15_cnt = 0 }
+		set_variable = { NRR_reg_15_frame = 1 }
+		# 16. 德干-安德拉
+		set_variable = { NRR_reg_16_dem = 42.34 }
+		set_variable = { NRR_reg_16_soc = 21.21 }
+		set_variable = { NRR_reg_16_peo = 36.45 }
+		set_variable = { NRR_reg_16_you = 0 }
+		set_variable = { NRR_reg_16_ctrl = 0 }
+		set_variable = { NRR_reg_16_cnt = 0 }
+		set_variable = { NRR_reg_16_frame = 1 }
+		# 17. 迈索尔-马拉巴尔
+		set_variable = { NRR_reg_17_dem = 44.86 }
+		set_variable = { NRR_reg_17_soc = 38.92 }
+		set_variable = { NRR_reg_17_peo = 16.22 }
+		set_variable = { NRR_reg_17_you = 0 }
+		set_variable = { NRR_reg_17_ctrl = 0 }
+		set_variable = { NRR_reg_17_cnt = 0 }
+		set_variable = { NRR_reg_17_frame = 1 }
+		# 18. 泰米尔-锡兰
+		set_variable = { NRR_reg_18_dem = 52.36 }
+		set_variable = { NRR_reg_18_soc = 26.78 }
+		set_variable = { NRR_reg_18_peo = 20.86 }
+		set_variable = { NRR_reg_18_you = 0 }
+		set_variable = { NRR_reg_18_ctrl = 0 }
+		set_variable = { NRR_reg_18_cnt = 0 }
+		set_variable = { NRR_reg_18_frame = 1 }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+NRR_refresh_constituencies = {
+	NRR_init_constituencies_if_needed = yes
+	set_variable = { NRR_reg_controlled_count = 0 }
+	set_variable = { NRR_reg_lead_dem = 0 }
+	set_variable = { NRR_reg_lead_soc = 0 }
+	set_variable = { NRR_reg_lead_peo = 0 }
+	set_variable = { NRR_reg_lead_you = 0 }
+	# --- Reg 1: 德里首都区 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_1_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_1_dem < 0 } } set_variable = { NRR_reg_1_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_1_soc < 0 } } set_variable = { NRR_reg_1_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_1_peo < 0 } } set_variable = { NRR_reg_1_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_1_you < 0 } } set_variable = { NRR_reg_1_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_1_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_1_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_1_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_1_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_1_dem = t_sum }
+		multiply_variable = { NRR_reg_1_dem = 100 }
+		divide_variable = { NRR_reg_1_soc = t_sum }
+		multiply_variable = { NRR_reg_1_soc = 100 }
+		divide_variable = { NRR_reg_1_peo = t_sum }
+		multiply_variable = { NRR_reg_1_peo = 100 }
+		divide_variable = { NRR_reg_1_you = t_sum }
+		multiply_variable = { NRR_reg_1_you = 100 }
+	}
+	set_variable = { NRR_reg_1_cnt = 0 }
+	if = { limit = { controls_state = 439 } add_to_variable = { NRR_reg_1_cnt = 1 } }
+	if = { limit = { controls_state = 814 } add_to_variable = { NRR_reg_1_cnt = 1 } }
+	if = { limit = { controls_state = 890 } add_to_variable = { NRR_reg_1_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_1_cnt < 2 } } }
+		set_variable = { NRR_reg_1_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_1_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_1_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_1_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_1_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_1_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_1_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_1_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_1_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_1_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_1_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_1_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_1_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_1_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_1_frame = 3 } }
+			else = { set_variable = { NRR_reg_1_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_1_frame = 5 } }
+			else = { set_variable = { NRR_reg_1_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_1_frame = 7 } }
+			else = { set_variable = { NRR_reg_1_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_1_frame = 9 } }
+			else = { set_variable = { NRR_reg_1_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_1_ctrl = 0 }
+		set_variable = { NRR_reg_1_frame = 1 }
+	}
+	# --- Reg 2: 克什米尔 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_2_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_2_dem < 0 } } set_variable = { NRR_reg_2_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_2_soc < 0 } } set_variable = { NRR_reg_2_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_2_peo < 0 } } set_variable = { NRR_reg_2_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_2_you < 0 } } set_variable = { NRR_reg_2_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_2_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_2_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_2_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_2_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_2_dem = t_sum }
+		multiply_variable = { NRR_reg_2_dem = 100 }
+		divide_variable = { NRR_reg_2_soc = t_sum }
+		multiply_variable = { NRR_reg_2_soc = 100 }
+		divide_variable = { NRR_reg_2_peo = t_sum }
+		multiply_variable = { NRR_reg_2_peo = 100 }
+		divide_variable = { NRR_reg_2_you = t_sum }
+		multiply_variable = { NRR_reg_2_you = 100 }
+	}
+	set_variable = { NRR_reg_2_cnt = 0 }
+	if = { limit = { controls_state = 441 } add_to_variable = { NRR_reg_2_cnt = 1 } }
+	if = { limit = { controls_state = 1256 } add_to_variable = { NRR_reg_2_cnt = 1 } }
+	if = { limit = { controls_state = 1408 } add_to_variable = { NRR_reg_2_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_2_cnt < 2 } } }
+		set_variable = { NRR_reg_2_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_2_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_2_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_2_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_2_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_2_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_2_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_2_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_2_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_2_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_2_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_2_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_2_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_2_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_2_frame = 3 } }
+			else = { set_variable = { NRR_reg_2_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_2_frame = 5 } }
+			else = { set_variable = { NRR_reg_2_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_2_frame = 7 } }
+			else = { set_variable = { NRR_reg_2_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_2_frame = 9 } }
+			else = { set_variable = { NRR_reg_2_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_2_ctrl = 0 }
+		set_variable = { NRR_reg_2_frame = 1 }
+	}
+	# --- Reg 3: 西北边境 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_3_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_3_dem < 0 } } set_variable = { NRR_reg_3_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_3_soc < 0 } } set_variable = { NRR_reg_3_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_3_peo < 0 } } set_variable = { NRR_reg_3_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_3_you < 0 } } set_variable = { NRR_reg_3_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_3_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_3_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_3_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_3_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_3_dem = t_sum }
+		multiply_variable = { NRR_reg_3_dem = 100 }
+		divide_variable = { NRR_reg_3_soc = t_sum }
+		multiply_variable = { NRR_reg_3_soc = 100 }
+		divide_variable = { NRR_reg_3_peo = t_sum }
+		multiply_variable = { NRR_reg_3_peo = 100 }
+		divide_variable = { NRR_reg_3_you = t_sum }
+		multiply_variable = { NRR_reg_3_you = 100 }
+	}
+	set_variable = { NRR_reg_3_cnt = 0 }
+	if = { limit = { controls_state = 442 } add_to_variable = { NRR_reg_3_cnt = 1 } }
+	if = { limit = { controls_state = 1255 } add_to_variable = { NRR_reg_3_cnt = 1 } }
+	if = { limit = { controls_state = 1257 } add_to_variable = { NRR_reg_3_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_3_cnt < 2 } } }
+		set_variable = { NRR_reg_3_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_3_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_3_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_3_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_3_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_3_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_3_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_3_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_3_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_3_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_3_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_3_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_3_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_3_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_3_frame = 3 } }
+			else = { set_variable = { NRR_reg_3_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_3_frame = 5 } }
+			else = { set_variable = { NRR_reg_3_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_3_frame = 7 } }
+			else = { set_variable = { NRR_reg_3_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_3_frame = 9 } }
+			else = { set_variable = { NRR_reg_3_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_3_ctrl = 0 }
+		set_variable = { NRR_reg_3_frame = 1 }
+	}
+	# --- Reg 4: 俾路支 (threshold 3/5) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_4_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_4_dem < 0 } } set_variable = { NRR_reg_4_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_4_soc < 0 } } set_variable = { NRR_reg_4_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_4_peo < 0 } } set_variable = { NRR_reg_4_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_4_you < 0 } } set_variable = { NRR_reg_4_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_4_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_4_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_4_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_4_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_4_dem = t_sum }
+		multiply_variable = { NRR_reg_4_dem = 100 }
+		divide_variable = { NRR_reg_4_soc = t_sum }
+		multiply_variable = { NRR_reg_4_soc = 100 }
+		divide_variable = { NRR_reg_4_peo = t_sum }
+		multiply_variable = { NRR_reg_4_peo = 100 }
+		divide_variable = { NRR_reg_4_you = t_sum }
+		multiply_variable = { NRR_reg_4_you = 100 }
+	}
+	set_variable = { NRR_reg_4_cnt = 0 }
+	if = { limit = { controls_state = 444 } add_to_variable = { NRR_reg_4_cnt = 1 } }
+	if = { limit = { controls_state = 445 } add_to_variable = { NRR_reg_4_cnt = 1 } }
+	if = { limit = { controls_state = 1238 } add_to_variable = { NRR_reg_4_cnt = 1 } }
+	if = { limit = { controls_state = 1259 } add_to_variable = { NRR_reg_4_cnt = 1 } }
+	if = { limit = { controls_state = 1261 } add_to_variable = { NRR_reg_4_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_4_cnt < 3 } } }
+		set_variable = { NRR_reg_4_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_4_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_4_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_4_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_4_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_4_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_4_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_4_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_4_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_4_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_4_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_4_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_4_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_4_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_4_frame = 3 } }
+			else = { set_variable = { NRR_reg_4_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_4_frame = 5 } }
+			else = { set_variable = { NRR_reg_4_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_4_frame = 7 } }
+			else = { set_variable = { NRR_reg_4_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_4_frame = 9 } }
+			else = { set_variable = { NRR_reg_4_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_4_ctrl = 0 }
+		set_variable = { NRR_reg_4_frame = 1 }
+	}
+	# --- Reg 5: 信德（卡拉奇） (threshold 1/2) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_5_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_5_dem < 0 } } set_variable = { NRR_reg_5_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_5_soc < 0 } } set_variable = { NRR_reg_5_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_5_peo < 0 } } set_variable = { NRR_reg_5_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_5_you < 0 } } set_variable = { NRR_reg_5_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_5_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_5_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_5_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_5_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_5_dem = t_sum }
+		multiply_variable = { NRR_reg_5_dem = 100 }
+		divide_variable = { NRR_reg_5_soc = t_sum }
+		multiply_variable = { NRR_reg_5_soc = 100 }
+		divide_variable = { NRR_reg_5_peo = t_sum }
+		multiply_variable = { NRR_reg_5_peo = 100 }
+		divide_variable = { NRR_reg_5_you = t_sum }
+		multiply_variable = { NRR_reg_5_you = 100 }
+	}
+	set_variable = { NRR_reg_5_cnt = 0 }
+	if = { limit = { controls_state = 443 } add_to_variable = { NRR_reg_5_cnt = 1 } }
+	if = { limit = { controls_state = 1237 } add_to_variable = { NRR_reg_5_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_5_cnt < 1 } } }
+		set_variable = { NRR_reg_5_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_5_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_5_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_5_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_5_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_5_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_5_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_5_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_5_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_5_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_5_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_5_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_5_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_5_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_5_frame = 3 } }
+			else = { set_variable = { NRR_reg_5_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_5_frame = 5 } }
+			else = { set_variable = { NRR_reg_5_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_5_frame = 7 } }
+			else = { set_variable = { NRR_reg_5_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_5_frame = 9 } }
+			else = { set_variable = { NRR_reg_5_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_5_ctrl = 0 }
+		set_variable = { NRR_reg_5_frame = 1 }
+	}
+	# --- Reg 6: 旁遮普 (threshold 2/4) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_6_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_6_dem < 0 } } set_variable = { NRR_reg_6_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_6_soc < 0 } } set_variable = { NRR_reg_6_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_6_peo < 0 } } set_variable = { NRR_reg_6_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_6_you < 0 } } set_variable = { NRR_reg_6_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_6_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_6_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_6_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_6_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_6_dem = t_sum }
+		multiply_variable = { NRR_reg_6_dem = 100 }
+		divide_variable = { NRR_reg_6_soc = t_sum }
+		multiply_variable = { NRR_reg_6_soc = 100 }
+		divide_variable = { NRR_reg_6_peo = t_sum }
+		multiply_variable = { NRR_reg_6_peo = 100 }
+		divide_variable = { NRR_reg_6_you = t_sum }
+		multiply_variable = { NRR_reg_6_you = 100 }
+	}
+	set_variable = { NRR_reg_6_cnt = 0 }
+	if = { limit = { controls_state = 440 } add_to_variable = { NRR_reg_6_cnt = 1 } }
+	if = { limit = { controls_state = 815 } add_to_variable = { NRR_reg_6_cnt = 1 } }
+	if = { limit = { controls_state = 891 } add_to_variable = { NRR_reg_6_cnt = 1 } }
+	if = { limit = { controls_state = 1258 } add_to_variable = { NRR_reg_6_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_6_cnt < 2 } } }
+		set_variable = { NRR_reg_6_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_6_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_6_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_6_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_6_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_6_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_6_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_6_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_6_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_6_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_6_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_6_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_6_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_6_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_6_frame = 3 } }
+			else = { set_variable = { NRR_reg_6_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_6_frame = 5 } }
+			else = { set_variable = { NRR_reg_6_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_6_frame = 7 } }
+			else = { set_variable = { NRR_reg_6_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_6_frame = 9 } }
+			else = { set_variable = { NRR_reg_6_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_6_ctrl = 0 }
+		set_variable = { NRR_reg_6_frame = 1 }
+	}
+	# --- Reg 7: 拉贾斯坦 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_7_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_7_dem < 0 } } set_variable = { NRR_reg_7_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_7_soc < 0 } } set_variable = { NRR_reg_7_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_7_peo < 0 } } set_variable = { NRR_reg_7_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_7_you < 0 } } set_variable = { NRR_reg_7_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_7_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_7_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_7_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_7_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_7_dem = t_sum }
+		multiply_variable = { NRR_reg_7_dem = 100 }
+		divide_variable = { NRR_reg_7_soc = t_sum }
+		multiply_variable = { NRR_reg_7_soc = 100 }
+		divide_variable = { NRR_reg_7_peo = t_sum }
+		multiply_variable = { NRR_reg_7_peo = 100 }
+		divide_variable = { NRR_reg_7_you = t_sum }
+		multiply_variable = { NRR_reg_7_you = 100 }
+	}
+	set_variable = { NRR_reg_7_cnt = 0 }
+	if = { limit = { controls_state = 433 } add_to_variable = { NRR_reg_7_cnt = 1 } }
+	if = { limit = { controls_state = 839 } add_to_variable = { NRR_reg_7_cnt = 1 } }
+	if = { limit = { controls_state = 1270 } add_to_variable = { NRR_reg_7_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_7_cnt < 2 } } }
+		set_variable = { NRR_reg_7_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_7_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_7_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_7_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_7_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_7_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_7_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_7_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_7_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_7_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_7_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_7_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_7_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_7_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_7_frame = 3 } }
+			else = { set_variable = { NRR_reg_7_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_7_frame = 5 } }
+			else = { set_variable = { NRR_reg_7_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_7_frame = 7 } }
+			else = { set_variable = { NRR_reg_7_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_7_frame = 9 } }
+			else = { set_variable = { NRR_reg_7_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_7_ctrl = 0 }
+		set_variable = { NRR_reg_7_frame = 1 }
+	}
+	# --- Reg 8: 古吉拉特 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_8_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_8_dem < 0 } } set_variable = { NRR_reg_8_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_8_soc < 0 } } set_variable = { NRR_reg_8_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_8_peo < 0 } } set_variable = { NRR_reg_8_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_8_you < 0 } } set_variable = { NRR_reg_8_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_8_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_8_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_8_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_8_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_8_dem = t_sum }
+		multiply_variable = { NRR_reg_8_dem = 100 }
+		divide_variable = { NRR_reg_8_soc = t_sum }
+		multiply_variable = { NRR_reg_8_soc = 100 }
+		divide_variable = { NRR_reg_8_peo = t_sum }
+		multiply_variable = { NRR_reg_8_peo = 100 }
+		divide_variable = { NRR_reg_8_you = t_sum }
+		multiply_variable = { NRR_reg_8_you = 100 }
+	}
+	set_variable = { NRR_reg_8_cnt = 0 }
+	if = { limit = { controls_state = 428 } add_to_variable = { NRR_reg_8_cnt = 1 } }
+	if = { limit = { controls_state = 1271 } add_to_variable = { NRR_reg_8_cnt = 1 } }
+	if = { limit = { controls_state = 1272 } add_to_variable = { NRR_reg_8_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_8_cnt < 2 } } }
+		set_variable = { NRR_reg_8_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_8_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_8_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_8_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_8_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_8_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_8_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_8_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_8_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_8_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_8_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_8_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_8_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_8_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_8_frame = 3 } }
+			else = { set_variable = { NRR_reg_8_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_8_frame = 5 } }
+			else = { set_variable = { NRR_reg_8_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_8_frame = 7 } }
+			else = { set_variable = { NRR_reg_8_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_8_frame = 9 } }
+			else = { set_variable = { NRR_reg_8_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_8_ctrl = 0 }
+		set_variable = { NRR_reg_8_frame = 1 }
+	}
+	# --- Reg 9: 恒河中游（联合省） (threshold 3/5) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_9_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_9_dem < 0 } } set_variable = { NRR_reg_9_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_9_soc < 0 } } set_variable = { NRR_reg_9_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_9_peo < 0 } } set_variable = { NRR_reg_9_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_9_you < 0 } } set_variable = { NRR_reg_9_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_9_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_9_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_9_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_9_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_9_dem = t_sum }
+		multiply_variable = { NRR_reg_9_dem = 100 }
+		divide_variable = { NRR_reg_9_soc = t_sum }
+		multiply_variable = { NRR_reg_9_soc = 100 }
+		divide_variable = { NRR_reg_9_peo = t_sum }
+		multiply_variable = { NRR_reg_9_peo = 100 }
+		divide_variable = { NRR_reg_9_you = t_sum }
+		multiply_variable = { NRR_reg_9_you = 100 }
+	}
+	set_variable = { NRR_reg_9_cnt = 0 }
+	if = { limit = { controls_state = 438 } add_to_variable = { NRR_reg_9_cnt = 1 } }
+	if = { limit = { controls_state = 1057 } add_to_variable = { NRR_reg_9_cnt = 1 } }
+	if = { limit = { controls_state = 1275 } add_to_variable = { NRR_reg_9_cnt = 1 } }
+	if = { limit = { controls_state = 1276 } add_to_variable = { NRR_reg_9_cnt = 1 } }
+	if = { limit = { controls_state = 1277 } add_to_variable = { NRR_reg_9_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_9_cnt < 3 } } }
+		set_variable = { NRR_reg_9_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_9_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_9_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_9_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_9_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_9_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_9_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_9_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_9_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_9_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_9_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_9_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_9_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_9_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_9_frame = 3 } }
+			else = { set_variable = { NRR_reg_9_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_9_frame = 5 } }
+			else = { set_variable = { NRR_reg_9_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_9_frame = 7 } }
+			else = { set_variable = { NRR_reg_9_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_9_frame = 9 } }
+			else = { set_variable = { NRR_reg_9_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_9_ctrl = 0 }
+		set_variable = { NRR_reg_9_frame = 1 }
+	}
+	# --- Reg 10: 比哈尔-尼泊尔 (threshold 3/6) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_10_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_10_dem < 0 } } set_variable = { NRR_reg_10_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_10_soc < 0 } } set_variable = { NRR_reg_10_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_10_peo < 0 } } set_variable = { NRR_reg_10_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_10_you < 0 } } set_variable = { NRR_reg_10_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_10_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_10_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_10_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_10_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_10_dem = t_sum }
+		multiply_variable = { NRR_reg_10_dem = 100 }
+		divide_variable = { NRR_reg_10_soc = t_sum }
+		multiply_variable = { NRR_reg_10_soc = 100 }
+		divide_variable = { NRR_reg_10_peo = t_sum }
+		multiply_variable = { NRR_reg_10_peo = 100 }
+		divide_variable = { NRR_reg_10_you = t_sum }
+		multiply_variable = { NRR_reg_10_you = 100 }
+	}
+	set_variable = { NRR_reg_10_cnt = 0 }
+	if = { limit = { controls_state = 435 } add_to_variable = { NRR_reg_10_cnt = 1 } }
+	if = { limit = { controls_state = 888 } add_to_variable = { NRR_reg_10_cnt = 1 } }
+	if = { limit = { controls_state = 1278 } add_to_variable = { NRR_reg_10_cnt = 1 } }
+	if = { limit = { controls_state = 323 } add_to_variable = { NRR_reg_10_cnt = 1 } }
+	if = { limit = { controls_state = 1298 } add_to_variable = { NRR_reg_10_cnt = 1 } }
+	if = { limit = { controls_state = 1307 } add_to_variable = { NRR_reg_10_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_10_cnt < 3 } } }
+		set_variable = { NRR_reg_10_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_10_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_10_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_10_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_10_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_10_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_10_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_10_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_10_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_10_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_10_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_10_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_10_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_10_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_10_frame = 3 } }
+			else = { set_variable = { NRR_reg_10_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_10_frame = 5 } }
+			else = { set_variable = { NRR_reg_10_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_10_frame = 7 } }
+			else = { set_variable = { NRR_reg_10_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_10_frame = 9 } }
+			else = { set_variable = { NRR_reg_10_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_10_ctrl = 0 }
+		set_variable = { NRR_reg_10_frame = 1 }
+	}
+	# --- Reg 11: 孟加拉 (threshold 3/6) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_11_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_11_dem < 0 } } set_variable = { NRR_reg_11_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_11_soc < 0 } } set_variable = { NRR_reg_11_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_11_peo < 0 } } set_variable = { NRR_reg_11_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_11_you < 0 } } set_variable = { NRR_reg_11_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_11_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_11_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_11_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_11_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_11_dem = t_sum }
+		multiply_variable = { NRR_reg_11_dem = 100 }
+		divide_variable = { NRR_reg_11_soc = t_sum }
+		multiply_variable = { NRR_reg_11_soc = 100 }
+		divide_variable = { NRR_reg_11_peo = t_sum }
+		multiply_variable = { NRR_reg_11_peo = 100 }
+		divide_variable = { NRR_reg_11_you = t_sum }
+		multiply_variable = { NRR_reg_11_you = 100 }
+	}
+	set_variable = { NRR_reg_11_cnt = 0 }
+	if = { limit = { controls_state = 430 } add_to_variable = { NRR_reg_11_cnt = 1 } }
+	if = { limit = { controls_state = 431 } add_to_variable = { NRR_reg_11_cnt = 1 } }
+	if = { limit = { controls_state = 887 } add_to_variable = { NRR_reg_11_cnt = 1 } }
+	if = { limit = { controls_state = 1279 } add_to_variable = { NRR_reg_11_cnt = 1 } }
+	if = { limit = { controls_state = 1280 } add_to_variable = { NRR_reg_11_cnt = 1 } }
+	if = { limit = { controls_state = 1281 } add_to_variable = { NRR_reg_11_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_11_cnt < 3 } } }
+		set_variable = { NRR_reg_11_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_11_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_11_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_11_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_11_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_11_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_11_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_11_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_11_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_11_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_11_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_11_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_11_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_11_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_11_frame = 3 } }
+			else = { set_variable = { NRR_reg_11_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_11_frame = 5 } }
+			else = { set_variable = { NRR_reg_11_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_11_frame = 7 } }
+			else = { set_variable = { NRR_reg_11_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_11_frame = 9 } }
+			else = { set_variable = { NRR_reg_11_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_11_ctrl = 0 }
+		set_variable = { NRR_reg_11_frame = 1 }
+	}
+	# --- Reg 12: 阿萨姆-东北 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_12_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_12_dem < 0 } } set_variable = { NRR_reg_12_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_12_soc < 0 } } set_variable = { NRR_reg_12_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_12_peo < 0 } } set_variable = { NRR_reg_12_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_12_you < 0 } } set_variable = { NRR_reg_12_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_12_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_12_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_12_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_12_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_12_dem = t_sum }
+		multiply_variable = { NRR_reg_12_dem = 100 }
+		divide_variable = { NRR_reg_12_soc = t_sum }
+		multiply_variable = { NRR_reg_12_soc = 100 }
+		divide_variable = { NRR_reg_12_peo = t_sum }
+		multiply_variable = { NRR_reg_12_peo = 100 }
+		divide_variable = { NRR_reg_12_you = t_sum }
+		multiply_variable = { NRR_reg_12_you = 100 }
+	}
+	set_variable = { NRR_reg_12_cnt = 0 }
+	if = { limit = { controls_state = 432 } add_to_variable = { NRR_reg_12_cnt = 1 } }
+	if = { limit = { controls_state = 434 } add_to_variable = { NRR_reg_12_cnt = 1 } }
+	if = { limit = { controls_state = 324 } add_to_variable = { NRR_reg_12_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_12_cnt < 2 } } }
+		set_variable = { NRR_reg_12_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_12_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_12_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_12_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_12_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_12_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_12_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_12_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_12_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_12_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_12_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_12_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_12_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_12_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_12_frame = 3 } }
+			else = { set_variable = { NRR_reg_12_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_12_frame = 5 } }
+			else = { set_variable = { NRR_reg_12_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_12_frame = 7 } }
+			else = { set_variable = { NRR_reg_12_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_12_frame = 9 } }
+			else = { set_variable = { NRR_reg_12_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_12_ctrl = 0 }
+		set_variable = { NRR_reg_12_frame = 1 }
+	}
+	# --- Reg 13: 中央高原（老根据地） (threshold 5/9) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_13_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_13_dem < 0 } } set_variable = { NRR_reg_13_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_13_soc < 0 } } set_variable = { NRR_reg_13_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_13_peo < 0 } } set_variable = { NRR_reg_13_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_13_you < 0 } } set_variable = { NRR_reg_13_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_13_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_13_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_13_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_13_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_13_dem = t_sum }
+		multiply_variable = { NRR_reg_13_dem = 100 }
+		divide_variable = { NRR_reg_13_soc = t_sum }
+		multiply_variable = { NRR_reg_13_soc = 100 }
+		divide_variable = { NRR_reg_13_peo = t_sum }
+		multiply_variable = { NRR_reg_13_peo = 100 }
+		divide_variable = { NRR_reg_13_you = t_sum }
+		multiply_variable = { NRR_reg_13_you = 100 }
+	}
+	set_variable = { NRR_reg_13_cnt = 0 }
+	if = { limit = { controls_state = 436 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 437 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 893 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 936 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 966 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 1273 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 1274 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 1299 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = { limit = { controls_state = 1300 } add_to_variable = { NRR_reg_13_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_13_cnt < 5 } } }
+		set_variable = { NRR_reg_13_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_13_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_13_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_13_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_13_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_13_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_13_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_13_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_13_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_13_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_13_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_13_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_13_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_13_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_13_frame = 3 } }
+			else = { set_variable = { NRR_reg_13_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_13_frame = 5 } }
+			else = { set_variable = { NRR_reg_13_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_13_frame = 7 } }
+			else = { set_variable = { NRR_reg_13_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_13_frame = 9 } }
+			else = { set_variable = { NRR_reg_13_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_13_ctrl = 0 }
+		set_variable = { NRR_reg_13_frame = 1 }
+	}
+	# --- Reg 14: 马哈拉施特拉 (threshold 3/6) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_14_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_14_dem < 0 } } set_variable = { NRR_reg_14_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_14_soc < 0 } } set_variable = { NRR_reg_14_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_14_peo < 0 } } set_variable = { NRR_reg_14_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_14_you < 0 } } set_variable = { NRR_reg_14_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_14_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_14_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_14_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_14_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_14_dem = t_sum }
+		multiply_variable = { NRR_reg_14_dem = 100 }
+		divide_variable = { NRR_reg_14_soc = t_sum }
+		multiply_variable = { NRR_reg_14_soc = 100 }
+		divide_variable = { NRR_reg_14_peo = t_sum }
+		multiply_variable = { NRR_reg_14_peo = 100 }
+		divide_variable = { NRR_reg_14_you = t_sum }
+		multiply_variable = { NRR_reg_14_you = 100 }
+	}
+	set_variable = { NRR_reg_14_cnt = 0 }
+	if = { limit = { controls_state = 429 } add_to_variable = { NRR_reg_14_cnt = 1 } }
+	if = { limit = { controls_state = 321 } add_to_variable = { NRR_reg_14_cnt = 1 } }
+	if = { limit = { controls_state = 868 } add_to_variable = { NRR_reg_14_cnt = 1 } }
+	if = { limit = { controls_state = 1285 } add_to_variable = { NRR_reg_14_cnt = 1 } }
+	if = { limit = { controls_state = 1286 } add_to_variable = { NRR_reg_14_cnt = 1 } }
+	if = { limit = { controls_state = 1287 } add_to_variable = { NRR_reg_14_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_14_cnt < 3 } } }
+		set_variable = { NRR_reg_14_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_14_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_14_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_14_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_14_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_14_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_14_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_14_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_14_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_14_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_14_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_14_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_14_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_14_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_14_frame = 3 } }
+			else = { set_variable = { NRR_reg_14_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_14_frame = 5 } }
+			else = { set_variable = { NRR_reg_14_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_14_frame = 7 } }
+			else = { set_variable = { NRR_reg_14_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_14_frame = 9 } }
+			else = { set_variable = { NRR_reg_14_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_14_ctrl = 0 }
+		set_variable = { NRR_reg_14_frame = 1 }
+	}
+	# --- Reg 15: 奥里萨 (threshold 2/3) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_15_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_15_dem < 0 } } set_variable = { NRR_reg_15_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_15_soc < 0 } } set_variable = { NRR_reg_15_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_15_peo < 0 } } set_variable = { NRR_reg_15_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_15_you < 0 } } set_variable = { NRR_reg_15_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_15_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_15_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_15_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_15_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_15_dem = t_sum }
+		multiply_variable = { NRR_reg_15_dem = 100 }
+		divide_variable = { NRR_reg_15_soc = t_sum }
+		multiply_variable = { NRR_reg_15_soc = 100 }
+		divide_variable = { NRR_reg_15_peo = t_sum }
+		multiply_variable = { NRR_reg_15_peo = 100 }
+		divide_variable = { NRR_reg_15_you = t_sum }
+		multiply_variable = { NRR_reg_15_you = 100 }
+	}
+	set_variable = { NRR_reg_15_cnt = 0 }
+	if = { limit = { controls_state = 426 } add_to_variable = { NRR_reg_15_cnt = 1 } }
+	if = { limit = { controls_state = 1282 } add_to_variable = { NRR_reg_15_cnt = 1 } }
+	if = { limit = { controls_state = 1283 } add_to_variable = { NRR_reg_15_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_15_cnt < 2 } } }
+		set_variable = { NRR_reg_15_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_15_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_15_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_15_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_15_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_15_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_15_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_15_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_15_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_15_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_15_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_15_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_15_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_15_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_15_frame = 3 } }
+			else = { set_variable = { NRR_reg_15_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_15_frame = 5 } }
+			else = { set_variable = { NRR_reg_15_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_15_frame = 7 } }
+			else = { set_variable = { NRR_reg_15_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_15_frame = 9 } }
+			else = { set_variable = { NRR_reg_15_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_15_ctrl = 0 }
+		set_variable = { NRR_reg_15_frame = 1 }
+	}
+	# --- Reg 16: 德干-安德拉 (threshold 4/7) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_16_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_16_dem < 0 } } set_variable = { NRR_reg_16_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_16_soc < 0 } } set_variable = { NRR_reg_16_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_16_peo < 0 } } set_variable = { NRR_reg_16_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_16_you < 0 } } set_variable = { NRR_reg_16_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_16_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_16_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_16_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_16_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_16_dem = t_sum }
+		multiply_variable = { NRR_reg_16_dem = 100 }
+		divide_variable = { NRR_reg_16_soc = t_sum }
+		multiply_variable = { NRR_reg_16_soc = 100 }
+		divide_variable = { NRR_reg_16_peo = t_sum }
+		multiply_variable = { NRR_reg_16_peo = 100 }
+		divide_variable = { NRR_reg_16_you = t_sum }
+		multiply_variable = { NRR_reg_16_you = 100 }
+	}
+	set_variable = { NRR_reg_16_cnt = 0 }
+	if = { limit = { controls_state = 427 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = { limit = { controls_state = 424 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = { limit = { controls_state = 889 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = { limit = { controls_state = 1284 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = { limit = { controls_state = 1288 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = { limit = { controls_state = 1289 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = { limit = { controls_state = 1290 } add_to_variable = { NRR_reg_16_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_16_cnt < 4 } } }
+		set_variable = { NRR_reg_16_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_16_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_16_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_16_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_16_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_16_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_16_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_16_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_16_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_16_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_16_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_16_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_16_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_16_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_16_frame = 3 } }
+			else = { set_variable = { NRR_reg_16_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_16_frame = 5 } }
+			else = { set_variable = { NRR_reg_16_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_16_frame = 7 } }
+			else = { set_variable = { NRR_reg_16_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_16_frame = 9 } }
+			else = { set_variable = { NRR_reg_16_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_16_ctrl = 0 }
+		set_variable = { NRR_reg_16_frame = 1 }
+	}
+	# --- Reg 17: 迈索尔-马拉巴尔 (threshold 2/4) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_17_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_17_dem < 0 } } set_variable = { NRR_reg_17_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_17_soc < 0 } } set_variable = { NRR_reg_17_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_17_peo < 0 } } set_variable = { NRR_reg_17_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_17_you < 0 } } set_variable = { NRR_reg_17_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_17_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_17_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_17_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_17_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_17_dem = t_sum }
+		multiply_variable = { NRR_reg_17_dem = 100 }
+		divide_variable = { NRR_reg_17_soc = t_sum }
+		multiply_variable = { NRR_reg_17_soc = 100 }
+		divide_variable = { NRR_reg_17_peo = t_sum }
+		multiply_variable = { NRR_reg_17_peo = 100 }
+		divide_variable = { NRR_reg_17_you = t_sum }
+		multiply_variable = { NRR_reg_17_you = 100 }
+	}
+	set_variable = { NRR_reg_17_cnt = 0 }
+	if = { limit = { controls_state = 425 } add_to_variable = { NRR_reg_17_cnt = 1 } }
+	if = { limit = { controls_state = 1034 } add_to_variable = { NRR_reg_17_cnt = 1 } }
+	if = { limit = { controls_state = 1291 } add_to_variable = { NRR_reg_17_cnt = 1 } }
+	if = { limit = { controls_state = 867 } add_to_variable = { NRR_reg_17_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_17_cnt < 2 } } }
+		set_variable = { NRR_reg_17_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_17_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_17_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_17_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_17_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_17_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_17_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_17_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_17_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_17_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_17_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_17_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_17_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_17_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_17_frame = 3 } }
+			else = { set_variable = { NRR_reg_17_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_17_frame = 5 } }
+			else = { set_variable = { NRR_reg_17_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_17_frame = 7 } }
+			else = { set_variable = { NRR_reg_17_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_17_frame = 9 } }
+			else = { set_variable = { NRR_reg_17_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_17_ctrl = 0 }
+		set_variable = { NRR_reg_17_frame = 1 }
+	}
+	# --- Reg 18: 泰米尔-锡兰 (threshold 3/5) ---
+	if = { limit = { NOT = { has_country_flag = NRR_lubbock_party_split } } set_variable = { NRR_reg_18_you = 0 } }
+	if = { limit = { check_variable = { NRR_reg_18_dem < 0 } } set_variable = { NRR_reg_18_dem = 0 } }
+	if = { limit = { check_variable = { NRR_reg_18_soc < 0 } } set_variable = { NRR_reg_18_soc = 0 } }
+	if = { limit = { check_variable = { NRR_reg_18_peo < 0 } } set_variable = { NRR_reg_18_peo = 0 } }
+	if = { limit = { check_variable = { NRR_reg_18_you < 0 } } set_variable = { NRR_reg_18_you = 0 } }
+	set_temp_variable = { t_sum = NRR_reg_18_dem }
+	add_to_temp_variable = { t_sum = NRR_reg_18_soc }
+	add_to_temp_variable = { t_sum = NRR_reg_18_peo }
+	add_to_temp_variable = { t_sum = NRR_reg_18_you }
+	if = {
+		limit = { check_variable = { t_sum > 0 } }
+		divide_variable = { NRR_reg_18_dem = t_sum }
+		multiply_variable = { NRR_reg_18_dem = 100 }
+		divide_variable = { NRR_reg_18_soc = t_sum }
+		multiply_variable = { NRR_reg_18_soc = 100 }
+		divide_variable = { NRR_reg_18_peo = t_sum }
+		multiply_variable = { NRR_reg_18_peo = 100 }
+		divide_variable = { NRR_reg_18_you = t_sum }
+		multiply_variable = { NRR_reg_18_you = 100 }
+	}
+	set_variable = { NRR_reg_18_cnt = 0 }
+	if = { limit = { controls_state = 320 } add_to_variable = { NRR_reg_18_cnt = 1 } }
+	if = { limit = { controls_state = 423 } add_to_variable = { NRR_reg_18_cnt = 1 } }
+	if = { limit = { controls_state = 818 } add_to_variable = { NRR_reg_18_cnt = 1 } }
+	if = { limit = { controls_state = 422 } add_to_variable = { NRR_reg_18_cnt = 1 } }
+	if = { limit = { controls_state = 281 } add_to_variable = { NRR_reg_18_cnt = 1 } }
+	if = {
+		limit = { NOT = { check_variable = { NRR_reg_18_cnt < 3 } } }
+		set_variable = { NRR_reg_18_ctrl = 1 }
+		add_to_variable = { NRR_reg_controlled_count = 1 }
+		set_temp_variable = { t_lead = 1 }
+		set_temp_variable = { t_max = NRR_reg_18_dem }
+		set_temp_variable = { t_sec = 0 }
+		if = {
+			limit = { check_variable = { NRR_reg_18_soc > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_18_soc }
+			set_temp_variable = { t_lead = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_18_soc > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_18_soc }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_18_peo > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_18_peo }
+			set_temp_variable = { t_lead = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_18_peo > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_18_peo }
+		}
+		if = {
+			limit = { check_variable = { NRR_reg_18_you > t_max } }
+			set_temp_variable = { t_sec = t_max }
+			set_temp_variable = { t_max = NRR_reg_18_you }
+			set_temp_variable = { t_lead = 4 }
+		}
+		else_if = {
+			limit = { check_variable = { NRR_reg_18_you > t_sec } }
+			set_temp_variable = { t_sec = NRR_reg_18_you }
+		}
+		set_temp_variable = { t_margin = t_max }
+		subtract_from_temp_variable = { t_margin = t_sec }
+		if = {
+			limit = { check_variable = { t_lead = 1 } }
+			add_to_variable = { NRR_reg_lead_dem = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_18_frame = 3 } }
+			else = { set_variable = { NRR_reg_18_frame = 2 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 2 } }
+			add_to_variable = { NRR_reg_lead_soc = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_18_frame = 5 } }
+			else = { set_variable = { NRR_reg_18_frame = 4 } }
+		}
+		else_if = {
+			limit = { check_variable = { t_lead = 3 } }
+			add_to_variable = { NRR_reg_lead_peo = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_18_frame = 7 } }
+			else = { set_variable = { NRR_reg_18_frame = 6 } }
+		}
+		else = {
+			add_to_variable = { NRR_reg_lead_you = 1 }
+			if = { limit = { NOT = { check_variable = { t_margin < 10 } } } set_variable = { NRR_reg_18_frame = 9 } }
+			else = { set_variable = { NRR_reg_18_frame = 8 } }
+		}
+	}
+	else = {
+		set_variable = { NRR_reg_18_ctrl = 0 }
+		set_variable = { NRR_reg_18_frame = 1 }
+	}
+}
+
+NRR_shift_reg_all = {
+	hidden_effect = {
+		NRR_init_constituencies_if_needed = yes
+		add_to_variable = { NRR_reg_1_dem = t_dem }
+		add_to_variable = { NRR_reg_1_soc = t_soc }
+		add_to_variable = { NRR_reg_1_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_1_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_1_dem < 2 } } set_variable = { NRR_reg_1_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_1_soc < 2 } } set_variable = { NRR_reg_1_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_1_peo < 2 } } set_variable = { NRR_reg_1_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_1_you < 1 } } set_variable = { NRR_reg_1_you = 1 } }
+		add_to_variable = { NRR_reg_2_dem = t_dem }
+		add_to_variable = { NRR_reg_2_soc = t_soc }
+		add_to_variable = { NRR_reg_2_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_2_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_2_dem < 2 } } set_variable = { NRR_reg_2_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_2_soc < 2 } } set_variable = { NRR_reg_2_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_2_peo < 2 } } set_variable = { NRR_reg_2_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_2_you < 1 } } set_variable = { NRR_reg_2_you = 1 } }
+		add_to_variable = { NRR_reg_3_dem = t_dem }
+		add_to_variable = { NRR_reg_3_soc = t_soc }
+		add_to_variable = { NRR_reg_3_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_3_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_3_dem < 2 } } set_variable = { NRR_reg_3_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_3_soc < 2 } } set_variable = { NRR_reg_3_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_3_peo < 2 } } set_variable = { NRR_reg_3_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_3_you < 1 } } set_variable = { NRR_reg_3_you = 1 } }
+		add_to_variable = { NRR_reg_4_dem = t_dem }
+		add_to_variable = { NRR_reg_4_soc = t_soc }
+		add_to_variable = { NRR_reg_4_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_4_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_4_dem < 2 } } set_variable = { NRR_reg_4_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_4_soc < 2 } } set_variable = { NRR_reg_4_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_4_peo < 2 } } set_variable = { NRR_reg_4_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_4_you < 1 } } set_variable = { NRR_reg_4_you = 1 } }
+		add_to_variable = { NRR_reg_5_dem = t_dem }
+		add_to_variable = { NRR_reg_5_soc = t_soc }
+		add_to_variable = { NRR_reg_5_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_5_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_5_dem < 2 } } set_variable = { NRR_reg_5_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_5_soc < 2 } } set_variable = { NRR_reg_5_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_5_peo < 2 } } set_variable = { NRR_reg_5_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_5_you < 1 } } set_variable = { NRR_reg_5_you = 1 } }
+		add_to_variable = { NRR_reg_6_dem = t_dem }
+		add_to_variable = { NRR_reg_6_soc = t_soc }
+		add_to_variable = { NRR_reg_6_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_6_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_6_dem < 2 } } set_variable = { NRR_reg_6_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_6_soc < 2 } } set_variable = { NRR_reg_6_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_6_peo < 2 } } set_variable = { NRR_reg_6_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_6_you < 1 } } set_variable = { NRR_reg_6_you = 1 } }
+		add_to_variable = { NRR_reg_7_dem = t_dem }
+		add_to_variable = { NRR_reg_7_soc = t_soc }
+		add_to_variable = { NRR_reg_7_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_7_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_7_dem < 2 } } set_variable = { NRR_reg_7_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_7_soc < 2 } } set_variable = { NRR_reg_7_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_7_peo < 2 } } set_variable = { NRR_reg_7_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_7_you < 1 } } set_variable = { NRR_reg_7_you = 1 } }
+		add_to_variable = { NRR_reg_8_dem = t_dem }
+		add_to_variable = { NRR_reg_8_soc = t_soc }
+		add_to_variable = { NRR_reg_8_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_8_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_8_dem < 2 } } set_variable = { NRR_reg_8_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_8_soc < 2 } } set_variable = { NRR_reg_8_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_8_peo < 2 } } set_variable = { NRR_reg_8_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_8_you < 1 } } set_variable = { NRR_reg_8_you = 1 } }
+		add_to_variable = { NRR_reg_9_dem = t_dem }
+		add_to_variable = { NRR_reg_9_soc = t_soc }
+		add_to_variable = { NRR_reg_9_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_9_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_9_dem < 2 } } set_variable = { NRR_reg_9_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_9_soc < 2 } } set_variable = { NRR_reg_9_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_9_peo < 2 } } set_variable = { NRR_reg_9_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_9_you < 1 } } set_variable = { NRR_reg_9_you = 1 } }
+		add_to_variable = { NRR_reg_10_dem = t_dem }
+		add_to_variable = { NRR_reg_10_soc = t_soc }
+		add_to_variable = { NRR_reg_10_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_10_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_10_dem < 2 } } set_variable = { NRR_reg_10_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_10_soc < 2 } } set_variable = { NRR_reg_10_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_10_peo < 2 } } set_variable = { NRR_reg_10_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_10_you < 1 } } set_variable = { NRR_reg_10_you = 1 } }
+		add_to_variable = { NRR_reg_11_dem = t_dem }
+		add_to_variable = { NRR_reg_11_soc = t_soc }
+		add_to_variable = { NRR_reg_11_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_11_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_11_dem < 2 } } set_variable = { NRR_reg_11_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_11_soc < 2 } } set_variable = { NRR_reg_11_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_11_peo < 2 } } set_variable = { NRR_reg_11_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_11_you < 1 } } set_variable = { NRR_reg_11_you = 1 } }
+		add_to_variable = { NRR_reg_12_dem = t_dem }
+		add_to_variable = { NRR_reg_12_soc = t_soc }
+		add_to_variable = { NRR_reg_12_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_12_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_12_dem < 2 } } set_variable = { NRR_reg_12_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_12_soc < 2 } } set_variable = { NRR_reg_12_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_12_peo < 2 } } set_variable = { NRR_reg_12_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_12_you < 1 } } set_variable = { NRR_reg_12_you = 1 } }
+		add_to_variable = { NRR_reg_13_dem = t_dem }
+		add_to_variable = { NRR_reg_13_soc = t_soc }
+		add_to_variable = { NRR_reg_13_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_13_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_13_dem < 2 } } set_variable = { NRR_reg_13_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_13_soc < 2 } } set_variable = { NRR_reg_13_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_13_peo < 2 } } set_variable = { NRR_reg_13_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_13_you < 1 } } set_variable = { NRR_reg_13_you = 1 } }
+		add_to_variable = { NRR_reg_14_dem = t_dem }
+		add_to_variable = { NRR_reg_14_soc = t_soc }
+		add_to_variable = { NRR_reg_14_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_14_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_14_dem < 2 } } set_variable = { NRR_reg_14_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_14_soc < 2 } } set_variable = { NRR_reg_14_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_14_peo < 2 } } set_variable = { NRR_reg_14_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_14_you < 1 } } set_variable = { NRR_reg_14_you = 1 } }
+		add_to_variable = { NRR_reg_15_dem = t_dem }
+		add_to_variable = { NRR_reg_15_soc = t_soc }
+		add_to_variable = { NRR_reg_15_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_15_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_15_dem < 2 } } set_variable = { NRR_reg_15_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_15_soc < 2 } } set_variable = { NRR_reg_15_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_15_peo < 2 } } set_variable = { NRR_reg_15_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_15_you < 1 } } set_variable = { NRR_reg_15_you = 1 } }
+		add_to_variable = { NRR_reg_16_dem = t_dem }
+		add_to_variable = { NRR_reg_16_soc = t_soc }
+		add_to_variable = { NRR_reg_16_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_16_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_16_dem < 2 } } set_variable = { NRR_reg_16_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_16_soc < 2 } } set_variable = { NRR_reg_16_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_16_peo < 2 } } set_variable = { NRR_reg_16_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_16_you < 1 } } set_variable = { NRR_reg_16_you = 1 } }
+		add_to_variable = { NRR_reg_17_dem = t_dem }
+		add_to_variable = { NRR_reg_17_soc = t_soc }
+		add_to_variable = { NRR_reg_17_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_17_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_17_dem < 2 } } set_variable = { NRR_reg_17_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_17_soc < 2 } } set_variable = { NRR_reg_17_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_17_peo < 2 } } set_variable = { NRR_reg_17_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_17_you < 1 } } set_variable = { NRR_reg_17_you = 1 } }
+		add_to_variable = { NRR_reg_18_dem = t_dem }
+		add_to_variable = { NRR_reg_18_soc = t_soc }
+		add_to_variable = { NRR_reg_18_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_18_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_18_dem < 2 } } set_variable = { NRR_reg_18_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_18_soc < 2 } } set_variable = { NRR_reg_18_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_18_peo < 2 } } set_variable = { NRR_reg_18_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_18_you < 1 } } set_variable = { NRR_reg_18_you = 1 } }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+NRR_shift_reg_agri = {
+	hidden_effect = {
+		NRR_init_constituencies_if_needed = yes
+		add_to_variable = { NRR_reg_6_dem = t_dem }
+		add_to_variable = { NRR_reg_6_soc = t_soc }
+		add_to_variable = { NRR_reg_6_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_6_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_6_dem < 2 } } set_variable = { NRR_reg_6_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_6_soc < 2 } } set_variable = { NRR_reg_6_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_6_peo < 2 } } set_variable = { NRR_reg_6_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_6_you < 1 } } set_variable = { NRR_reg_6_you = 1 } }
+		add_to_variable = { NRR_reg_9_dem = t_dem }
+		add_to_variable = { NRR_reg_9_soc = t_soc }
+		add_to_variable = { NRR_reg_9_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_9_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_9_dem < 2 } } set_variable = { NRR_reg_9_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_9_soc < 2 } } set_variable = { NRR_reg_9_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_9_peo < 2 } } set_variable = { NRR_reg_9_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_9_you < 1 } } set_variable = { NRR_reg_9_you = 1 } }
+		add_to_variable = { NRR_reg_10_dem = t_dem }
+		add_to_variable = { NRR_reg_10_soc = t_soc }
+		add_to_variable = { NRR_reg_10_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_10_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_10_dem < 2 } } set_variable = { NRR_reg_10_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_10_soc < 2 } } set_variable = { NRR_reg_10_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_10_peo < 2 } } set_variable = { NRR_reg_10_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_10_you < 1 } } set_variable = { NRR_reg_10_you = 1 } }
+		add_to_variable = { NRR_reg_11_dem = t_dem }
+		add_to_variable = { NRR_reg_11_soc = t_soc }
+		add_to_variable = { NRR_reg_11_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_11_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_11_dem < 2 } } set_variable = { NRR_reg_11_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_11_soc < 2 } } set_variable = { NRR_reg_11_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_11_peo < 2 } } set_variable = { NRR_reg_11_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_11_you < 1 } } set_variable = { NRR_reg_11_you = 1 } }
+		add_to_variable = { NRR_reg_13_dem = t_dem }
+		add_to_variable = { NRR_reg_13_soc = t_soc }
+		add_to_variable = { NRR_reg_13_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_13_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_13_dem < 2 } } set_variable = { NRR_reg_13_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_13_soc < 2 } } set_variable = { NRR_reg_13_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_13_peo < 2 } } set_variable = { NRR_reg_13_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_13_you < 1 } } set_variable = { NRR_reg_13_you = 1 } }
+		add_to_variable = { NRR_reg_15_dem = t_dem }
+		add_to_variable = { NRR_reg_15_soc = t_soc }
+		add_to_variable = { NRR_reg_15_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_15_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_15_dem < 2 } } set_variable = { NRR_reg_15_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_15_soc < 2 } } set_variable = { NRR_reg_15_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_15_peo < 2 } } set_variable = { NRR_reg_15_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_15_you < 1 } } set_variable = { NRR_reg_15_you = 1 } }
+		add_to_variable = { NRR_reg_16_dem = t_dem }
+		add_to_variable = { NRR_reg_16_soc = t_soc }
+		add_to_variable = { NRR_reg_16_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_16_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_16_dem < 2 } } set_variable = { NRR_reg_16_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_16_soc < 2 } } set_variable = { NRR_reg_16_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_16_peo < 2 } } set_variable = { NRR_reg_16_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_16_you < 1 } } set_variable = { NRR_reg_16_you = 1 } }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+NRR_shift_reg_comm = {
+	hidden_effect = {
+		NRR_init_constituencies_if_needed = yes
+		add_to_variable = { NRR_reg_1_dem = t_dem }
+		add_to_variable = { NRR_reg_1_soc = t_soc }
+		add_to_variable = { NRR_reg_1_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_1_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_1_dem < 2 } } set_variable = { NRR_reg_1_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_1_soc < 2 } } set_variable = { NRR_reg_1_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_1_peo < 2 } } set_variable = { NRR_reg_1_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_1_you < 1 } } set_variable = { NRR_reg_1_you = 1 } }
+		add_to_variable = { NRR_reg_5_dem = t_dem }
+		add_to_variable = { NRR_reg_5_soc = t_soc }
+		add_to_variable = { NRR_reg_5_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_5_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_5_dem < 2 } } set_variable = { NRR_reg_5_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_5_soc < 2 } } set_variable = { NRR_reg_5_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_5_peo < 2 } } set_variable = { NRR_reg_5_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_5_you < 1 } } set_variable = { NRR_reg_5_you = 1 } }
+		add_to_variable = { NRR_reg_8_dem = t_dem }
+		add_to_variable = { NRR_reg_8_soc = t_soc }
+		add_to_variable = { NRR_reg_8_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_8_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_8_dem < 2 } } set_variable = { NRR_reg_8_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_8_soc < 2 } } set_variable = { NRR_reg_8_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_8_peo < 2 } } set_variable = { NRR_reg_8_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_8_you < 1 } } set_variable = { NRR_reg_8_you = 1 } }
+		add_to_variable = { NRR_reg_11_dem = t_dem }
+		add_to_variable = { NRR_reg_11_soc = t_soc }
+		add_to_variable = { NRR_reg_11_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_11_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_11_dem < 2 } } set_variable = { NRR_reg_11_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_11_soc < 2 } } set_variable = { NRR_reg_11_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_11_peo < 2 } } set_variable = { NRR_reg_11_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_11_you < 1 } } set_variable = { NRR_reg_11_you = 1 } }
+		add_to_variable = { NRR_reg_14_dem = t_dem }
+		add_to_variable = { NRR_reg_14_soc = t_soc }
+		add_to_variable = { NRR_reg_14_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_14_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_14_dem < 2 } } set_variable = { NRR_reg_14_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_14_soc < 2 } } set_variable = { NRR_reg_14_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_14_peo < 2 } } set_variable = { NRR_reg_14_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_14_you < 1 } } set_variable = { NRR_reg_14_you = 1 } }
+		add_to_variable = { NRR_reg_17_dem = t_dem }
+		add_to_variable = { NRR_reg_17_soc = t_soc }
+		add_to_variable = { NRR_reg_17_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_17_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_17_dem < 2 } } set_variable = { NRR_reg_17_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_17_soc < 2 } } set_variable = { NRR_reg_17_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_17_peo < 2 } } set_variable = { NRR_reg_17_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_17_you < 1 } } set_variable = { NRR_reg_17_you = 1 } }
+		add_to_variable = { NRR_reg_18_dem = t_dem }
+		add_to_variable = { NRR_reg_18_soc = t_soc }
+		add_to_variable = { NRR_reg_18_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_18_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_18_dem < 2 } } set_variable = { NRR_reg_18_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_18_soc < 2 } } set_variable = { NRR_reg_18_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_18_peo < 2 } } set_variable = { NRR_reg_18_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_18_you < 1 } } set_variable = { NRR_reg_18_you = 1 } }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+NRR_shift_reg_cons = {
+	hidden_effect = {
+		NRR_init_constituencies_if_needed = yes
+		add_to_variable = { NRR_reg_2_dem = t_dem }
+		add_to_variable = { NRR_reg_2_soc = t_soc }
+		add_to_variable = { NRR_reg_2_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_2_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_2_dem < 2 } } set_variable = { NRR_reg_2_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_2_soc < 2 } } set_variable = { NRR_reg_2_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_2_peo < 2 } } set_variable = { NRR_reg_2_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_2_you < 1 } } set_variable = { NRR_reg_2_you = 1 } }
+		add_to_variable = { NRR_reg_3_dem = t_dem }
+		add_to_variable = { NRR_reg_3_soc = t_soc }
+		add_to_variable = { NRR_reg_3_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_3_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_3_dem < 2 } } set_variable = { NRR_reg_3_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_3_soc < 2 } } set_variable = { NRR_reg_3_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_3_peo < 2 } } set_variable = { NRR_reg_3_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_3_you < 1 } } set_variable = { NRR_reg_3_you = 1 } }
+		add_to_variable = { NRR_reg_4_dem = t_dem }
+		add_to_variable = { NRR_reg_4_soc = t_soc }
+		add_to_variable = { NRR_reg_4_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_4_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_4_dem < 2 } } set_variable = { NRR_reg_4_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_4_soc < 2 } } set_variable = { NRR_reg_4_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_4_peo < 2 } } set_variable = { NRR_reg_4_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_4_you < 1 } } set_variable = { NRR_reg_4_you = 1 } }
+		add_to_variable = { NRR_reg_6_dem = t_dem }
+		add_to_variable = { NRR_reg_6_soc = t_soc }
+		add_to_variable = { NRR_reg_6_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_6_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_6_dem < 2 } } set_variable = { NRR_reg_6_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_6_soc < 2 } } set_variable = { NRR_reg_6_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_6_peo < 2 } } set_variable = { NRR_reg_6_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_6_you < 1 } } set_variable = { NRR_reg_6_you = 1 } }
+		add_to_variable = { NRR_reg_7_dem = t_dem }
+		add_to_variable = { NRR_reg_7_soc = t_soc }
+		add_to_variable = { NRR_reg_7_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_7_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_7_dem < 2 } } set_variable = { NRR_reg_7_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_7_soc < 2 } } set_variable = { NRR_reg_7_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_7_peo < 2 } } set_variable = { NRR_reg_7_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_7_you < 1 } } set_variable = { NRR_reg_7_you = 1 } }
+		add_to_variable = { NRR_reg_12_dem = t_dem }
+		add_to_variable = { NRR_reg_12_soc = t_soc }
+		add_to_variable = { NRR_reg_12_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_12_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_12_dem < 2 } } set_variable = { NRR_reg_12_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_12_soc < 2 } } set_variable = { NRR_reg_12_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_12_peo < 2 } } set_variable = { NRR_reg_12_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_12_you < 1 } } set_variable = { NRR_reg_12_you = 1 } }
+		add_to_variable = { NRR_reg_16_dem = t_dem }
+		add_to_variable = { NRR_reg_16_soc = t_soc }
+		add_to_variable = { NRR_reg_16_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_16_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_16_dem < 2 } } set_variable = { NRR_reg_16_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_16_soc < 2 } } set_variable = { NRR_reg_16_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_16_peo < 2 } } set_variable = { NRR_reg_16_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_16_you < 1 } } set_variable = { NRR_reg_16_you = 1 } }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+NRR_shift_reg_heart = {
+	hidden_effect = {
+		NRR_init_constituencies_if_needed = yes
+		add_to_variable = { NRR_reg_1_dem = t_dem }
+		add_to_variable = { NRR_reg_1_soc = t_soc }
+		add_to_variable = { NRR_reg_1_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_1_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_1_dem < 2 } } set_variable = { NRR_reg_1_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_1_soc < 2 } } set_variable = { NRR_reg_1_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_1_peo < 2 } } set_variable = { NRR_reg_1_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_1_you < 1 } } set_variable = { NRR_reg_1_you = 1 } }
+		add_to_variable = { NRR_reg_9_dem = t_dem }
+		add_to_variable = { NRR_reg_9_soc = t_soc }
+		add_to_variable = { NRR_reg_9_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_9_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_9_dem < 2 } } set_variable = { NRR_reg_9_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_9_soc < 2 } } set_variable = { NRR_reg_9_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_9_peo < 2 } } set_variable = { NRR_reg_9_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_9_you < 1 } } set_variable = { NRR_reg_9_you = 1 } }
+		add_to_variable = { NRR_reg_13_dem = t_dem }
+		add_to_variable = { NRR_reg_13_soc = t_soc }
+		add_to_variable = { NRR_reg_13_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_13_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_13_dem < 2 } } set_variable = { NRR_reg_13_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_13_soc < 2 } } set_variable = { NRR_reg_13_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_13_peo < 2 } } set_variable = { NRR_reg_13_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_13_you < 1 } } set_variable = { NRR_reg_13_you = 1 } }
+		add_to_variable = { NRR_reg_14_dem = t_dem }
+		add_to_variable = { NRR_reg_14_soc = t_soc }
+		add_to_variable = { NRR_reg_14_peo = t_peo }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split } add_to_variable = { NRR_reg_14_you = t_you } }
+		if = { limit = { check_variable = { NRR_reg_14_dem < 2 } } set_variable = { NRR_reg_14_dem = 2 } }
+		if = { limit = { check_variable = { NRR_reg_14_soc < 2 } } set_variable = { NRR_reg_14_soc = 2 } }
+		if = { limit = { check_variable = { NRR_reg_14_peo < 2 } } set_variable = { NRR_reg_14_peo = 2 } }
+		if = { limit = { has_country_flag = NRR_lubbock_party_split check_variable = { NRR_reg_14_you < 1 } } set_variable = { NRR_reg_14_you = 1 } }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+# ========================================================
+#  【拉伯克线「党内纷争」与自立门户动态分流接口】
+#  - NRR_lubbock_influence（0 ~ 100）：拉伯克在民共党内的威望与影响力
+#  - 线性映射分裂占比：0 -> 40.0% | 50 -> 57.5% | 85 -> 69.8% | 100 -> 75.0%
+#  - NRR_lubbock_split_preview_pct：实时预计分流百分比（可直接放进决议组文本展示！）
+# ========================================================
+NRR_recalc_lubbock_split_preview = {
+	clamp_variable = { var = NRR_lubbock_influence min = 0 max = 100 }
+	set_variable = { NRR_lubbock_split_preview_pct = NRR_lubbock_influence }
+	multiply_variable = { NRR_lubbock_split_preview_pct = 0.35 }
+	add_to_variable = { NRR_lubbock_split_preview_pct = 40 }
+	set_variable = { NRR_lubbock_split_share = NRR_lubbock_split_preview_pct }
+	divide_variable = { NRR_lubbock_split_share = 100 }
+}
+
+# 开启「党内纷争」决议组时调用：从 0 威望（基础 40%）起步
+NRR_init_lubbock_influence = {
+	set_variable = { NRR_lubbock_influence = 0 }
+	NRR_recalc_lubbock_split_preview = yes
+}
+
+# 在「党内纷争」决议/事件中增减拉伯克党内威望：
+# 用法：set_temp_variable = { t_inf = 10 } NRR_add_lubbock_influence = yes
+NRR_add_lubbock_influence = {
+	if = {
+		limit = { NOT = { has_variable = NRR_lubbock_influence } }
+		set_variable = { NRR_lubbock_influence = 0 }
+	}
+	add_to_variable = { NRR_lubbock_influence = t_inf }
+	NRR_recalc_lubbock_split_preview = yes
+}
+
+# 触发拉伯克自立门户：按当前 NRR_lubbock_influence 动态拆分 18 大选区民意与议席预估
+NRR_trigger_lubbock_party_split = {
+	if = {
+		limit = { NOT = { has_country_flag = NRR_lubbock_party_split } }
+		NRR_init_constituencies_if_needed = yes
+		# 若未走「党内纷争」直接触发（如测试），默认给中等威望 50（约 57.5% 分流）
+		if = {
+			limit = { NOT = { has_variable = NRR_lubbock_influence } }
+			set_variable = { NRR_lubbock_influence = 50 }
+		}
+		NRR_recalc_lubbock_split_preview = yes
+		set_country_flag = NRR_lubbock_party_split
+		# 预计算议会席位分流数（供未来拉伯克蓝线接入四党议会圆点时直接读取）
+		set_variable = { NRR_lubbock_split_house_seats = NRR_seats_dem }
+		multiply_variable = { NRR_lubbock_split_house_seats = NRR_lubbock_split_share }
+		round_variable = NRR_lubbock_split_house_seats
+		set_variable = { NRR_lubbock_split_senate_seats = NRR_sen_seats_dem }
+		multiply_variable = { NRR_lubbock_split_senate_seats = NRR_lubbock_split_share }
+		round_variable = NRR_lubbock_split_senate_seats
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.05 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_1_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_1_you = t_split }
+		subtract_from_variable = { NRR_reg_1_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.05 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_2_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_2_you = t_split }
+		subtract_from_variable = { NRR_reg_2_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.08 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_3_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_3_you = t_split }
+		subtract_from_variable = { NRR_reg_3_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.06 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_4_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_4_you = t_split }
+		subtract_from_variable = { NRR_reg_4_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.02 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_5_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_5_you = t_split }
+		subtract_from_variable = { NRR_reg_5_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.02 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_6_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_6_you = t_split }
+		subtract_from_variable = { NRR_reg_6_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.08 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_7_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_7_you = t_split }
+		subtract_from_variable = { NRR_reg_7_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.04 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_8_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_8_you = t_split }
+		subtract_from_variable = { NRR_reg_8_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_9_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_9_you = t_split }
+		subtract_from_variable = { NRR_reg_9_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.02 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_10_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_10_you = t_split }
+		subtract_from_variable = { NRR_reg_10_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.06 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_11_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_11_you = t_split }
+		subtract_from_variable = { NRR_reg_11_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.01 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_12_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_12_you = t_split }
+		subtract_from_variable = { NRR_reg_12_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.02 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_13_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_13_you = t_split }
+		subtract_from_variable = { NRR_reg_13_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.08 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_14_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_14_you = t_split }
+		subtract_from_variable = { NRR_reg_14_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.02 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_15_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_15_you = t_split }
+		subtract_from_variable = { NRR_reg_15_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = -0.03 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_16_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_16_you = t_split }
+		subtract_from_variable = { NRR_reg_16_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.05 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_17_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_17_you = t_split }
+		subtract_from_variable = { NRR_reg_17_dem = t_split }
+		set_temp_variable = { t_ratio = NRR_lubbock_split_share }
+		add_to_temp_variable = { t_ratio = +0.04 }
+		clamp_temp_variable = { var = t_ratio min = 0.25 max = 0.85 }
+		set_temp_variable = { t_split = NRR_reg_18_dem }
+		multiply_temp_variable = { t_split = t_ratio }
+		set_variable = { NRR_reg_18_you = t_split }
+		subtract_from_variable = { NRR_reg_18_dem = t_split }
+		NRR_refresh_constituencies = yes
+	}
+}
+
+
+# 未来蓝线/换届大选预留钩子：开启与结束选区界面右下角的「选举期倒计时」
+# 用法：set_temp_variable = { t_days = 180 } NRR_start_election_countdown = yes
+NRR_start_election_countdown = {
+	set_country_flag = NRR_election_active
+	if = {
+		limit = { check_variable = { t_days > 0 } }
+		set_variable = { NRR_election_days_left = t_days }
+	}
+	else = {
+		set_variable = { NRR_election_days_left = 180 }
+	}
+}
+
+NRR_end_election_countdown = {
+	clr_country_flag = NRR_election_active
+	set_variable = { NRR_election_days_left = 0 }
 }

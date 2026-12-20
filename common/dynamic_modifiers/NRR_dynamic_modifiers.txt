@@ -71,7 +71,6 @@ NRR_ganges_revolutionary_army_spirit = {
 	naval_strike_targetting_factor = NRR_gras_naval_strike_tgt
 	navy_intel_factor = NRR_gras_navy_intel
 	convoy_raiding_efficiency_factor = NRR_gras_convoy_raid
-	sub_visibility = NRR_gras_sub_vis
 	amphibious_invasion = NRR_gras_amphibious
 	invasion_preparation = NRR_gras_invasion_prep
 	experience_gain_navy_factor = NRR_gras_exp_navy

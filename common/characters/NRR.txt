@@ -208,7 +208,7 @@ characters = {
 		}
 		country_leader = {
 			desc = NRR_TZM_desc_leader
-			ideology = Radical_socialism
+			ideology = Revolutionary_reconstruction
 			traits = {
 				NRR_Chairman_of_the_Committee
 			}
@@ -251,7 +251,7 @@ characters = {
 		}
 		country_leader = {
 			desc = NRR_TZM_2_desc_leader
-			ideology = warm_syndicalism_group
+			ideology = popular_front_subtype
 			traits = {
 				NRR_calm_person
 			}

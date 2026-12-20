@@ -705,6 +705,47 @@ NRR_reunite_and_librate_world_category = {
 		}
 	}
 
+	# 由国策“先礼后兵”解锁：战时可随时主动发动，向所有当前交战敌国施加 180 天「民族意识觉醒」内部瓦解减益
+	NRR_launch_courtesy_before_force = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = NRR
+		}
+		visible = {
+			tag = NRR
+			has_country_flag = NRR_courtesy_before_force_unlocked
+		}
+		available = {
+			tag = NRR
+			has_war = yes
+		}
+
+		complete_effect = {
+			every_enemy_country = {
+				add_timed_idea = {
+					idea = NRR_enlight_the_people
+					days = 180
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 2
+				OR = {
+					has_war_with = RAJ
+					has_war_with = ENG
+					has_war_with = DVL
+					has_war_with = JAP
+				}
+			}
+		}
+	}
+
 	# 由国策“先发制人”解锁：战时可随时主动激活 180 天猛攻 Buff，避免和平期白白过期
 	NRR_launch_preemptive_strike = {
 		icon = GFX_decision_generic_operation
@@ -1420,10 +1461,7 @@ NRR_reunite_and_librate_world_category = {
 			MFD = {
 				every_character = {
 					limit = {
-						OR = {
-							is_unit_leader = yes
-							is_advisor = yes
-						}
+						is_unit_leader = yes
 					}
 					set_nationality = NRR
 				}

@@ -3061,6 +3061,155 @@ spriteTypes = {
 		texturefile = "gfx/interface/gui/NRR/parliament/NRR_parliament_info_icon.dds"
 	}
 
+	# --- NRR Parliament Party Mini-Icons (24x24 inline £NRR_*_icon) ---
+	spriteType = {
+		name = "GFX_NRR_dem_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_dem_icon.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_soc_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_soc_icon.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_peo_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_peo_icon.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_you_icon"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_you_icon.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+
+	# --- NRR Parliament Tab Switcher & 18-Constituency Map ---
+	spriteType = {
+		name = "GFX_NRR_parliament_tab_btn"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_parliament_tab_btn.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_NRR_constituency_map_bg"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_constituency_map_bg.png"
+	}
+	spriteType = {
+		name = "GFX_NRR_constituency_info_bg"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_constituency_info_bg.png"
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_1"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_1.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_2"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_2.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_3"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_3.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_4"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_4.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_5"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_5.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_6"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_6.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_7"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_7.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_8"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_8.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_9"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_9.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_10"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_10.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_11"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_11.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_12"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_12.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_13"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_13.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_14"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_14.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_15"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_15.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_16"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_16.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_17"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_17.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_NRR_reg_18"
+		texturefile = "gfx/interface/gui/NRR/parliament/NRR_reg_18.png"
+		noOfFrames = 9
+		transparencecheck = yes
+	}
+
 	# NRR Country Leader Portraits
 	spriteType = {
 		name = "GFX_NRR_parl_leader_xitan"
@@ -7174,5 +7323,18 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_NRR_event089"
 		texturefile = "gfx/event_pictures/NRR/NRR_event089.dds"
+	}
+
+	# 子意识形态：革命重建主义（专属图标与悬停横幅）
+	spriteType = {
+		name = "GFX_ideology_Revolutionary_reconstruction"
+		texturefile = "gfx/interface/ideologies/subideologies/Revolutionary_reconstruction.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_Revolutionary_reconstruction_bg"
+		texturefile = "gfx/interface/ideologies/subideologies_bg/Revolutionary_reconstruction_bg.dds"
+		legacy_lazy_load = no
+		transparencecheck = yes
 	}
 }

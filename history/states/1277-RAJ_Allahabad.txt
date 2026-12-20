@@ -7,6 +7,7 @@ state={
 		steel = 6
 	}
 	history = {
+		set_state_flag = is_RAJ_state_area
 		owner = RAJ
 		add_core_of = MOE
 		add_core_of = NRR

@@ -4,6 +4,9 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			NRR = {
+				NRR_init_constituencies_if_needed = yes
+			}
 			every_country = {
 				limit = {
 					OR = {
@@ -84,6 +87,15 @@ on_actions = {
 					NOT = { has_country_flag = Adorable_heart_opinion_button_visible }
 				}
 				set_country_flag = Adorable_heart_opinion_button_visible
+			}
+			# 注：十八大选区地图采用纯按需刷新（仅在打开议会/切换选区页/事件变动支持率时执行），每日开销为 0
+			# 预留大选期倒计时（仅当未来开启 NRR_election_active 旗标时才递减，平时零开销）
+			if = {
+				limit = {
+					has_country_flag = NRR_election_active
+					check_variable = { NRR_election_days_left > 0 }
+				}
+				subtract_from_variable = { NRR_election_days_left = 1 }
 			}
 			# 核心圈成员加成自检同步（兼容已有存档）
 			if = {

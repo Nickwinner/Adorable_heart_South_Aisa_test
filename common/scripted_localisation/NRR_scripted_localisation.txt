@@ -495,6 +495,92 @@ defined_text = {
 }
 
 defined_text = {
+	name = GetNRRActiveBillHint
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id > 0 } }
+		localization_key = NRR_BILL_EFFECT_HINT_SUFFIX
+	}
+	text = {
+		localization_key = NRR_EMPTY_STR
+	}
+}
+
+defined_text = {
+	name = GetNRRActiveBillEffectTT
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 1 } }
+		localization_key = NRR_BILL_1_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 2 } }
+		localization_key = NRR_BILL_2_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 3 } }
+		localization_key = NRR_BILL_3_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 4 } }
+		localization_key = NRR_BILL_4_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 5 } }
+		localization_key = NRR_BILL_5_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 6 } }
+		localization_key = NRR_BILL_6_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 7 } }
+		localization_key = NRR_BILL_7_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 8 } }
+		localization_key = NRR_BILL_8_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 9 } }
+		localization_key = NRR_BILL_9_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 10 } }
+		localization_key = NRR_BILL_10_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 11 } }
+		localization_key = NRR_BILL_11_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 12 } }
+		localization_key = NRR_BILL_12_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 13 } }
+		localization_key = NRR_BILL_13_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 14 } }
+		localization_key = NRR_BILL_14_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 15 } }
+		localization_key = NRR_BILL_15_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 16 } }
+		localization_key = NRR_BILL_16_EFFECT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_active_bill_id = 17 } }
+		localization_key = NRR_BILL_17_EFFECT_TT
+	}
+	text = {
+		localization_key = NRR_BILL_NONE_EFFECT_TT
+	}
+}
+
+defined_text = {
 	name = GetNRRActiveBillIcon
 	# ========================================================
 	#  【法案专属图标绑定教程（第 2 步 / 最后一步）】
@@ -714,5 +800,294 @@ defined_text = {
 	}
 	text = {
 		localization_key = NRR_EMPTY_STR
+	}
+}
+
+# ========================================================
+#  【南亚十八大选区地图 & 拉伯克派系名称动态本地化】
+# ========================================================
+defined_text = {
+	name = GetNRRDemPartyName
+	text = {
+		trigger = { has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_PARTY_DEM_FOUNDERS_NAME
+	}
+	text = {
+		localization_key = NRR_PARTY_DEM_DEFAULT_NAME
+	}
+}
+
+defined_text = {
+	name = GetNRRConstituencyYouLegend
+	text = {
+		trigger = { has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_CONSTITUENCY_YOU_LEGEND_SHOW
+	}
+	text = {
+		localization_key = NRR_EMPTY_STR
+	}
+}
+
+defined_text = {
+	name = GetNRRElectionCountdownText
+	text = {
+		trigger = { has_country_flag = NRR_election_active }
+		localization_key = NRR_ELECTION_COUNTDOWN_ACTIVE
+	}
+	text = {
+		localization_key = NRR_ELECTION_COUNTDOWN_IDLE
+	}
+}
+
+defined_text = {
+	name = GetNRRReg1TT
+	text = {
+		trigger = { check_variable = { NRR_reg_1_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_1_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_1_ctrl = 1 } }
+		localization_key = NRR_REG_1_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_1_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg2TT
+	text = {
+		trigger = { check_variable = { NRR_reg_2_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_2_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_2_ctrl = 1 } }
+		localization_key = NRR_REG_2_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_2_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg3TT
+	text = {
+		trigger = { check_variable = { NRR_reg_3_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_3_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_3_ctrl = 1 } }
+		localization_key = NRR_REG_3_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_3_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg4TT
+	text = {
+		trigger = { check_variable = { NRR_reg_4_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_4_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_4_ctrl = 1 } }
+		localization_key = NRR_REG_4_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_4_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg5TT
+	text = {
+		trigger = { check_variable = { NRR_reg_5_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_5_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_5_ctrl = 1 } }
+		localization_key = NRR_REG_5_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_5_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg6TT
+	text = {
+		trigger = { check_variable = { NRR_reg_6_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_6_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_6_ctrl = 1 } }
+		localization_key = NRR_REG_6_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_6_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg7TT
+	text = {
+		trigger = { check_variable = { NRR_reg_7_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_7_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_7_ctrl = 1 } }
+		localization_key = NRR_REG_7_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_7_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg8TT
+	text = {
+		trigger = { check_variable = { NRR_reg_8_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_8_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_8_ctrl = 1 } }
+		localization_key = NRR_REG_8_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_8_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg9TT
+	text = {
+		trigger = { check_variable = { NRR_reg_9_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_9_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_9_ctrl = 1 } }
+		localization_key = NRR_REG_9_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_9_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg10TT
+	text = {
+		trigger = { check_variable = { NRR_reg_10_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_10_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_10_ctrl = 1 } }
+		localization_key = NRR_REG_10_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_10_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg11TT
+	text = {
+		trigger = { check_variable = { NRR_reg_11_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_11_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_11_ctrl = 1 } }
+		localization_key = NRR_REG_11_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_11_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg12TT
+	text = {
+		trigger = { check_variable = { NRR_reg_12_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_12_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_12_ctrl = 1 } }
+		localization_key = NRR_REG_12_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_12_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg13TT
+	text = {
+		trigger = { check_variable = { NRR_reg_13_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_13_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_13_ctrl = 1 } }
+		localization_key = NRR_REG_13_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_13_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg14TT
+	text = {
+		trigger = { check_variable = { NRR_reg_14_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_14_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_14_ctrl = 1 } }
+		localization_key = NRR_REG_14_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_14_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg15TT
+	text = {
+		trigger = { check_variable = { NRR_reg_15_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_15_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_15_ctrl = 1 } }
+		localization_key = NRR_REG_15_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_15_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg16TT
+	text = {
+		trigger = { check_variable = { NRR_reg_16_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_16_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_16_ctrl = 1 } }
+		localization_key = NRR_REG_16_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_16_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg17TT
+	text = {
+		trigger = { check_variable = { NRR_reg_17_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_17_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_17_ctrl = 1 } }
+		localization_key = NRR_REG_17_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_17_UNCTRL_TT
+	}
+}
+defined_text = {
+	name = GetNRRReg18TT
+	text = {
+		trigger = { check_variable = { NRR_reg_18_ctrl = 1 } has_country_flag = NRR_lubbock_party_split }
+		localization_key = NRR_REG_18_CTRL_SPLIT_TT
+	}
+	text = {
+		trigger = { check_variable = { NRR_reg_18_ctrl = 1 } }
+		localization_key = NRR_REG_18_CTRL_TT
+	}
+	text = {
+		localization_key = NRR_REG_18_UNCTRL_TT
 	}
 }

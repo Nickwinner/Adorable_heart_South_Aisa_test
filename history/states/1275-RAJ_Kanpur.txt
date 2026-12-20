@@ -8,6 +8,7 @@ state={
 		coal = 4
 	}
 	history = {
+		set_state_flag = is_RAJ_state_area
 		owner = MOE
 		add_core_of = NRR
 		add_core_of = MOE

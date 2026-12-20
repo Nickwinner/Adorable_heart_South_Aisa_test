@@ -8,6 +8,7 @@ state={
 		steel = 6
 	}
 	history = {
+		set_state_flag = is_RAJ_state_area
 		owner = MFD
 		add_core_of = MFD
 		buildings = {

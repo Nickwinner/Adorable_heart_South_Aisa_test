@@ -45,6 +45,13 @@ on_actions = {
 				set_global_flag = LOS_chars_moved_to_PRE
 				LOS = {
 					every_character = {
+						limit = {
+							OR = {
+								is_unit_leader = yes
+								is_character = LOS_QECK
+								is_character = LOS_maizuru
+							}
+						}
 						set_nationality = PRE
 					}
 				}
@@ -63,6 +70,13 @@ on_actions = {
 				set_global_flag = LOS_chars_moved_to_PRE
 				LOS = {
 					every_character = {
+						limit = {
+							OR = {
+								is_unit_leader = yes
+								is_character = LOS_QECK
+								is_character = LOS_maizuru
+							}
+						}
 						set_nationality = PRE
 					}
 				}

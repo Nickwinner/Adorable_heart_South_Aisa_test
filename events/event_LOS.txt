@@ -395,10 +395,7 @@ country_event = {
 		MFD = {
 			every_character = {
 				limit = {
-					OR = {
-						is_unit_leader = yes
-						is_advisor = yes
-					}
+					is_unit_leader = yes
 				}
 				set_nationality = LOS
 			}

@@ -24,6 +24,11 @@ scripted_gui = {
 					set_country_flag = NRR_parliament_window_open
 					NRR_init_parliament_if_needed = yes
 					NRR_calculate_parliament_all = yes
+					NRR_init_constituencies_if_needed = yes
+					NRR_refresh_constituencies = yes
+					set_variable = { NRR_parliament_tab = 0 }
+					set_variable = { NRR_tab_parliament_frame = 2 }
+					set_variable = { NRR_tab_constituency_frame = 1 }
 				}
 			}
 		}
@@ -42,6 +47,45 @@ scripted_gui = {
 			has_country_flag = NRR_parliament_window_open
 		}
 
+		effects = {
+			NRR_parliament_close_btn_click = {
+				clr_country_flag = NRR_parliament_window_open
+			}
+			NRR_tab_parliament_btn_click = {
+				set_variable = { NRR_parliament_tab = 0 }
+				set_variable = { NRR_tab_parliament_frame = 2 }
+				set_variable = { NRR_tab_constituency_frame = 1 }
+				NRR_calculate_parliament_all = yes
+			}
+			NRR_tab_constituency_btn_click = {
+				set_variable = { NRR_parliament_tab = 1 }
+				set_variable = { NRR_tab_parliament_frame = 1 }
+				set_variable = { NRR_tab_constituency_frame = 2 }
+				NRR_refresh_constituencies = yes
+			}
+		}
+
+		properties = {
+			NRR_tab_parliament_btn = { frame = NRR_tab_parliament_frame }
+			NRR_tab_constituency_btn = { frame = NRR_tab_constituency_frame }
+		}
+	}
+
+	# ========================================================
+	#  Parliament Chamber Subwindow GUI (Tab 0: House + Legislation)
+	# ========================================================
+	NRR_parliament_chamber_gui = {
+		context_type = player_context
+		window_name = "NRR_parliament_chamber_window"
+		parent_window_name = "NRR_parliament_main_window"
+
+		visible = {
+			tag = NRR
+			has_country_flag = NRR_national_parliament
+			has_country_flag = NRR_parliament_window_open
+			check_variable = { NRR_parliament_tab = 0 }
+		}
+
 		triggers = {
 			# Hide bill icon when no bill is active (recess); active bills without a custom icon fall back to transparent
 			NRR_active_bill_icon_visible = {
@@ -57,33 +101,34 @@ scripted_gui = {
 			NRR_lobby_rec_btn_visible = {
 				has_country_flag = NRR_senate_is_committee
 			}
-			# Lobby buttons enabled condition
+			# Lobby buttons enabled condition (max 3 clicks per party per bill, +10 votes each)
 			NRR_lobby_dem_btn_click_enabled = {
 				has_country_flag = NRR_has_active_bill
 				has_political_power > 19
+				check_variable = { NRR_lobby_used_dem < 3 }
 				check_variable = { NRR_bill_yes_dem < NRR_seats_dem }
 			}
 			NRR_lobby_soc_btn_click_enabled = {
 				has_country_flag = NRR_has_active_bill
 				has_political_power > 24
+				check_variable = { NRR_lobby_used_soc < 3 }
 				check_variable = { NRR_bill_yes_soc < NRR_seats_soc }
 			}
 			NRR_lobby_peo_btn_click_enabled = {
 				has_country_flag = NRR_has_active_bill
 				has_political_power > 29
+				check_variable = { NRR_lobby_used_peo < 3 }
 				check_variable = { NRR_bill_yes_peo < NRR_seats_peo }
 			}
 			NRR_lobby_rec_btn_click_enabled = {
 				has_country_flag = NRR_has_active_bill
 				has_political_power > 24
+				check_variable = { NRR_lobby_used_rec < 3 }
 				check_variable = { NRR_bill_yes_rec < NRR_seats_rec }
 			}
 		}
 
 		effects = {
-			NRR_parliament_close_btn_click = {
-				clr_country_flag = NRR_parliament_window_open
-			}
 			NRR_lobby_dem_btn_click = {
 				NRR_lobby_dem_effect = yes
 			}
@@ -470,6 +515,7 @@ scripted_gui = {
 			has_country_flag = NRR_national_parliament
 			has_country_flag = NRR_parliament_window_open
 			has_country_flag = NRR_has_senate
+			check_variable = { NRR_parliament_tab = 0 }
 		}
 
 		triggers = {
@@ -530,6 +576,44 @@ scripted_gui = {
 			NRR_senate_dot_48 = { frame = NRR_senate_dots^47 }
 			NRR_senate_dot_49 = { frame = NRR_senate_dots^48 }
 			NRR_senate_dot_50 = { frame = NRR_senate_dots^49 }
+		}
+	}
+
+
+	# ========================================================
+	#  South Asia 18-Constituency Map Subwindow GUI (Tab 1)
+	# ========================================================
+	NRR_parliament_constituency_gui = {
+		context_type = player_context
+		window_name = "NRR_constituency_subwindow"
+		parent_window_name = "NRR_parliament_main_window"
+
+		visible = {
+			tag = NRR
+			has_country_flag = NRR_national_parliament
+			has_country_flag = NRR_parliament_window_open
+			check_variable = { NRR_parliament_tab = 1 }
+		}
+
+		properties = {
+			NRR_reg_1_btn = { frame = NRR_reg_1_frame }
+			NRR_reg_2_btn = { frame = NRR_reg_2_frame }
+			NRR_reg_3_btn = { frame = NRR_reg_3_frame }
+			NRR_reg_4_btn = { frame = NRR_reg_4_frame }
+			NRR_reg_5_btn = { frame = NRR_reg_5_frame }
+			NRR_reg_6_btn = { frame = NRR_reg_6_frame }
+			NRR_reg_7_btn = { frame = NRR_reg_7_frame }
+			NRR_reg_8_btn = { frame = NRR_reg_8_frame }
+			NRR_reg_9_btn = { frame = NRR_reg_9_frame }
+			NRR_reg_10_btn = { frame = NRR_reg_10_frame }
+			NRR_reg_11_btn = { frame = NRR_reg_11_frame }
+			NRR_reg_12_btn = { frame = NRR_reg_12_frame }
+			NRR_reg_13_btn = { frame = NRR_reg_13_frame }
+			NRR_reg_14_btn = { frame = NRR_reg_14_frame }
+			NRR_reg_15_btn = { frame = NRR_reg_15_frame }
+			NRR_reg_16_btn = { frame = NRR_reg_16_frame }
+			NRR_reg_17_btn = { frame = NRR_reg_17_frame }
+			NRR_reg_18_btn = { frame = NRR_reg_18_frame }
 		}
 	}
 

@@ -819,6 +819,18 @@ country_event = {
 		}
 
 		add_ideas = NRR_Mr_clean_Act
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_DN_MD
+		set_temp_variable = { t_dem = 3.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = -3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 country_event = {
@@ -835,6 +847,18 @@ country_event = {
 			id = NRR_crossroad_balance
 			value = -0.25
 		}
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_LG
+		custom_effect_tooltip = NRR_SHIFT_DEM_HEART_DN_MD
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 4.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = -3.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_heart = yes
 	}
 }
 country_event = { #除鼠计划
@@ -891,6 +915,18 @@ country_event = {
 
 		add_ideas = NRR_Deratization_action
 		
+		custom_effect_tooltip = NRR_SHIFT_SOC_ALL_UP_LG
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_DN_MD
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 4.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = -3.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 country_event = {
@@ -911,6 +947,18 @@ country_event = {
 			id = NRR_crossroad_balance
 			value = -0.25
 		}
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_LG
+		custom_effect_tooltip = NRR_SHIFT_SOC_ALL_DN_MD
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 4.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = -3.0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 	
 }
@@ -1420,10 +1468,10 @@ country_event = { #重建宣言3
 			set_country_flag = NRR_senate_is_committee
 			remove_ideas = NRR_mhsddgmjgc 
 			NRR_init_parliament_if_needed = yes
-			set_variable = { NRR_seats_dem = 153 }
+			set_variable = { NRR_seats_dem = 161 }
 			set_variable = { NRR_seats_soc = 95 }
 			set_variable = { NRR_seats_peo = 34 }
-			set_variable = { NRR_seats_rec = 68 }
+			set_variable = { NRR_seats_rec = 60 }
 
 			set_variable = { NRR_sen_seats_dem = 17 }
 			set_variable = { NRR_sen_seats_soc = 11 }
@@ -1659,73 +1707,6 @@ country_event = {
 
 	option = {
 	    name = NRR.event.60.a
-
-		MFD = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		PAW = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		ROV = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		MAL = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		AFG = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		PER = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		TAM = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		LAN = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		YEM = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		ZIM = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
-		AFA = {
-			add_popularity = { 
-					ideology = communism 
-					popularity = 0.1
-				}
-		}
 
 		create_faction_from_template = faction_template_league_of_the_just
 		add_faction_initiative = 1
@@ -2073,6 +2054,19 @@ country_event = {
 	option = {
 	    name = NRR.event.76.a
 		add_ideas = NRR_Famine_Relief_Act_idea
+		custom_effect_tooltip = NRR_SHIFT_SOC_AGRI_UP_LG
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_UP_SM
+		custom_effect_tooltip = NRR_SHIFT_PEO_AGRI_DN_MD
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 4.5 }
+		set_temp_variable = { t_peo = -3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_agri = yes
+		set_temp_variable = { t_dem = 2.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 country_event = { #嗜血提议
@@ -2568,7 +2562,7 @@ country_event = { #只是平凡的一天 好结局end
 
 		promote_character = {
 			character = NRR_TZM_2
-			ideology = warm_syndicalism_group
+			ideology = popular_front_subtype
 		}
 		country_event={
 			id = NRR.event.116
@@ -3085,6 +3079,18 @@ country_event = {
 			value = 0.1
 		}
 		add_ideas = NRR_education_act
+		custom_effect_tooltip = NRR_SHIFT_SOC_AGRI_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_UP_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 3.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_agri = yes
+		set_temp_variable = { t_dem = 1.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
 	}
 }
 
@@ -3100,6 +3106,18 @@ country_event = {
 			id = NRR_crossroad_balance
 			value = -0.15
 		}
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_SOC_ALL_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = -2.0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3117,6 +3135,18 @@ country_event = {
 			value = 0.05
 		}
 		add_ideas = NRR_education_act
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_ALL_DN_SM
+		set_temp_variable = { t_dem = 3.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = -1.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3132,6 +3162,18 @@ country_event = {
 			id = NRR_crossroad_balance
 			value = -0.25
 		}
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_DN_MD
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 3.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = -2.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3149,6 +3191,13 @@ country_event = {
 			value = 0.1
 		}
 		add_ideas = NRR_investigation_act_amendment
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_SOC_COMM_UP_MD
+		set_temp_variable = { t_dem = 3.5 }
+		set_temp_variable = { t_soc = 2.0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
 	}
 }
 
@@ -3164,6 +3213,18 @@ country_event = {
 			id = NRR_crossroad_balance
 			value = -0.15
 		}
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_SM
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 2.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = -2.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
 	}
 }
 
@@ -3181,6 +3242,18 @@ country_event = {
 			value = -0.1
 		}
 		add_ideas = NRR_investigation_act
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_UP_LG
+		custom_effect_tooltip = NRR_SHIFT_SOC_ALL_DN_SM
+		set_temp_variable = { t_dem = 4.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = -2.0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3196,6 +3269,18 @@ country_event = {
 			id = NRR_crossroad_balance
 			value = -0.15
 		}
+		custom_effect_tooltip = NRR_SHIFT_SOC_ALL_UP_SM
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 2.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
+		set_temp_variable = { t_dem = -2.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
 	}
 }
 
@@ -3213,6 +3298,18 @@ country_event = {
 			value = -0.05
 		}
 		add_ideas = NRR_National_Supervision_Law
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_UP_SM
+		custom_effect_tooltip = NRR_SHIFT_SOC_HEART_UP_MD
+		set_temp_variable = { t_dem = 2.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 2.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_heart = yes
 	}
 }
 
@@ -3229,6 +3326,13 @@ country_event = {
 			value = 0.05
 		}
 		add_ideas = NRR_National_Supervision_Law
+		custom_effect_tooltip = NRR_SHIFT_PEO_ALL_UP_SM
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_DN_SM
+		set_temp_variable = { t_dem = -2.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 2.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3246,6 +3350,18 @@ country_event = {
 			value = 0.05
 		}
 		add_ideas = NRR_Independent_system
+		custom_effect_tooltip = NRR_SHIFT_SOC_HEART_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_ALL_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 3.0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_heart = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = -2.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3262,6 +3378,13 @@ country_event = {
 			value = 0.1
 		}
 		add_ideas = NRR_Independent_system
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_DN_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_ALL_UP_MD
+		set_temp_variable = { t_dem = -2.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3280,6 +3403,18 @@ country_event = {
 		}
 		add_research_slot = 1
 		add_ideas = NRR_Textbook_Management_Law_idea
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_SOC_AGRI_UP_MD
+		set_temp_variable = { t_dem = 2.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 2.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_agri = yes
 	}
 }
 
@@ -3297,6 +3432,12 @@ country_event = {
 		}
 		add_research_slot = 1
 		add_ideas = NRR_Textbook_Management_Law_idea
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 2.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 
@@ -3315,6 +3456,13 @@ country_event = {
 		}
 		add_research_slot = 2
 		add_ideas = NRR_Statutes_of_public_institutions_idea
+		custom_effect_tooltip = NRR_SHIFT_SOC_ALL_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_ALL_DN_MD
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 4.0 }
+		set_temp_variable = { t_peo = -2.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3332,6 +3480,18 @@ country_event = {
 		}
 		add_research_slot = 2
 		add_ideas = NRR_Statutes_of_public_institutions_idea
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 3.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = -2.5 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
 	}
 }
 
@@ -3353,6 +3513,18 @@ country_event = {
 		}
 		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
 		add_ideas = NRR_Political_donation_law_idea
+		custom_effect_tooltip = NRR_SHIFT_DEM_HEART_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_DN_MD
+		set_temp_variable = { t_dem = 3.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_heart = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = -2.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 
@@ -3373,6 +3545,12 @@ country_event = {
 		}
 		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
 		add_ideas = NRR_Political_donation_law_idea
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 2.5 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 
@@ -3394,6 +3572,18 @@ country_event = {
 		}
 		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
 		add_ideas = NRR_Anti_Bribery_Law_idea
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_DN_MD
+		set_temp_variable = { t_dem = 3.0 }
+		set_temp_variable = { t_soc = 2.0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = -3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 
@@ -3414,6 +3604,18 @@ country_event = {
 		}
 		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
 		add_ideas = NRR_Anti_Bribery_Law_idea
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
+		set_temp_variable = { t_dem = -2.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3435,6 +3637,18 @@ country_event = {
 		}
 		add_ideas = NRR_Social_Insurance_Law
 		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
+		custom_effect_tooltip = NRR_SHIFT_SOC_AGRI_UP_LG
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_UP_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 4.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_agri = yes
+		set_temp_variable = { t_dem = 2.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
 	}
 }
 
@@ -3455,6 +3669,18 @@ country_event = {
 		}
 		add_ideas = NRR_Social_Insurance_Law
 		custom_effect_tooltip = NRR_rebuild_unity_point_add_2
+		custom_effect_tooltip = NRR_SHIFT_SOC_AGRI_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 2.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_agri = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 2.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 
@@ -3476,6 +3702,18 @@ country_event = {
 		}
 		add_ideas = NRR_Food_rationing_system
 		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
+		custom_effect_tooltip = NRR_SHIFT_SOC_AGRI_UP_MD
+		custom_effect_tooltip = NRR_SHIFT_DEM_COMM_DN_SM
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 3.5 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_agri = yes
+		set_temp_variable = { t_dem = -2.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_comm = yes
 	}
 }
 
@@ -3496,6 +3734,18 @@ country_event = {
 		}
 		add_ideas = NRR_Food_rationing_system
 		custom_effect_tooltip = NRR_rebuild_arbitrary_point_add_1
+		custom_effect_tooltip = NRR_SHIFT_DEM_ALL_DN_MD
+		custom_effect_tooltip = NRR_SHIFT_PEO_CONS_UP_MD
+		set_temp_variable = { t_dem = -3.0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_all = yes
+		set_temp_variable = { t_dem = 0 }
+		set_temp_variable = { t_soc = 0 }
+		set_temp_variable = { t_peo = 3.0 }
+		set_temp_variable = { t_you = 0 }
+		NRR_shift_reg_cons = yes
 	}
 }
 

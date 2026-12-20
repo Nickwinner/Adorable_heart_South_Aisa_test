@@ -2741,7 +2741,7 @@ focus_tree={
 			NRR_submit_bill_9 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_9_FOCUS_TT
 		}
 	}
 	focus={
@@ -2765,7 +2765,7 @@ focus_tree={
 			NRR_submit_bill_10 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_10_FOCUS_TT
 		}
 	}
 	focus={
@@ -2981,7 +2981,7 @@ focus_tree={
 			NRR_submit_bill_15 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_15_FOCUS_TT
 		}
 	}
 	focus={
@@ -3005,7 +3005,7 @@ focus_tree={
 			NRR_submit_bill_16 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_16_FOCUS_TT
 		}
 	}
 	focus={
@@ -3079,7 +3079,7 @@ focus_tree={
 			NRR_submit_bill_11 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_11_FOCUS_TT
 		}
 	}
 	focus={
@@ -3103,7 +3103,7 @@ focus_tree={
 			NRR_submit_bill_12 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_12_FOCUS_TT
 		}
 	}
 	focus={
@@ -3127,7 +3127,7 @@ focus_tree={
 			NRR_submit_bill_13 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_13_FOCUS_TT
 		}
 	}
 	focus={
@@ -3151,7 +3151,7 @@ focus_tree={
 			NRR_submit_bill_14 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_14_FOCUS_TT
 		}
 	}
 	focus={
@@ -3327,7 +3327,8 @@ focus_tree={
 						limit = {
 							OR = {
 								is_unit_leader = yes
-								is_advisor = yes
+								is_character = LOS_QECK
+								is_character = LOS_maizuru
 							}
 						}
 						set_nationality = NRR
@@ -3689,7 +3690,7 @@ focus_tree={
 			NRR_submit_bill_17 = yes
 		}
 		completion_reward={
-			custom_effect_tooltip = NRR_SUBMIT_BILL_TT
+			custom_effect_tooltip = NRR_BILL_17_FOCUS_TT
 		}
 	}
 	focus={
@@ -4577,50 +4578,8 @@ focus_tree={
 		search_filters={
 		}
 		completion_reward={
-			MFD = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    PAW = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    ROV = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    MAL = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    AFG = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    PER = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    TAM = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    LAN = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    YEM = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    ZIM = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
-		    AFA = {
-			add_timed_idea = { idea = NRR_enlight_the_people
-			days = 180 }
-			}
+			set_country_flag = NRR_courtesy_before_force_unlocked
+			custom_effect_tooltip = NRR_courtesy_before_force_unlock_tt
 	    }
 	}
 	focus={
